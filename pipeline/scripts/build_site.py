@@ -263,7 +263,8 @@ for wi, w in enumerate(kept):
 def one(ps):
     qc = collections.Counter(p['q'] for p in ps); yq = collections.defaultdict(lambda: [0] * 5)
     for p in ps: yq[p['y']][(p['q'] or 5) - 1] += 1
-    return dict(p=len(ps), ci=sum(p['c'] for p in ps), h=h([p['c'] for p in ps]), q=[qc[i] for i in (1, 2, 3, 4, 0)], intl=sum(1 for p in ps if p['cc']),
+    tp = max(ps, key=lambda p: p['c'], default=None)
+    return dict(tp=tp and {k: tp[k] for k in ('t', 'd', 'c', 'y', 'q', 'j')}, p=len(ps), ci=sum(p['c'] for p in ps), h=h([p['c'] for p in ps]), q=[qc[i] for i in (1, 2, 3, 4, 0)], intl=sum(1 for p in ps if p['cc']),
         yq={str(y): v for y, v in sorted(yq.items())}, cc=collections.Counter(c for p in ps for c in p['cc']).most_common(10), f=collections.Counter(p['f'] for p in ps if p['f']).most_common(6))
 def stats(idx, folk):
     ps = [papers[i] for i in idx]
@@ -283,7 +284,7 @@ for c in order:
     sub = [papers[i] for i in sorted(colstat[c])]
     json.dump(dict(papers=sub), open(os.path.join(OUT, f'papers-{c}.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 top = sorted((p for p in papers if p['q']), key=lambda p: -p['c'])[:20]
-out = dict(updated=datetime.date.today().isoformat(), first=2007, last=YEAR, groups=GROUPS, colleges=cols, total=dict(pat=len(patents), granted=sum(p['g'] for p in patents), **stats(range(len(papers)), list(people.values()))),
+out = dict(build=int(datetime.datetime.now().timestamp()), updated=datetime.date.today().isoformat(), first=2007, last=YEAR, groups=GROUPS, colleges=cols, total=dict(pat=len(patents), granted=sum(p['g'] for p in patents), **stats(range(len(papers)), list(people.values()))),
     people=sorted(people.values(), key=lambda q: -q['ci']), patents=sorted(patents, key=lambda p: -p['y']), pairs=[[a, b, n] for (a, b), n in pairs.most_common()],     top=top, drop=dict(drop), all=len(works), merged=merged)
 json.dump(out, open(os.path.join(OUT, 'main.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(sorted(retr, key=lambda r: r['doi']), open(os.path.join(DATA, 'retracted_excluded.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)
