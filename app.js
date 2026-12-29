@@ -102,8 +102,7 @@ function vHome() {
   ${homeReviews()}
   <section><h2>${T('التعاون بين الكليات', 'Collaboration between colleges')}</h2><p class="sub">${T('عدد الأبحاث المصنفة التي شارك فيها باحثون من كليتين.', 'Ranked papers co-authored by researchers from two colleges.')}</p><div class="panel scroll">${matrix()}</div></section>
   <section><h2>${T('الأبحاث الأكثر اقتباسًا', 'Most cited papers')}</h2><div class="panel">${D.top.slice(0, 10).map(paper).join('')}<div class="more"><a class="btn" href="#/papers">${T('كل الأبحاث', 'All papers')}</a></div></div></section>
-  <section id="centres"><h2>${T('المراكز البحثية', 'Research centres')}</h2><p class="sub">${T('كل مركز قائم بذاته، وباحثوه من أي كلية. حجم الدائرة بحسب عدد الأبحاث، والضغط عليها يفتح صفحة المركز.', 'Each centre stands on its own, with researchers from any college. Circle size follows the number of papers; choose one to open its page.')}</p>${centreMap()}</section></div>`;
-  orbit();
+  <section id="centres"><h2>${T('المراكز البحثية', 'Research centres')}</h2><p class="sub">${T('كل مركز قائم بذاته، وباحثوه من أي كلية. اختر مركزًا لعرض أبحاثه وباحثيه.', 'Each centre stands on its own, with researchers from any college. Choose one to see its papers and people.')}</p>${centreCards()}</section></div>`;
   const i = $('#fs'), s = $('.sug'); i.addEventListener('input', () => { const q = fold(i.value.trim()); s.innerHTML = q.length < 2 ? '' : D.people.filter(p => fold(p.n + ' ' + p.ar).includes(q)).slice(0, 8).map(p => `<a href="#/r/${p.id}">${iso(who(p))}<small>${X(place(p))}</small></a>`).join('') || `<a>${T('لا نتائج بهذا الاسم', 'No match')}</a>`; });
 }
 /* leaders of one college, then of each of its departments */
@@ -160,45 +159,10 @@ function bestOf(i) {
   const c = C[i], m = modeOf(i), ps = D.people.filter(p => p.c === i), ds = c.deps.filter(d => d.id !== 'gen' && d[m].p);
   return `<div class="best" style="${theme(c)}"><h3><a href="#/c/${i}">${X(nm(c))}</a>${m === 'al' ? `<small>${T('كل النشر', 'All publications')}</small>` : ''}</h3>${leaders(c, ps, m)}${ds.length ? `<table class="bt"><tr><th>${T('القسم', 'Department')}<th>${T('الأعلى اقتباسًا', 'Most cited')}<th>${T('الأكثر نشرًا', 'Most published')}<th>${T('البحث الأعلى اقتباسًا', 'Most cited paper')}</tr>${ds.map(d => deptRow(i, d, ps.filter(p => p.d === d.id), m)).join('')}</table>` : ''}</div>`;
 }
-/* the centres orbit the university logo; circle size follows the number of papers */
-function centreMap() {
-  const zs = D.centres, one = z => `<a class="ob${z.kind === 'unit' ? ' un' : ''}" style="${theme(z)}" href="#/z/${z.id}" data-p="${z.al.p}"><b>${X(nm(z))}</b><span class="num">${N(z.al.p)} ${T('بحث', 'papers')}</span></a>`;
-  // big and small alternate, so that no side of the ring is crowded
-  const s = [...zs].sort((a, b) => b.al.p - a.al.p), mix = []; while (s.length) { mix.push(s.shift()); if (s.length) mix.push(s.pop()); }
-  return `<div class="orbit"><svg aria-hidden="true"></svg><div class="core"><img src="assets/logo.png?v=11" alt="${T('جامعة نجران', 'Najran University')}"></div>${mix.map(one).join('')}</div>`;
-}
-let orbitRaf = 0;
-function orbit() {
-  cancelAnimationFrame(orbitRaf); const el = $('.orbit'); if (!el) return; const ob = [...el.querySelectorAll('.ob')], svg = el.querySelector('svg'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H, k, rx, ry, tab, len, off = 0, last = 0, hold = false, seen = true;
-  const size = () => {
-    W = el.clientWidth; const tall = W < 760; k = tall ? 1 : Math.min(1, W / 1150); H = tall ? 960 : Math.min(700, W * .62); el.style.height = H + 'px';
-    const lo = tall ? 106 : 128 * k, hi = tall ? 122 : 196 * k, mp = Math.max(...ob.map(o => +o.dataset.p)); let big = 0;
-    ob.forEach(o => { const d = Math.round(lo + (hi - lo) * Math.sqrt(o.dataset.p / mp)); o._d = d; big = Math.max(big, d); o.style.width = o.style.height = d + 'px'; const b = o.firstElementChild; for (let f = tall ? 12 : 15; f >= 10.5; f -= .5) { b.style.fontSize = f + 'px'; if (b.offsetHeight + o.lastElementChild.offsetHeight <= d * .8 && b.scrollWidth <= b.clientWidth) break; } });
-    rx = W / 2 - big / 2 - (tall ? 2 : 24 * k); ry = H / 2 - big / 2 - 14;
-    if (tall) rx = Math.min(rx, 200);
-    const c = Math.round(tall ? Math.min(100, 2 * rx - big - 4) : 200 * k), cr = el.querySelector('.core'); cr.style.width = cr.style.height = c + 'px'; cr.style.margin = -c / 2 + 'px';
-    // an ellipse on wide screens, a track with round ends on narrow ones
-    const st = ry - rx, pt = a => { const x = rx * Math.cos(a), s = Math.sin(a); if (!tall) return [x, ry * s]; const per = 2 * Math.PI * rx + 4 * st; let d = a / (2 * Math.PI) * per, q = Math.PI * rx; for (const [l, f] of [[st, v => [rx, v]], [q, v => [rx * Math.cos(v / rx), st + rx * Math.sin(v / rx)]], [2 * st, v => [-rx, st - v]], [q, v => [-rx * Math.cos(v / rx), -st - rx * Math.sin(v / rx)]], [st + 1, v => [rx, -st + v]]]) { if (d <= l) return f(d); d -= l; } return [rx, 0]; };
-    el._pt = pt;
-    // equal steps along the ellipse, so neighbours keep their distance everywhere
-    tab = [[0, 0]]; len = 0; let [px, py] = pt(0); for (let i = 1; i <= 720; i++) { const a = i * Math.PI / 360, [x, y] = pt(a); len += Math.hypot(x - px, y - py); tab.push([len, a]); px = x; py = y; }
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const e = (m, c) => `<rect class="${c}" x="${W / 2 - rx * m}" y="${H / 2 - ry * m}" width="${2 * rx * m}" height="${2 * ry * m}" rx="${rx * m}" ry="${(tall ? rx : ry) * m}"/>`;
-    svg.innerHTML = e(1, 'o1') + (tall ? '' : e(.72, 'o2') + e(.46, 'o2')) + ob.map(() => '<line/>').join('') + ob.map(() => '<circle r="3.5"/>').join('');
-  };
-  const at = s => { s = ((s % len) + len) % len; let a = 0, b = 720; while (b - a > 1) { const m = (a + b) >> 1; tab[m][0] <= s ? a = m : b = m; } const f = (s - tab[a][0]) / (tab[b][0] - tab[a][0] || 1); return tab[a][1] + f * (tab[b][1] - tab[a][1]); };
-  const put = now => { const L = svg.querySelectorAll('line'), K = svg.querySelectorAll('circle');
-    // the arc given to each circle grows with its size
-    const tot = ob.reduce((s, o) => s + o._d, 0), gap = (len - tot) / ob.length; let s = off - len / 4 - ob[0]._d / 2;
-    ob.forEach((o, i) => { const a = at(s + o._d / 2), [ox, oy] = el._pt(a), x = W / 2 + ox, y = H / 2 + oy; s += o._d + gap; o.style.transform = `translate(${x - o._d / 2}px,${y - o._d / 2}px)`;
-      L[i].setAttribute('x1', W / 2); L[i].setAttribute('y1', H / 2); L[i].setAttribute('x2', x); L[i].setAttribute('y2', y); const f = still ? .5 : (now / 5200 + i * .37) % 1; K[i].setAttribute('cx', W / 2 + (x - W / 2) * f); K[i].setAttribute('cy', H / 2 + (y - H / 2) * f); }); };
-  const step = now => { if (!el.isConnected) return; if (seen && !document.hidden) { const dt = Math.min(60, now - last); if (!hold) off += len * dt / 170000; put(now); } last = now; orbitRaf = requestAnimationFrame(step); };
-  size(); put(0); new ResizeObserver(() => { if (el.isConnected && el.clientWidth !== W) { size(); put(performance.now()); } }).observe(el);
-  if (still) return;
-  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }).observe(el);
-  // stands still while someone points at, touches or tabs to a circle
-  ob.forEach(o => { o.addEventListener('pointerenter', () => hold = true); o.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hold = false; }); o.addEventListener('focus', () => hold = true); o.addEventListener('blur', () => hold = false); });
-  orbitRaf = requestAnimationFrame(step);
+/* research centres as cards, in the same form as the colleges */
+function centreCards() {
+  const card = z => { const f = z.al.f[0]; return `<a class="col" style="${theme(z)}" href="#/z/${z.id}">${motif(z.id)}<h4>${X(nm(z))}</h4>${f ? `<p class="of">${T('أبرز مجالاته: ', 'Leading field: ')}${X(T(FIELDS[f[0]] || f[0], f[0]))}</p>` : ''}<div class="m"><span><b class="num">${N(z.al.p)}</b>${T('بحث', 'papers')}</span><span><b class="num">${N(z.al.ci)}</b>${T('اقتباس', 'citations')}</span><span><b class="num">${N(z.al.r)}</b>${T('باحث', 'researchers')}</span></div></a>`; };
+  return [['centre', T('المراكز', 'Centres')], ['unit', T('الوحدات والمعامل', 'Units and labs')]].map(([k, h]) => { const zs = D.centres.filter(z => z.kind === k); return zs.length ? `<div class="grp"><h3>${h}</h3><div class="cols cz">${zs.map(card).join('')}</div></div>` : ''; }).join('');
 }
 async function vCentre(id) {
   const z = Z[id]; if (!z) return vHome(); const key = 'z-' + id, m = MODE[key] || 'al', S = U(z, m), o = m === 'al' ? 3 : 0;
