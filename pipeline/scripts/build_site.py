@@ -110,13 +110,15 @@ for wi, w in enumerate(kept):
             elif re.search('[A-Za-z]', raw) and len(key(raw).split()) >= 2: aid = 'N-' + hashlib.md5(key(raw).encode()).hexdigest()[:10]
             else: continue
         a['_id'] = aid
-        p = P.setdefault(aid, dict(ids=[aid], names=collections.Counter(), arn=collections.Counter(), works=set(), unit=collections.Counter(), orcid=(prof.get(aid) or {}).get('orcid') or a['author'].get('orcid')))
+        p = P.setdefault(aid, dict(ids=[aid], names=collections.Counter(), arn=collections.Counter(), works=set(), unit=collections.Counter(), cen=collections.Counter(), orcid=(prof.get(aid) or {}).get('orcid') or a['author'].get('orcid')))
         p['names'][(prof.get(aid) or {}).get('display_name') or a['author'].get('display_name') or arn or raw] += 1; p['arn'][arn] += bool(arn); p['works'].add(wi)
-        wt = 1.18 ** (w['publication_year'] - 2007)
+        zs = set(); wt = 1.18 ** (w['publication_year'] - 2007)
         for x in a.get('affiliations') or []:
             if (NU in x['institution_ids'] and units.ours(x['raw_affiliation_string'])) or units.names_us(x['raw_affiliation_string']):
+                for z in units.centres(x['raw_affiliation_string']): zs.add(z)
                 c, d = units.classify(x['raw_affiliation_string'])
                 if c: p['unit'][(c, d)] += wt
+        for z in zs: p['cen'][z] += 1; w.setdefault('_z', {}).setdefault(z, set()).add(aid)
 
 def unit(p):
     if not p['unit']: return None, None
@@ -128,7 +130,7 @@ def unit(p):
 
 def merge(a, b):
     A, B = P[a], P.pop(b)
-    A['ids'] += B['ids']; A['names'] += B['names']; A['arn'] += B['arn']; A['works'] |= B['works']; A['unit'] += B['unit']; A['orcid'] = A['orcid'] or B['orcid']
+    A['ids'] += B['ids']; A['names'] += B['names']; A['arn'] += B['arn']; A['works'] |= B['works']; A['unit'] += B['unit']; A['cen'] += B['cen']; A['orcid'] = A['orcid'] or B['orcid']
 
 # split profiles, 1: confirmed by hand for the chemistry department (its official roster)
 ROSTER = load(os.path.join(DATA, 'chemistry_roster.json'), []); GS = load(os.path.join(DATA, 'scholar.json'), {})
@@ -204,7 +206,7 @@ for aid, p in P.items():
         else: arn = max([ar_clean(z) for z in o.get('ar', [])], key=len, default=''); src_ar = 'orcid' if arn else ''
     if not re.search('[A-Za-z]', disp): disp = next((n for n, _ in p['names'].most_common() if re.search('[A-Za-z]{2}', n)), '') or (o.get('name', '') if re.search('[A-Za-z]', o.get('name', '')) else '') or arn or disp
     ln = {k: v for k, v in dict(sc=(o.get('ids', {}).get('Scopus Author ID') or [''])[0], ws=(o.get('ids', {}).get('ResearcherID') or [''])[0], gsu=next((u for u in o.get('urls', []) if re.match(r'https?://scholar\.google\.[a-z.]+/citations\?', u)), '')).items() if v}
-    people[aid] = dict(ln=ln, A=[len(ws), sum(ca), h(ca)], rev=o.get('rev'), id=aid, n=cap(disp), ar=arn, rank=p.get('rank', ''), c=c or 'res', d=d or 'none',
+    people[aid] = dict(z=[z for z, _ in p['cen'].most_common()], ln=ln, A=[len(ws), sum(ca), h(ca)], rev=o.get('rev'), id=aid, n=cap(disp), ar=arn, rank=p.get('rank', ''), c=c or 'res', d=d or 'none',
         p=len(rk), ci=sum(cs), h=h(cs), q=[qc['Q%d' % i] for i in (1, 2, 3, 4)], y1=min(ys), y2=max(max(ys), min(nyear, YEAR)),
         or_=oid, gs=p.get('gs', ''), tw=pr.get('works_count') or 0, tc=pr.get('cited_by_count') or 0, th=st.get('h_index') or 0,
         mix=len({x['institution']['id'] for x in insts}) >= 30, ids=p['ids'][1:], pat=[])
@@ -247,6 +249,7 @@ for q in people.values():
 
 # ---------- papers ----------
 owner = {i: a for a, q in people.items() for i in [a] + q['ids']}
+censtat, cenfolk, nowhere = collections.defaultdict(set), collections.defaultdict(set), 0
 papers_ranked = lambda w: w['_q'] != 'Q0'
 papers = []; pairs = collections.Counter(); countries = collections.Counter(); topics = collections.defaultdict(collections.Counter)
 colstat = collections.defaultdict(set); depstat = collections.defaultdict(set); intl = 0
@@ -265,6 +268,8 @@ for wi, w in enumerate(kept):
     f = ((w.get('primary_topic') or {}).get('subfield') or {}).get('display_name') or ''
     papers.append(dict(i=sid(w['id']), t=re.sub(r'<[^>]+>', '', w['title']).strip(), y=w['publication_year'], j=w['_j'], q=int(w['_q'][1]), c=w['cited_by_count'], d=doi_of(w),
         a=[a['author'].get('display_name') or a.get('raw_author_name') or '' for a in w['authorships'][:6]], n=len(w['authorships']), m=m, o=int(bool((w.get('open_access') or {}).get('is_oa'))), cc=cc, f=f))
+    for z, who_ in (w.get('_z') or {}).items(): censtat[z].add(wi); cenfolk[z] |= {owner[i] for i in who_ if i in owner}
+    if not real and not w.get('_z'): nowhere += 1
 
 def one(ps):
     qc = collections.Counter(p['q'] for p in ps); yq = collections.defaultdict(lambda: [0] * 5)
@@ -281,7 +286,7 @@ cols = []
 for c in order:
     folk = [q for q in people.values() if q['c'] == c]
     if not folk: continue
-    ar, en, deps = units.COLLEGES[c] if c in units.COLLEGES else ('المراكز البحثية ومن لم تُذكر كليته', 'Research centres and college not stated', [])
+    ar, en, deps = units.COLLEGES[c] if c in units.COLLEGES else ('جامعة نجران', 'Najran University', [])
     dl = []
     for d in [(x[0], x[1], x[2]) for x in deps] + [units.GENERAL] + [('none', 'الكلية غير مذكورة في الأبحاث', 'College not stated in publications')]:
         f2 = [q for q in folk if q['d'] == d[0]]
@@ -289,14 +294,29 @@ for c in order:
     cols.append(dict(id=c, ar=ar, en=en, **THEME[c], pat=len({n for q in folk for n in q['pat']}), deps=dl, **stats(colstat[c], folk)))
     sub = [papers[i] for i in sorted(colstat[c])]
     json.dump(dict(papers=sub), open(os.path.join(OUT, f'papers-{c}.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+cens = []
+for z, (kind, ar, en, _, color, deep) in units.CENTRES.items():
+    if not censtat[z]: continue
+    sub = [papers[i] for i in sorted(censtat[z])]; mine = collections.defaultdict(list)
+    for p in sub:  # what each member published under this centre
+        for i in p['m']:
+            if i in cenfolk[z] and z in people[i]['z']: mine[i].append(p)
+    f3 = lambda ps: [len(ps), sum(p['c'] for p in ps), h([p['c'] for p in ps])]
+    folk = [people[i] for i in mine]
+    st = stats(censtat[z], folk); st['rk']['r'] = sum(1 for v in mine.values() if any(p['q'] for p in v))
+    cens.append(dict(id=z, kind=kind, ar=ar, en=en, color=color, deep=deep, pat=0, m={i: f3([p for p in v if p['q']]) + f3(v) + [sum(p['q'] == 1 for p in v)] for i, v in mine.items()},
+        cols=collections.Counter(q['c'] for q in folk if q['c'] != 'res').most_common(), **st))
+    json.dump(dict(papers=sub), open(os.path.join(OUT, f'papers-z-{z}.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 top = sorted((p for p in papers if p['q']), key=lambda p: -p['c'])[:20]
-out = dict(build=int(datetime.datetime.now().timestamp()), updated=datetime.date.today().isoformat(), first=2007, last=YEAR, groups=GROUPS, colleges=cols, total=dict(pat=len(patents), granted=sum(p['g'] for p in patents), **stats(range(len(papers)), list(people.values()))),
+REFRESHED = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'refreshed.txt')).read().strip()
+out = dict(build=int(datetime.datetime.now().timestamp()), updated=REFRESHED, refreshed=REFRESHED, first=2007, last=YEAR, groups=GROUPS, centres=cens, nowhere=nowhere, nocollege=sum(q['c'] == 'res' and not q['z'] for q in people.values()), colleges=cols, total=dict(pat=len(patents), granted=sum(p['g'] for p in patents), **stats(range(len(papers)), list(people.values()))),
     people=sorted(people.values(), key=lambda q: -q['ci']), patents=sorted(patents, key=lambda p: -p['y']), pairs=[[a, b, n] for (a, b), n in pairs.most_common()],     top=top, drop=dict(drop), all=len(works), merged=merged)
 json.dump(out, open(os.path.join(OUT, 'main.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(sorted(retr, key=lambda r: r['doi']), open(os.path.join(DATA, 'retracted_excluded.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)
 json.dump(dict(unranked=unranked.most_common()), open(os.path.join(DATA, 'unranked_journals.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)
 print('works', len(works), 'kept', len(kept), dict(drop), 'people', len(people), 'merged', merged, 'patents', len(patents))
 for c in cols: print(c['id'], [(c[m]['p'], c[m]['ci'], c[m]['h'], c[m]['r']) for m in ('rk', 'al')], [(d['id'], d['rk']['p'], d['al']['p'], d['al']['r']) for d in c['deps']])
+print('CENTRES', [(z['id'], z['rk']['p'], z['al']['p'], z['al']['r'], z['cols'][:4]) for z in cens], 'nowhere', nowhere)
 if __name__ == '__main__' and '-v' in sys.argv:
     print('FUZZY', fuzzy); print('WRONG ORCID', wrong)
     print('ARABIC', sum(1 for q in people.values() if q['ar']), [(q['n'], q['ar'], q['c'], q['d']) for q in people.values() if q['ar']][40:100])

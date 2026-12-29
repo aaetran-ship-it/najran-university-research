@@ -2,7 +2,7 @@
 GROUPS = [('health', 'الكليات الصحية', 'Health colleges', ['med', 'pharm', 'nurs', 'ams', 'dent']),
           ('science', 'الكليات العلمية', 'Science colleges', ['eng', 'cs', 'sci']),
           ('human', 'الكليات الإنسانية', 'Humanities colleges', ['app', 'adm', 'edu', 'sha', 'lang']),
-          ('other', 'فرع شرورة والمراكز البحثية', 'Sharurah branch and research centres', ['shr', 'res'])]
+          ('other', 'فرع شرورة', 'Sharurah branch', ['shr'])]
 _t = lambda color, deep, motif: dict(color=color, deep=deep, motif=motif)
 THEME = {
  'nurs': _t('#C2447A', '#5E1B3A', 'heart'), 'med': _t('#B3262E', '#570F16', 'pulse'), 'pharm': _t('#0F8A5F', '#07432F', 'hex'),

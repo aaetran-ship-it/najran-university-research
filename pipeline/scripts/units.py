@@ -52,8 +52,8 @@ COLLEGES = {
    ('pcol', 'علم الأدوية والسموم', 'Pharmacology and Toxicology', r'\bpharmacol|\btoxicol'),
  ]),
  'ams': ('كلية العلوم الطبية التطبيقية', 'College of Applied Medical Sciences', [
-   ('lab', 'علوم المختبرات الإكلينيكية', 'Clinical Laboratory Sciences', r'\blaborator(?:y|ies)\b|\blab\b|\bclinical lab|\bmicrobiolog|\bbiochem|\bha?ematolog|\bhistopath'),
    ('radi', 'العلوم الإشعاعية', 'Radiological Sciences', r'\bradiolog|\bmedical imaging|\bmedical physics'),
+   ('lab', 'علوم المختبرات الإكلينيكية', 'Clinical Laboratory Sciences', r'\blaborator(?:y|ies)\b|\blab\b|\bclinical lab|\bmicrobiolog|\bbiochem|\bha?ematolog|\bhistopath'),
    ('rehab', 'علوم التأهيل الطبي', 'Medical Rehabilitation Sciences', r'\brehabilit|\bphysical ther|\bphysiother'),
  ]),
  'nurs': ('كلية التمريض', 'College of Nursing', [
@@ -191,3 +191,25 @@ def classify(raw):
         f = fold(s); col = next((c for c, rx in AR_COLLEGE if rx.search(f)), None)
         if col: return col, next((d for d, rx in AR_DEPT.get(col, []) if rx.search(f)), None)
     return None, None
+
+
+# --- Research centres, units and labs: independent of the colleges ---
+# id -> (kind, Arabic, English, regex on the folded string, colour, deep shade, motif)
+CENTRES = {
+ 'pcsed': ('centre', 'المركز الواعد للمجسات والأجهزة الإلكترونية', 'Promising Centre for Sensors and Electronic Devices', r'cent(?:er|re)s? (?:for|of) sensors|\bpcsed\b|المركز الواعد', '#8A3FA0', '#3B1746'),
+ 'amnrc': ('centre', 'مركز المواد المتقدمة وبحوث النانو', 'Advanced Materials and Nano-Research Centre', r'advanced materials? (?:and|&) nano|\bamnrc\b|\bcamne\b|\bamnel\b|nano[ -]?(?:technology )?research cent|بحوث النانو', '#0F7C8C', '#07383F'),
+ 'serc': ('centre', 'مركز البحوث العلمية والهندسية', 'Science and Engineering Research Centre', r'(?:science|scientific)s? (?:and|&) engineering research|\bserc\b|البحوث (?:العلميه والهندسيه|الهندسيه والعلميه)', '#B45512', '#54260A'),
+ 'hrc': ('centre', 'مركز البحوث الصحية', 'Health Research Centre', r'health research cent|cent(?:er|re) (?:for|of) health research|medical research cent|البحوث الصحيه', '#B3262E', '#540F15'),
+ 'sehrc': ('centre', 'مركز البحوث الشرعية والتربوية والإنسانية', 'Sharia, Educational and Humanities Research Centre', r'humanit\w+ (?:and \w+ )?research cent|humanit\w+ research|cent(?:er|re) (?:for|of) shari|\bsehrc\b|البحوث الشرعيه', '#3F7D3A', '#1C3B1A'),
+ 'eqru': ('unit', 'وحدة أبحاث الربع الخالي', 'Empty Quarter Research Unit', r'empty q\w+ (?:res\w+ )?(?:unit|cent)|الربع الخالي', '#8C6A1E', '#40300B'),
+ 'stem': ('unit', 'معمل تدريب رواد STEM', 'STEM Pioneers Training Lab', r'stem pioneers', '#1C5D99', '#0C2C4B'),
+ 'etrl': ('unit', 'معمل أبحاث التقنيات الناشئة', 'Emerging Technologies Research Lab', r'emerging technolog\w+ research lab|\betrl\b', '#4B4FC9', '#20225F'),
+ 'rpu': ('unit', 'وحدة الوقاية من الإشعاع', 'Radiation Protection Unit', r'unit of radiation protection|radiation protection unit', '#4A5B70', '#212B37'),
+}
+_CRX = {k: re.compile(v[3], re.I) for k, v in CENTRES.items()}
+
+
+def centres(raw):
+    s = fold(najran_part(norm(raw))).replace('‐', '-').replace('‑', '-').replace('–', '-')
+    full = fold(norm(raw)).replace('‐', '-').replace('‑', '-').replace('–', '-')  # these two names are unique to Najran, so look at the whole string
+    return [k for k, rx in _CRX.items() if rx.search(full if k in ('pcsed', 'amnrc') else s)]

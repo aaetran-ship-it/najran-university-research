@@ -1,18 +1,33 @@
 """Download the university's works and author profiles from OpenAlex, and the Retraction Watch
 list published by Crossref, into raw/ (not committed). About one minute."""
-import csv, datetime, io, json, os, re, time, urllib.parse, urllib.request
+import csv, datetime, io, json, os, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 RAW = os.environ.get('NU_RAW', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'raw')); os.makedirs(RAW, exist_ok=True)
 INST = 'I47164929'; N = 'https://openalex.org/' + INST; Y = datetime.date.today().year
 NAME = re.compile(r'na[jg]a?ran univ|univ\w* (?:of )?na[jg]ran|جامع[ةه] نجران', re.I)
 SEL = 'id,doi,title,publication_year,publication_date,type,is_retracted,is_paratext,cited_by_count,primary_location,open_access,authorships,topics,primary_topic,ids'
 
+KEY = os.environ.get('OPENALEX_API_KEY', '').strip()  # optional repository secret; never stored in the code
+LOCK, LAST = threading.Lock(), [0.0]
+class Busy(Exception): pass  # daily allowance used up: stop quietly, the next scheduled day tries again
+
+def pace():  # at most 5 requests a second in total
+    with LOCK:
+        time.sleep(max(0, LAST[0] + .2 - time.time())); LAST[0] = time.time()
+
 def get(path, p):
     u = f'https://api.openalex.org/{path}?' + urllib.parse.urlencode(p)
     for t in range(6):
-        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-dashboard'}), timeout=90))
+        pace()
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-dashboard', **({'Authorization': 'Bearer ' + KEY} if KEY else {})}), timeout=90))
+        except urllib.error.HTTPError as e:
+            err, wait = e, int(e.headers.get('Retry-After') or 0) if str(e.headers.get('Retry-After') or 0).isdigit() else 0
+            if e.code == 429:
+                b = e.read(600).decode('utf8', 'replace'); print('429, Retry-After', wait, b[:300], flush=True)
+                if 'daily' in b.lower() or wait > 400: raise Busy(b[:200])
+            time.sleep(max(wait, 1 + 2 * t))
         except Exception as e: err = e; time.sleep(1 + 2 * t)
-    raise err
+    raise Busy(str(err)) if getattr(err, 'code', 0) == 429 else err
 
 def part(f, base=f'institutions.id:{INST},'):
     out, pg = {}, 1
@@ -24,9 +39,14 @@ def part(f, base=f'institutions.id:{INST},'):
     if len(out) != d['meta']['count']: raise SystemExit(f'incomplete download: {f} {len(out)} of {d["meta"]["count"]}')
     return out
 
+def busy(kind, e, tb):
+    if issubclass(kind, Busy): print('OpenAlex allowance used up for today:', e, flush=True); os._exit(75)
+    sys.__excepthook__(kind, e, tb)
+sys.excepthook = busy
+
 parts = ['publication_year:2007-2015'] + [f'publication_year:{y}' for y in range(2016, Y + 1)] + ['publication_year:2007-%d,is_retracted:true' % Y]
 allw = {}
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(3) as ex:
     for o in ex.map(part, parts): allw.update(o)
 # papers that print the university's name but that OpenAlex has not linked to it
 for s in ('"najran university"', '"university of najran"', '"جامعة نجران"', '"جامعه نجران"'):
