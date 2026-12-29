@@ -245,7 +245,9 @@ for x in full_rec + basic:
 
 photos = load(os.path.join(DATA, 'photos.json'), {})
 for q in people.values():
-    if q['id'] in photos: q['ph'] = photos[q['id']]['file']
+    # a profile may be merged into another one later, so every id it has had is tried
+    f = next((photos[i]['file'] for i in [q['id'], *q['ids']] if i in photos), None)
+    if f: q['ph'] = f
 
 # ---------- papers ----------
 owner = {i: a for a, q in people.items() for i in [a] + q['ids']}

@@ -95,14 +95,14 @@ function vHome() {
   const t = U(D.total, 'rk'), al = D.total.al, cs = Object.fromEntries(D.colleges.map(c => [c.id, c]));
   app.innerHTML = `<div class="hero" style="--deep:#0D2247">${motif('palm')}<div class="wrap"><div class="home"><div><h1>${T('التميّز البحثي في جامعة نجران', 'Research excellence at Najran University')}</h1><p class="lead">${T(`أبحاث منسوبي الجامعة في المجلات المصنفة منذ ${D.first}، موزعة على الكليات والأقسام والباحثين.`, `Papers by the university’s researchers in ranked journals since ${D.first}, by college, department and person.`)}</p>
   <div class="find"><input type="search" id="fs" autocomplete="off" placeholder="${T('ابحث عن باحث بالاسم العربي أو الإنجليزي', 'Find a researcher by name')}" aria-label="${T('ابحث عن باحث', 'Find a researcher')}"><div class="sug"></div></div></div><img src="assets/logo-light.png?v=4" alt="${T('شعار جامعة نجران', 'Najran University logo')}"></div>${baseFigs(t, 'rk')}</div></div>
-  <div class="wrap">${glance(t)}${prints()}<section id="colleges"><h2>${T('الكليات', 'Colleges')}</h2>${collegeTree()}${D.groups.map(([, a, e, ids]) => `<div class="grp"><h3>${T(a, e)}</h3><div class="cols">${ids.filter(i => cs[i]).map(i => { const c = cs[i]; return `<a class="col" style="${theme(c)}" href="#/c/${i}">${motif(c.id)}<h4>${X(nm(c))}</h4>${HUM(i) ? `<p class="of">${T(`كل النشر، منه ${N(c.rk.p)} مصنفًا`, `All publications, ${N(c.rk.p)} ranked`)}</p>` : ''}<div class="m"><span><b class="num">${N(U(c, modeOf(i)).p)}</b>${T('بحث', 'papers')}</span><span><b class="num">${N(U(c, modeOf(i)).ci)}</b>${T('اقتباس', 'citations')}</span><span><b class="num">${N(U(c, modeOf(i)).r)}</b>${T('باحث', 'researchers')}</span></div></a>`; }).join('')}</div></div>`).join('')}</section>
+  <div class="wrap">${glance(t)}${prints()}<section id="colleges"><h2>${T('الكليات', 'Colleges')}</h2>${collegeTree()}</section>
   <section id="best"><h2>${T('المتميزون في كل كلية وقسم', 'Leaders in every college and department')}</h2><p class="sub">${T('الأعلى اقتباسًا والأكثر نشرًا والبحث الأبرز.', 'Most cited, most published and top paper.')}</p>${D.groups.flatMap(g => g[3]).filter(i => cs[i] && i !== 'res').map(bestOf).join('')}</section>
   <section><h2>${T('مسار النشر', 'Publishing over time')}</h2><div class="two">${yearChart(al.yq, true)}${hbars(T('أكثر الدول مشاركة في النشر', 'Top collaborating countries'), t.cc.slice(0, 10).map(([c, n]) => [country(c), n]), T('عدد الأبحاث المصنفة المشتركة', 'Joint ranked papers'))}</div></section>
   <section><h2>${T('براءات الاختراع', 'Patents')}</h2><p class="sub">${T(`${D.patents.length} براءة وطلبًا، مُنح منها ${D.total.granted}، وكل براءة مربوطة بصفحات مخترعيها من الجامعة.`, `${D.patents.length} patents and applications, ${D.total.granted} granted, each linked to its inventors’ pages.`)}</p><div class="pats">${D.patents.filter(p => p.m.length).slice(0, 6).map(p => { const f = PC[p.m[0]]; return `<article class="pat" style="--c:${C[f.c].color}"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="17" cy="13" r="9"/><path d="M11 20l-3 11 9-4 9 4-3-11M13 13l3 3 5-6"/></svg><div><h4 dir="auto"><a href="https://patents.google.com/patent/${encodeURIComponent(p.n)}/en" target="_blank" rel="noopener">${X(p.t)}</a></h4><p>${p.g ? T('ممنوحة', 'Granted') : T('طلب منشور', 'Published application')} · ${p.y} · ${X(p.n)}</p><p>${p.m.slice(0, 3).map(i => `<a href="#/r/${i}">${iso(who(PC[i]))}</a>`).join(T('، ', ', '))}</p></div></article>`; }).join('')}</div><div class="more"><a class="btn" href="#/patents">${T('كل البراءات', 'All patents')}</a></div></section>
   ${homeReviews()}
   <section><h2>${T('التعاون بين الكليات', 'Collaboration between colleges')}</h2><p class="sub">${T('عدد الأبحاث المصنفة التي شارك فيها باحثون من كليتين.', 'Ranked papers co-authored by researchers from two colleges.')}</p><div class="panel scroll">${matrix()}</div></section>
   <section><h2>${T('الأبحاث الأكثر اقتباسًا', 'Most cited papers')}</h2><div class="panel">${D.top.slice(0, 10).map(paper).join('')}<div class="more"><a class="btn" href="#/papers">${T('كل الأبحاث', 'All papers')}</a></div></div></section>
-  <section id="centres"><h2>${T('المراكز البحثية', 'Research centres')}</h2><p class="sub">${T('كل مركز قائم بذاته، وباحثوه من أي كلية. اختر مركزًا لعرض أبحاثه وباحثيه.', 'Each centre stands on its own, with researchers from any college. Choose one to see its papers and people.')}</p>${centreRing()}${centreCards()}</section></div>`;
+  <section id="centres"><h2>${T('المراكز البحثية', 'Research centres')}</h2><p class="sub">${T('كل مركز قائم بذاته، وباحثوه من أي كلية. اختر مركزًا لعرض أبحاثه وباحثيه.', 'Each centre stands on its own, with researchers from any college. Choose one to see its papers and people.')}</p>${centreRing()}</section></div>`;
   document.querySelectorAll('.tree').forEach(branches);
   const i = $('#fs'), s = $('.sug'); i.addEventListener('input', () => { const q = fold(i.value.trim()); s.innerHTML = q.length < 2 ? '' : D.people.filter(p => fold(p.n + ' ' + p.ar).includes(q)).slice(0, 8).map(p => `<a href="#/r/${p.id}">${iso(who(p))}<small>${X(place(p))}</small></a>`).join('') || `<a>${T('لا نتائج بهذا الاسم', 'No match')}</a>`; });
 }
@@ -160,41 +160,37 @@ function bestOf(i) {
   const c = C[i], m = modeOf(i), ps = D.people.filter(p => p.c === i), ds = c.deps.filter(d => d.id !== 'gen' && d[m].p);
   return `<div class="best" style="${theme(c)}"><h3><a href="#/c/${i}">${X(nm(c))}</a>${m === 'al' ? `<small>${T('كل النشر', 'All publications')}</small>` : ''}</h3>${leaders(c, ps, m)}${ds.length ? `<table class="bt"><tr><th>${T('القسم', 'Department')}<th>${T('الأعلى اقتباسًا', 'Most cited')}<th>${T('الأكثر نشرًا', 'Most published')}<th>${T('البحث الأعلى اقتباسًا', 'Most cited paper')}</tr>${ds.map(d => deptRow(i, d, ps.filter(p => p.d === d.id), m)).join('')}</table>` : ''}</div>`;
 }
-/* sideways diagram: colleges, their groups, each college, then its named departments. Right to left in Arabic, left to right in English */
+/* one card for a college and one for a centre: its colour, its motion and its figures */
+const three = u => `<div class="m"><span><b class="num">${N(u.p)}</b>${T('بحث', 'papers')}</span><span><b class="num">${N(u.ci)}</b>${T('اقتباس', 'citations')}</span><span><b class="num">${N(u.r)}</b>${T('باحث', 'researchers')}</span></div>`;
+const collegeCard = c => `<a class="col" style="${theme(c)}" href="#/c/${c.id}">${motif(c.id)}<h4>${X(nm(c))}</h4>${HUM(c.id) ? `<p class="of">${T(`كل النشر، منه ${N(c.rk.p)} مصنفًا`, `All publications, ${N(c.rk.p)} ranked`)}</p>` : ''}${three(U(c, modeOf(c.id)))}</a>`;
+const centreCard = z => { const f = z.al.f[0]; return `<a class="col" style="${theme(z)}" href="#/z/${z.id}">${motif(z.id)}<h4>${X(nm(z))}</h4>${f ? `<p class="of">${T('أبرز مجالاته: ', 'Leading field: ')}${X(T(FIELDS[f[0]] || f[0], f[0]))}</p>` : ''}${three(z.al)}</a>`; };
+/* colleges: a node for all, a row for each group, the college cards, and under each card its named departments */
 function collegeTree() {
-  const gs = D.groups.map(([, a, e, ids]) => [T(a, e), ids.map(i => C[i]).filter(Boolean)]).filter(g => g[1].length);
   const one = c => { const m = modeOf(c.id), ds = c.deps.filter(d => !['gen', 'none'].includes(d.id) && U(d, m).p);
-    return `<div class="tc" style="${theme(c)}"><a class="tl" href="#/c/${c.id}"><span class="ti">${motif('i-' + c.id)}</span><b>${X(nm(c))}</b><span class="tn num">${N(U(c, m).p)} ${T('بحث', 'papers')}</span></a><div class="td">${ds.map(d => `<a href="#/c/${c.id}/${d.id}">${X(nm(d))}</a>`).join('')}</div></div>`; };
-  return `<div class="tree"><svg aria-hidden="true"></svg><div class="tr"><b>${T('الكليات', 'Colleges')}</b></div><div class="tgs">${gs.map(([g, cs]) => `<div class="tg"><div class="th"><b>${g}</b></div><div class="tls">${cs.map(one).join('')}</div></div>`).join('')}</div></div>`;
+    return `<div class="tc" style="--c:${c.color}">${collegeCard(c)}<div class="td">${ds.map(d => `<a href="#/c/${c.id}/${d.id}">${X(nm(d))}</a>`).join('')}</div></div>`; };
+  return `<div class="tree"><svg aria-hidden="true"></svg><div class="tr">${T('الكليات', 'Colleges')}</div>${D.groups.map(([, a, e, ids]) => [T(a, e), ids.map(i => C[i]).filter(Boolean)]).filter(g => g[1].length).map(([g, cs]) => `<div class="tg"><h3 class="th">${g}</h3><div class="tls n${cs.length}">${cs.map(one).join('')}</div></div>`).join('')}</div>`;
 }
-/* the curves are measured from the boxes, so they fit any width, language and direction */
+/* thin lines measured from the boxes, so they fit any width, language and direction */
 function branches(el) {
   const svg = el.querySelector('svg'); let last = '';
   const draw = () => {
-    const o = el.getBoundingClientRect(), W = el.clientWidth, H = el.clientHeight, L0 = o.left + el.clientLeft, T0 = o.top + el.clientTop, rtl = document.documentElement.dir === 'rtl', s = rtl ? -1 : 1; if (!W || last === W + '|' + H) return; last = W + '|' + H;
-    const box = e => { const r = e.getBoundingClientRect(); return {in: (rtl ? r.right : r.left) - L0, out: (rtl ? r.left : r.right) - L0, y: r.top - T0 + r.height / 2, b: r.bottom - T0}; };
-    const narrow = innerWidth < 1000, P = [], side = (a, q) => { const k = Math.abs(q.in - a.out) * .55; return `M${a.out} ${a.y}C${a.out + s * k} ${a.y} ${q.in - s * k} ${q.y} ${q.in} ${q.y}`; };
-    // on narrow screens each level hangs under the one before, a step further in
-    const under = (a, q) => { const x = a.in + s * 16; return `M${x} ${a.b}V${q.y - 12}Q${x} ${q.y} ${x + s * 10} ${q.y}H${q.in}`; }, path = narrow ? under : side;
-    // when lines share a trunk only the longest one carries the moving dots
-    const fan = (a, qs, c, w) => qs.forEach((q, i) => P.push([path(a, q), c, w, !narrow || i === qs.length - 1]));
-    const r = box(el.querySelector('.tr')), G = [...el.querySelectorAll('.tg')]; fan(r, G.map(g => box(g.querySelector('.th'))), 'var(--gold)', 4);
-    G.forEach(g => { const h = box(g.querySelector('.th')), cs = [...g.querySelectorAll('.tc')];
-      if (narrow) fan(h, cs.map(c => box(c.querySelector('.tl'))), '#1D3F72', 3); else cs.forEach(c => fan(h, [box(c.querySelector('.tl'))], getComputedStyle(c).getPropertyValue('--c'), 3));
-      cs.forEach(c => { const rows = []; [...c.querySelectorAll('.td a')].map(box).forEach(q => { if (!rows.some(z => Math.abs(z.y - q.y) < 6)) rows.push(q); }); fan(box(c.querySelector('.tl')), rows, getComputedStyle(c).getPropertyValue('--c'), 2); }); });
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = P.map(([d, c, w, dots], i) => `<path d="${d}" stroke="${c}" stroke-width="${w}" ${narrow ? '' : 'opacity=".42"'}/>${dots ? `<path class="fl" d="${d}" stroke="${narrow ? '#fff' : c}" stroke-width="${narrow ? w : w + 3}" style="animation-delay:-${(i * .7) % 3}s"/>` : ''}`).join('');
+    const o = el.getBoundingClientRect(), W = el.clientWidth, H = el.clientHeight; if (!W || last === W + '|' + H) return; last = W + '|' + H;
+    const s = document.documentElement.dir === 'rtl' ? -1 : 1, x0 = s < 0 ? W : 0, at = n => x0 + s * n;
+    const box = e => { const r = e.getBoundingClientRect(); return {in: (s < 0 ? r.right : r.left) - o.left, x: r.left - o.left + r.width / 2, t: r.top - o.top, y: r.top - o.top + r.height / 2, b: r.bottom - o.top}; };
+    const P = [], put = (d, c, w, dots) => P.push([d, c, w, dots]), rowsOf = b => { const R = []; b.forEach(q => { const r = R.find(z => Math.abs(z[0].t - q.t) < 6); r ? r.push(q) : R.push([q]); }); return R; };
+    const root = box(el.querySelector('.tr')), G = [...el.querySelectorAll('.tg')];
+    G.forEach((g, i) => { const h = box(g.querySelector('.th')); put(`M${at(5)} ${root.b}V${h.y - 12}Q${at(5)} ${h.y} ${at(17)} ${h.y}H${h.in}`, 'var(--gold)', 3, i === G.length - 1);
+      let from = h.b; rowsOf([...g.querySelectorAll('.col')].map(box)).forEach((R, k) => { const y = R[0].t - 15, e = R[R.length - 1], start = k ? `M${at(17)} ${from}V${y - 10}Q${at(17)} ${y} ${at(27)} ${y}` : `M${h.in + s * 24} ${h.b}V${y}`;
+        if (!k) from = y; put(`${start}H${e.x - s * 10}Q${e.x} ${y} ${e.x} ${y + 10}V${e.t}`, '#1D3F72', 2, !k); R.slice(0, -1).forEach(q => put(`M${q.x} ${y}V${q.t}`, '#1D3F72', 2));
+        if (!k && g.querySelectorAll('.col').length > R.length) put(`M${h.in + s * 24} ${y}H${at(27)}Q${at(17)} ${y} ${at(17)} ${y + 10}`, '#1D3F72', 2), from = y + 10; });
+      g.querySelectorAll('.tc').forEach(c => { const a = box(c.querySelector('.col')), x = a.in + s * 10; rowsOf([...c.querySelectorAll('.td a')].map(box)).forEach(([q]) => put(`M${x} ${a.b}V${q.y - 8}Q${x} ${q.y} ${x + s * 8} ${q.y}H${q.in}`, getComputedStyle(c).getPropertyValue('--c'), 1.5)); }); });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = P.map(([d, c, w, dots], i) => `<path d="${d}" stroke="${c}" stroke-width="${w}"/>${dots ? `<path class="fl" d="${d}" stroke="${c}" stroke-width="${w + 4}" style="animation-delay:-${(i * .7) % 3}s"/>` : ''}`).join('');
   };
   draw(); new ResizeObserver(draw).observe(el);
 }
-/* the centres stand around one circle */
+/* the four centre cards stand around one circle */
 function centreRing() {
-  const P = [[1, -1], [-1, -1], [-1, 1], [1, 1]], s = T(1, -1), zs = D.centres, k = 70.7;
-  return `<div class="ring"><div class="rg"><svg viewBox="-110 -110 220 220" aria-hidden="true"><circle class="r0" r="100"/><circle class="r1" r="100"/>${zs.map((z, i) => { const [x, y] = P[i % 4], q = `x2="${x * s * k}" y2="${y * k}" stroke="${z.color}"`; return `<line ${q}/><line class="fl" ${q}/>`; }).join('')}</svg><div class="rh"><b>${T('المراكز<br>البحثية', 'Research<br>centres')}</b></div>${zs.map((z, i) => { const [x, y] = P[i % 4]; return `<a class="rc" style="${theme(z)};--x:${x * s};--y:${y};animation-delay:-${i * 1.6}s" href="#/z/${z.id}"><span class="ti">${motif('i-' + z.id)}</span><b>${X(nm(z))}</b><span class="num">${N(z.al.p)} ${T('بحث', 'papers')}</span></a>`; }).join('')}</div></div>`;
-}
-/* research centres as cards, in the same form as the colleges */
-function centreCards() {
-  const card = z => { const f = z.al.f[0]; return `<a class="col" style="${theme(z)}" href="#/z/${z.id}">${motif(z.id)}<h4>${X(nm(z))}</h4>${f ? `<p class="of">${T('أبرز مجالاته: ', 'Leading field: ')}${X(T(FIELDS[f[0]] || f[0], f[0]))}</p>` : ''}<div class="m"><span><b class="num">${N(z.al.p)}</b>${T('بحث', 'papers')}</span><span><b class="num">${N(z.al.ci)}</b>${T('اقتباس', 'citations')}</span><span><b class="num">${N(z.al.r)}</b>${T('باحث', 'researchers')}</span></div></a>`; };
-  return `<div class="grp"><div class="cols cz">${D.centres.map(card).join('')}</div></div>`;
+  return `<div class="ring"><div class="rg"><svg viewBox="-500 -280 1000 560" preserveAspectRatio="none" aria-hidden="true"><ellipse class="r0" rx="450" ry="228"/><ellipse class="r1" rx="450" ry="228"/><path d="M-318-161L318 161M318-161L-318 161"/><path class="fl" d="M0 0L318 161M0 0L-318 161M0 0L318-161M0 0L-318-161"/></svg><div class="rh">${T('المراكز<br>البحثية', 'Research<br>centres')}</div>${D.centres.map(centreCard).join('')}</div></div>`;
 }
 async function vCentre(id) {
   const z = Z[id]; if (!z) return vHome(); const key = 'z-' + id, m = MODE[key] || 'al', S = U(z, m), o = m === 'al' ? 3 : 0;
