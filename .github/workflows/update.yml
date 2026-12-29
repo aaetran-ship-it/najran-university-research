@@ -17,6 +17,7 @@ jobs:
       - run: python pipeline/scripts/fetch_openalex.py
       - run: python pipeline/scripts/fetch_patents.py || echo "تعذر تحديث البراءات، تبقى النسخة المحفوظة"
       - run: python pipeline/scripts/build_site.py
+      - run: python pipeline/scripts/fetch_orcid.py && python pipeline/scripts/build_site.py || echo "تعذر تحديث ORCID"
       - name: حفظ ونشر
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

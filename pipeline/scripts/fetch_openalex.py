@@ -1,9 +1,10 @@
 """Download the university's works and author profiles from OpenAlex, and the Retraction Watch
 list published by Crossref, into raw/ (not committed). About one minute."""
-import csv, datetime, io, json, os, time, urllib.parse, urllib.request
+import csv, datetime, io, json, os, re, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 RAW = os.environ.get('NU_RAW', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'raw')); os.makedirs(RAW, exist_ok=True)
 INST = 'I47164929'; N = 'https://openalex.org/' + INST; Y = datetime.date.today().year
+NAME = re.compile(r'na[jg]a?ran univ|univ\w* (?:of )?na[jg]ran|جامع[ةه] نجران', re.I)
 SEL = 'id,doi,title,publication_year,publication_date,type,is_retracted,is_paratext,cited_by_count,primary_location,open_access,authorships,topics,primary_topic,ids'
 
 def get(path, p):
@@ -13,10 +14,10 @@ def get(path, p):
         except Exception as e: err = e; time.sleep(1 + 2 * t)
     raise err
 
-def part(f):
+def part(f, base=f'institutions.id:{INST},'):
     out, pg = {}, 1
     while True:
-        d = get('works', {'filter': f'institutions.id:{INST},' + f, 'per_page': 100, 'page': pg, 'select': SEL, 'sort': 'publication_date'})
+        d = get('works', {'filter': base + f, 'per_page': 100, 'page': pg, 'select': SEL, 'sort': 'publication_date'})
         for w in d['results']: out[w['id']] = w
         if pg * 100 >= d['meta']['count']: break
         pg += 1
@@ -27,12 +28,15 @@ parts = ['publication_year:2007-2015'] + [f'publication_year:{y}' for y in range
 allw = {}
 with ThreadPoolExecutor(4) as ex:
     for o in ex.map(part, parts): allw.update(o)
+# papers that print the university's name but that OpenAlex has not linked to it
+for s in ('"najran university"', '"university of najran"', '"جامعة نجران"', '"جامعه نجران"'):
+    o = part(f'publication_year:2007-{Y},institutions.id:!{INST}', f'raw_affiliation_strings.search:{s},'); allw.update(o); print(s, len(o))
 if len(allw) < 9000: raise SystemExit('far fewer works than expected; keeping the previous data')
 with open(os.path.join(RAW, 'works.jsonl'), 'w', encoding='utf8') as fh:
     for w in allw.values(): fh.write(json.dumps(w, ensure_ascii=False) + '\n')
 print('works', len(allw))
 
-ids = sorted({a['author']['id'].rsplit('/', 1)[-1] for w in allw.values() for a in w['authorships'] if a['author']['id'] and any(i['id'] == N for i in a['institutions'])})
+ids = sorted({a['author']['id'].rsplit('/', 1)[-1] for w in allw.values() for a in w['authorships'] if a['author']['id'] and (any(i['id'] == N for i in a['institutions']) or any(NAME.search(s) for s in a['raw_affiliation_strings']))})
 ch = [ids[i:i + 100] for i in range(0, len(ids), 100)]
 f = lambda c: get('authors', {'filter': 'openalex:' + '|'.join(c), 'per_page': 100, 'select': 'id,orcid,display_name,works_count,cited_by_count,summary_stats,affiliations'})['results']
 with ThreadPoolExecutor(4) as ex: au = [a for x in ex.map(f, ch) for a in x]

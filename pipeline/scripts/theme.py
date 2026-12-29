@@ -1,5 +1,5 @@
 """Look of each college: colour, dark shade, motif (drawn in site/app.js) and its departments' colours."""
-GROUPS = [('health', 'الكليات الصحية', 'Health colleges', ['nurs', 'med', 'pharm', 'ams', 'dent']),
+GROUPS = [('health', 'الكليات الصحية', 'Health colleges', ['med', 'pharm', 'nurs', 'ams', 'dent']),
           ('science', 'الكليات العلمية', 'Science colleges', ['eng', 'cs', 'sci']),
           ('human', 'الكليات الإنسانية', 'Humanities colleges', ['app', 'adm', 'edu', 'sha', 'lang']),
           ('other', 'فرع شرورة والمراكز البحثية', 'Sharurah branch and research centres', ['shr', 'res'])]

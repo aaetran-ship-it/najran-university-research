@@ -136,6 +136,35 @@ ONLY = [('ams', 'lab', r'clinical laborator|medical laborator'), ('ams', 'radi',
 ONLY = [(c, d, re.compile(r, re.I)) for c, d, r in ONLY]
 
 
+# --- Arabic affiliations (patterns are written in the folded spelling made by fold()) ---
+def fold(s):
+    s = unicodedata.normalize('NFKC', s or '')
+    s = ''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c)).replace('ـ', '')
+    s = s.translate(str.maketrans('کیىیہةأإآٱھگ', 'كيييههااااهك'))
+    return re.sub(r'\s+', ' ', s).strip()
+AR_COLLEGE = [('shr', r'شرور[هاة]'), ('app', r'كليه المجتمع|الكليه التطبيقيه'), ('ams', r'الطبيه التطبيقيه'), ('dent', r'طب الاسنان'), ('pharm', r'الصيدله'), ('nurs', r'التمريض'),
+ ('cs', r'(?:علوم )?الحاسب'), ('lang', r'كليه اللغات|اللغات والترجمه'), ('adm', r'العلوم الاداريه|كليه اداره الاعمال|قسم (?:اداره الاعمال|المحاسبه|القانون|الانظمه)'), ('sha', r'الشريعه|اصول الدين|الدراسات الاسلاميه'),
+ ('sci', r'العلوم و ?ال[اد]+ا?ب|كليه العلوم|كليه الاداب|قسم اللغه العربيه|اللغه العربيه وادابها'), ('edu', r'التربيه|التربوي|رياض الاطفال|الطفوله|علم النفس'), ('eng', r'كليه الهندسه|الهندسه (?:المدنيه|الكهربائيه|الميكانيكيه|المعماريه)'), ('med', r'كليه الطب')]
+AR_COLLEGE = [(k, re.compile(r)) for k, r in AR_COLLEGE]
+AR_DEPT = {'sci': [('arab', r'العربي|النحو|البلاغه|الادب والنقد|الاداب والنقد'), ('chem', r'الكيمياء'), ('phys', r'الفيزياء'), ('math', r'الرياضيات'), ('bio', r'الاحياء')],
+ 'edu': [('sped', r'التربيه الخاصه|صعوبات التعلم|الاعاقه'), ('ecd', r'رياض الاطفال|الطفوله'), ('curr', r'المناهج|طرق التدريس|تقنيات التعليم'), ('pe', r'التربيه البدنيه|الرياضيه'), ('psy', r'علم النفس|علم نفس|الصحه النفسيه|القياس والتقويم|الارشاد|قسم التربيه|الاداره التربويه|القياده التربويه|اصول التربيه')],
+ 'adm': [('acc', r'المحاسبه'), ('law', r'القانون|الانظمه'), ('mkt', r'التسويق'), ('hr', r'الموارد البشريه'), ('pub', r'الاداره العامه'), ('eco', r'الاقتصاد|الماليه'), ('bus', r'قسم اداره الاعمال|اداره الاعمال المش|اداره الاعمال المساعد')],
+ 'sha': [('usul', r'قسم اصول الدين|التفسير|علوم القران|القراءات|الحديث|السنه|العقيده|الثقافه الاسلاميه'), ('sharia', r'قسم الشريعه|الفقه|الانظمه|القضاء')],
+ 'lang': [('trans', r'قسم الترجمه'), ('engl', r'الانجليزيه|اللغويات')],
+ 'shr': [('schem', r'الكيمياء'), ('sphys', r'الفيزياء'), ('smath', r'الرياضيات'), ('scs', r'الحاسب'), ('seng', r'الانجليزيه'), ('sadm', r'الاداريه|اداره')]}
+AR_DEPT = {c: [(d, re.compile(r)) for d, r in v] for c, v in AR_DEPT.items()}
+VALID = re.compile(r'n[ae][jg]e?a?ra?n|نجران|نجــران', re.I)
+PERSIAN = re.compile('دانش[گک]اه|دانشکده')
+
+def ours(raw):
+    """False for strings OpenAlex attached to the university by mistake (e.g. a misspelt Tehran in Persian)."""
+    return not PERSIAN.search(raw or '')
+
+def names_us(raw):
+    s = fold(raw)
+    return bool(re.search(r'na[jg]a?ran univ|univ\w* (?:of )?na[jg]ran', s, re.I) or 'جامعه نجران' in s)
+
+
 def norm(s):
     s = unicodedata.normalize('NFKC', s or '')
     return re.sub(r'\s+', ' ', s).strip()
@@ -158,4 +187,7 @@ def classify(raw):
         return col, next((d for d, rx in DEPT_RX[col] if rx.search(s)), None)
     for c, d, rx in ONLY:
         if rx.search(s): return c, d
+    if re.search('[ء-ي]', s):
+        f = fold(s); col = next((c for c, rx in AR_COLLEGE if rx.search(f)), None)
+        if col: return col, next((d for d, rx in AR_DEPT.get(col, []) if rx.search(f)), None)
     return None, None
