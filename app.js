@@ -95,14 +95,15 @@ function vHome() {
   const t = U(D.total, 'rk'), al = D.total.al, cs = Object.fromEntries(D.colleges.map(c => [c.id, c]));
   app.innerHTML = `<div class="hero" style="--deep:#0D2247">${motif('palm')}<div class="wrap"><div class="home"><div><h1>${T('التميّز البحثي في جامعة نجران', 'Research excellence at Najran University')}</h1><p class="lead">${T(`أبحاث منسوبي الجامعة في المجلات المصنفة منذ ${D.first}، موزعة على الكليات والأقسام والباحثين.`, `Papers by the university’s researchers in ranked journals since ${D.first}, by college, department and person.`)}</p>
   <div class="find"><input type="search" id="fs" autocomplete="off" placeholder="${T('ابحث عن باحث بالاسم العربي أو الإنجليزي', 'Find a researcher by name')}" aria-label="${T('ابحث عن باحث', 'Find a researcher')}"><div class="sug"></div></div></div><img src="assets/logo-light.png?v=4" alt="${T('شعار جامعة نجران', 'Najran University logo')}"></div>${baseFigs(t, 'rk')}</div></div>
-  <div class="wrap">${glance(t)}${collegeMap()}${prints()}
+  <div class="wrap">${glance(t)}${prints()}<section id="colleges"><h2>${T('الكليات', 'Colleges')}</h2>${D.groups.map(([, a, e, ids]) => `<div class="grp"><h3>${T(a, e)}</h3><div class="cols">${ids.filter(i => cs[i]).map(i => { const c = cs[i]; return `<a class="col" style="${theme(c)}" href="#/c/${i}">${motif(c.id)}<h4>${X(nm(c))}</h4>${HUM(i) ? `<p class="of">${T(`كل النشر، منه ${N(c.rk.p)} مصنفًا`, `All publications, ${N(c.rk.p)} ranked`)}</p>` : ''}<div class="m"><span><b class="num">${N(U(c, modeOf(i)).p)}</b>${T('بحث', 'papers')}</span><span><b class="num">${N(U(c, modeOf(i)).ci)}</b>${T('اقتباس', 'citations')}</span><span><b class="num">${N(U(c, modeOf(i)).r)}</b>${T('باحث', 'researchers')}</span></div></a>`; }).join('')}</div></div>`).join('')}</section>
   <section id="best"><h2>${T('المتميزون في كل كلية وقسم', 'Leaders in every college and department')}</h2><p class="sub">${T('الأعلى اقتباسًا والأكثر نشرًا والبحث الأبرز.', 'Most cited, most published and top paper.')}</p>${D.groups.flatMap(g => g[3]).filter(i => cs[i] && i !== 'res').map(bestOf).join('')}</section>
-  <section id="centres"><h2>${T('المراكز البحثية', 'Research centres')}</h2><p class="sub">${T('كل مركز قائم بذاته، وباحثوه من أي كلية. اختر مركزًا لعرض أبحاثه.', 'Each centre stands on its own, with researchers from any college. Choose one to see its research.')}</p>${centreMap()}</section>
   <section><h2>${T('مسار النشر', 'Publishing over time')}</h2><div class="two">${yearChart(al.yq, true)}${hbars(T('أكثر الدول مشاركة في النشر', 'Top collaborating countries'), t.cc.slice(0, 10).map(([c, n]) => [country(c), n]), T('عدد الأبحاث المصنفة المشتركة', 'Joint ranked papers'))}</div></section>
   <section><h2>${T('براءات الاختراع', 'Patents')}</h2><p class="sub">${T(`${D.patents.length} براءة وطلبًا، مُنح منها ${D.total.granted}، وكل براءة مربوطة بصفحات مخترعيها من الجامعة.`, `${D.patents.length} patents and applications, ${D.total.granted} granted, each linked to its inventors’ pages.`)}</p><div class="pats">${D.patents.filter(p => p.m.length).slice(0, 6).map(p => { const f = PC[p.m[0]]; return `<article class="pat" style="--c:${C[f.c].color}"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="17" cy="13" r="9"/><path d="M11 20l-3 11 9-4 9 4-3-11M13 13l3 3 5-6"/></svg><div><h4 dir="auto"><a href="https://patents.google.com/patent/${encodeURIComponent(p.n)}/en" target="_blank" rel="noopener">${X(p.t)}</a></h4><p>${p.g ? T('ممنوحة', 'Granted') : T('طلب منشور', 'Published application')} · ${p.y} · ${X(p.n)}</p><p>${p.m.slice(0, 3).map(i => `<a href="#/r/${i}">${iso(who(PC[i]))}</a>`).join(T('، ', ', '))}</p></div></article>`; }).join('')}</div><div class="more"><a class="btn" href="#/patents">${T('كل البراءات', 'All patents')}</a></div></section>
   ${homeReviews()}
   <section><h2>${T('التعاون بين الكليات', 'Collaboration between colleges')}</h2><p class="sub">${T('عدد الأبحاث المصنفة التي شارك فيها باحثون من كليتين.', 'Ranked papers co-authored by researchers from two colleges.')}</p><div class="panel scroll">${matrix()}</div></section>
-  <section><h2>${T('الأبحاث الأكثر اقتباسًا', 'Most cited papers')}</h2><div class="panel">${D.top.slice(0, 10).map(paper).join('')}<div class="more"><a class="btn" href="#/papers">${T('كل الأبحاث', 'All papers')}</a></div></div></section></div>`;
+  <section><h2>${T('الأبحاث الأكثر اقتباسًا', 'Most cited papers')}</h2><div class="panel">${D.top.slice(0, 10).map(paper).join('')}<div class="more"><a class="btn" href="#/papers">${T('كل الأبحاث', 'All papers')}</a></div></div></section>
+  <section id="centres"><h2>${T('المراكز البحثية', 'Research centres')}</h2><p class="sub">${T('كل مركز قائم بذاته، وباحثوه من أي كلية. حجم الدائرة بحسب عدد الأبحاث، والضغط عليها يفتح صفحة المركز.', 'Each centre stands on its own, with researchers from any college. Circle size follows the number of papers; choose one to open its page.')}</p>${centreMap()}</section></div>`;
+  orbit();
   const i = $('#fs'), s = $('.sug'); i.addEventListener('input', () => { const q = fold(i.value.trim()); s.innerHTML = q.length < 2 ? '' : D.people.filter(p => fold(p.n + ' ' + p.ar).includes(q)).slice(0, 8).map(p => `<a href="#/r/${p.id}">${iso(who(p))}<small>${X(place(p))}</small></a>`).join('') || `<a>${T('لا نتائج بهذا الاسم', 'No match')}</a>`; });
 }
 /* leaders of one college, then of each of its departments */
@@ -159,18 +160,45 @@ function bestOf(i) {
   const c = C[i], m = modeOf(i), ps = D.people.filter(p => p.c === i), ds = c.deps.filter(d => d.id !== 'gen' && d[m].p);
   return `<div class="best" style="${theme(c)}"><h3><a href="#/c/${i}">${X(nm(c))}</a>${m === 'al' ? `<small>${T('كل النشر', 'All publications')}</small>` : ''}</h3>${leaders(c, ps, m)}${ds.length ? `<table class="bt"><tr><th>${T('القسم', 'Department')}<th>${T('الأعلى اقتباسًا', 'Most cited')}<th>${T('الأكثر نشرًا', 'Most published')}<th>${T('البحث الأعلى اقتباسًا', 'Most cited paper')}</tr>${ds.map(d => deptRow(i, d, ps.filter(p => p.d === d.id), m)).join('')}</table>` : ''}</div>`;
 }
-/* diagram: university -> college groups -> colleges -> departments */
-function collegeMap() {
-  const G = D.groups.map(([id, a, e, ids]) => [id, T(a, e), ids.map(i => C[i]).filter(Boolean)]).filter(g => g[2].length), by = i => G.filter(g => i.includes(g[0]));
-  const node = c => { const s = U(c, modeOf(c.id)), ds = c.deps.filter(d => !['gen', 'none'].includes(d.id) && U(d, modeOf(c.id)).p);
-    return `<div class="cn" style="${theme(c)}"><a class="ch0" href="#/c/${c.id}">${motif(c.id)}<h4>${X(nm(c))}</h4><p class="num">${N(s.p)} ${T('بحث', 'papers')} · ${N(s.ci)} ${T('اقتباس', 'citations')} · ${N(s.r)} ${T('باحث', 'researchers')}</p></a>${ds.length ? `<div class="cds">${ds.map(d => `<a href="#/c/${c.id}/${d.id}" style="--c:${d.color}">${X(nm(d))}</a>`).join('')}</div>` : ''}</div>`; };
-  const box = g => `<div class="zb"><h3>${g[1]}</h3><div class="zs">${g[2].map(node).join('')}</div></div>`;
-  return `<section id="colleges"><h2>${T('الكليات والأقسام', 'Colleges and departments')}</h2><p class="sub">${T('اختر كلية أو قسمًا لعرض أبحاثه وباحثيه.', 'Choose a college or department to see its papers and people.')}</p><div class="zmap cmap"><div class="zroot">${T('كليات جامعة نجران', 'Colleges of Najran University')}</div><div class="zbs">${[['health'], ['science', 'other'], ['human']].map(i => `<div class="zcol">${by(i).map(box).join('')}</div>`).join('')}</div></div></section>`;
-}
-/* diagram: university -> centres / units -> each by name */
+/* the centres orbit the university logo; circle size follows the number of papers */
 function centreMap() {
-  const box = (k, t) => { const zs = D.centres.filter(z => z.kind === k); return zs.length ? `<div class="zb"><h3>${t}</h3><div class="zs">${zs.map(z => `<a class="zn" style="${theme(z)}" href="#/z/${z.id}">${motif(z.id)}<h4>${X(nm(z))}</h4><p class="num">${N(z.al.p)} ${T('بحث', 'papers')} · ${N(z.al.ci)} ${T('اقتباس', 'citations')} · ${N(z.al.r)} ${T('باحث', 'researchers')}</p></a>`).join('')}</div></div>` : ''; };
-  return `<div class="zmap"><div class="zroot">${T('المراكز البحثية', 'Research centres')}</div><div class="zbs">${box('centre', T('المراكز', 'Centres'))}${box('unit', T('الوحدات والمعامل', 'Units and labs'))}</div></div>`;
+  const zs = D.centres, one = z => `<a class="ob${z.kind === 'unit' ? ' un' : ''}" style="${theme(z)}" href="#/z/${z.id}" data-p="${z.al.p}"><b>${X(nm(z))}</b><span class="num">${N(z.al.p)} ${T('بحث', 'papers')}</span></a>`;
+  // big and small alternate, so that no side of the ring is crowded
+  const s = [...zs].sort((a, b) => b.al.p - a.al.p), mix = []; while (s.length) { mix.push(s.shift()); if (s.length) mix.push(s.pop()); }
+  return `<div class="orbit"><svg aria-hidden="true"></svg><div class="core"><img src="assets/logo.png?v=11" alt="${T('جامعة نجران', 'Najran University')}"></div>${mix.map(one).join('')}</div>`;
+}
+let orbitRaf = 0;
+function orbit() {
+  cancelAnimationFrame(orbitRaf); const el = $('.orbit'); if (!el) return; const ob = [...el.querySelectorAll('.ob')], svg = el.querySelector('svg'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H, k, rx, ry, tab, len, off = 0, last = 0, hold = false, seen = true;
+  const size = () => {
+    W = el.clientWidth; const tall = W < 760; k = tall ? 1 : Math.min(1, W / 1150); H = tall ? 960 : Math.min(700, W * .62); el.style.height = H + 'px';
+    const lo = tall ? 106 : 128 * k, hi = tall ? 122 : 196 * k, mp = Math.max(...ob.map(o => +o.dataset.p)); let big = 0;
+    ob.forEach(o => { const d = Math.round(lo + (hi - lo) * Math.sqrt(o.dataset.p / mp)); o._d = d; big = Math.max(big, d); o.style.width = o.style.height = d + 'px'; const b = o.firstElementChild; for (let f = tall ? 12 : 15; f >= 10.5; f -= .5) { b.style.fontSize = f + 'px'; if (b.offsetHeight + o.lastElementChild.offsetHeight <= d * .8 && b.scrollWidth <= b.clientWidth) break; } });
+    rx = W / 2 - big / 2 - (tall ? 2 : 24 * k); ry = H / 2 - big / 2 - 14;
+    if (tall) rx = Math.min(rx, 200);
+    const c = Math.round(tall ? Math.min(100, 2 * rx - big - 4) : 200 * k), cr = el.querySelector('.core'); cr.style.width = cr.style.height = c + 'px'; cr.style.margin = -c / 2 + 'px';
+    // an ellipse on wide screens, a track with round ends on narrow ones
+    const st = ry - rx, pt = a => { const x = rx * Math.cos(a), s = Math.sin(a); if (!tall) return [x, ry * s]; const per = 2 * Math.PI * rx + 4 * st; let d = a / (2 * Math.PI) * per, q = Math.PI * rx; for (const [l, f] of [[st, v => [rx, v]], [q, v => [rx * Math.cos(v / rx), st + rx * Math.sin(v / rx)]], [2 * st, v => [-rx, st - v]], [q, v => [-rx * Math.cos(v / rx), -st - rx * Math.sin(v / rx)]], [st + 1, v => [rx, -st + v]]]) { if (d <= l) return f(d); d -= l; } return [rx, 0]; };
+    el._pt = pt;
+    // equal steps along the ellipse, so neighbours keep their distance everywhere
+    tab = [[0, 0]]; len = 0; let [px, py] = pt(0); for (let i = 1; i <= 720; i++) { const a = i * Math.PI / 360, [x, y] = pt(a); len += Math.hypot(x - px, y - py); tab.push([len, a]); px = x; py = y; }
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const e = (m, c) => `<rect class="${c}" x="${W / 2 - rx * m}" y="${H / 2 - ry * m}" width="${2 * rx * m}" height="${2 * ry * m}" rx="${rx * m}" ry="${(tall ? rx : ry) * m}"/>`;
+    svg.innerHTML = e(1, 'o1') + (tall ? '' : e(.72, 'o2') + e(.46, 'o2')) + ob.map(() => '<line/>').join('') + ob.map(() => '<circle r="3.5"/>').join('');
+  };
+  const at = s => { s = ((s % len) + len) % len; let a = 0, b = 720; while (b - a > 1) { const m = (a + b) >> 1; tab[m][0] <= s ? a = m : b = m; } const f = (s - tab[a][0]) / (tab[b][0] - tab[a][0] || 1); return tab[a][1] + f * (tab[b][1] - tab[a][1]); };
+  const put = now => { const L = svg.querySelectorAll('line'), K = svg.querySelectorAll('circle');
+    // the arc given to each circle grows with its size
+    const tot = ob.reduce((s, o) => s + o._d, 0), gap = (len - tot) / ob.length; let s = off - len / 4 - ob[0]._d / 2;
+    ob.forEach((o, i) => { const a = at(s + o._d / 2), [ox, oy] = el._pt(a), x = W / 2 + ox, y = H / 2 + oy; s += o._d + gap; o.style.transform = `translate(${x - o._d / 2}px,${y - o._d / 2}px)`;
+      L[i].setAttribute('x1', W / 2); L[i].setAttribute('y1', H / 2); L[i].setAttribute('x2', x); L[i].setAttribute('y2', y); const f = still ? .5 : (now / 5200 + i * .37) % 1; K[i].setAttribute('cx', W / 2 + (x - W / 2) * f); K[i].setAttribute('cy', H / 2 + (y - H / 2) * f); }); };
+  const step = now => { if (!el.isConnected) return; if (seen && !document.hidden) { const dt = Math.min(60, now - last); if (!hold) off += len * dt / 170000; put(now); } last = now; orbitRaf = requestAnimationFrame(step); };
+  size(); put(0); new ResizeObserver(() => { if (el.isConnected && el.clientWidth !== W) { size(); put(performance.now()); } }).observe(el);
+  if (still) return;
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }).observe(el);
+  // stands still while someone points at, touches or tabs to a circle
+  ob.forEach(o => { o.addEventListener('pointerenter', () => hold = true); o.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hold = false; }); o.addEventListener('focus', () => hold = true); o.addEventListener('blur', () => hold = false); });
+  orbitRaf = requestAnimationFrame(step);
 }
 async function vCentre(id) {
   const z = Z[id]; if (!z) return vHome(); const key = 'z-' + id, m = MODE[key] || 'al', S = U(z, m), o = m === 'al' ? 3 : 0;
@@ -259,12 +287,15 @@ function vMethod() { const x = D.drop, li = a => `<ul>${a.map(s => `<li>${s}</li
 /* ---------- shell ---------- */
 function shell() {
   document.documentElement.lang = L; document.documentElement.dir = T('rtl', 'ltr'); $('#brandt').innerHTML = T('لوحة التميّز<br>البحثي', 'Research<br>Excellence'); $('#menu').textContent = T('القائمة', 'Menu');
-  $('#nav').innerHTML = [['#/', T('الرئيسية', 'Home')], ['#/colleges', T('الكليات', 'Colleges')], ['#/centres', T('المراكز', 'Centres')], ['#/people', T('الباحثون', 'Researchers')], ['#/papers', T('الأبحاث', 'Papers')], ['#/patents', T('البراءات', 'Patents')], ['#/reviews', T('تحكيم الأبحاث', 'Peer review')], ['#/method', T('المنهجية', 'Method')]].map(([h, t]) => `<a href="${h}">${t}</a>`).join('') + `<button id="lang">${T('English', 'العربية')}</button>`;
+  const link = ([h, x]) => `<a href="${h}">${x}</a>`, cg = D.groups.map(([, a, e, ids]) => [T(a, e), ids.map(i => C[i]).filter(c => c && c.id !== 'res')]).filter(g => g[1].length);
+  $('#nav').innerHTML = link(['#/', T('الرئيسية', 'Home')]) + `<div class="dd"><button id="ddb" aria-expanded="false" aria-controls="ddp">${T('الكليات', 'Colleges')}<i aria-hidden="true"></i></button><div id="ddp">${cg.map(([g, cs]) => `<div><h3>${g}</h3>${cs.map(c => `<a href="#/c/${c.id}" style="--c:${c.color}">${X(nm(c))}</a>`).join('')}</div>`).join('')}</div></div>`
+    + [['#/papers', T('الأبحاث', 'Papers')], ['#/people', T('الباحثون', 'Researchers')], ['#/patents', T('البراءات', 'Patents')], ['#/reviews', T('تحكيم الأبحاث', 'Peer review')], ['#/centres', T('المراكز البحثية', 'Research centres')], ['#/method', T('المنهجية', 'Method')]].map(link).join('') + `<button id="lang">${T('English', 'العربية')}</button>`;
   $('#foot').innerHTML = `<div class="wrap"><img src="assets/logo-light.png?v=4" alt=""><p>${T('المصادر: OpenAlex وSCImago وRetraction Watch وGoogle Patents. ', 'Sources: OpenAlex, SCImago, Retraction Watch and Google Patents. ')}<a href="#/method">${T('كيف حُسبت الأرقام', 'How figures are calculated')}</a>.<br>${T('آخر تحديث: ', 'Updated: ')}${D.updated}</p></div>`;
 }
 let tick = 0;
+const drop = o => { $('#ddb').setAttribute('aria-expanded', o); $('#ddp').classList.toggle('open', o); };
 async function route(keep) {
-  const [a, b, c] = location.hash.replace(/^#\/?/, '').split('/'); $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false);
+  const [a, b, c] = location.hash.replace(/^#\/?/, '').split('/'); $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false); drop(false); $('#ddb').classList.toggle('on', a === 'c');
   document.querySelectorAll('#nav a').forEach(x => x.getAttribute('href') === '#/' + (a && !['c', 'r', 'z'].includes(a) ? a : '') && !['c', 'r', 'z'].includes(a) ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
   const k = ++tick; if (!keep) scrollTo({top: 0, behavior: 'instant'});
   await ({z: () => vCentre(b), colleges: () => { vHome(); $('#colleges').scrollIntoView({behavior: 'instant'}); }, centres: () => { vHome(); $('#centres').scrollIntoView({behavior: 'instant'}); }, c: () => vUnit(b, c), r: () => vPerson(b), people: vPeople, papers: vPapers, reviews: vReviews, patents: vPatents, method: vMethod}[a] || vHome)();
@@ -272,6 +303,7 @@ async function route(keep) {
 }
 document.addEventListener('click', e => { const t = e.target;
   if (t.id === 'lang') { L = L === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('lang', L); } catch (x) {} shell(); route(); }
+  const db = t.closest && t.closest('#ddb'); if (db) drop(db.getAttribute('aria-expanded') !== 'true'); else if (!(t.closest && t.closest('#ddp'))) drop(false); else if (t.closest('a')) { drop(false); $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false); }
   if (t.id === 'menu') t.setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
   if ('all' in t.dataset) { const ds = [...document.querySelectorAll('#best details')], o = !ds.every(d => d.open); ds.forEach(d => d.open = o); t.textContent = o ? T('إغلاق الأقسام', 'Close departments') : T('فتح كل الأقسام', 'Open all departments'); }
   if (t.closest('[data-print]')) print();
@@ -279,6 +311,7 @@ document.addEventListener('click', e => { const t = e.target;
   const c = t.closest('[data-copy]'); if (c && navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(() => { const o = $('#toast'); o.textContent = T('نُسخ للصقه في البحث: ', 'Copied to paste in the search: ') + c.dataset.copy; o.style.opacity = 1; setTimeout(() => o.style.opacity = 0, 5000); }, () => {}); });
 document.addEventListener('pointermove', e => { const h = e.target.closest && e.target.closest('[data-tip]'), o = $('#tip'); if (!h) { o.style.opacity = 0; return; } const [y, t, q] = h.dataset.tip.split('|');
   o.innerHTML = `<b>${y}</b>: ${N(t)} ${T('بحث', 'papers')}${!q ? '' : '<br>' + q.split(',').map((n, i) => `${QN((i + 1) % 5)}: ${n || 0}`).filter((_, i) => i < 4 || +q.split(',')[4]).join(' · ')}`; o.style.opacity = 1; o.style.left = Math.min(e.clientX + 14, innerWidth - 230) + 'px'; o.style.top = e.clientY + 14 + 'px'; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#ddp') && $('#ddp').classList.contains('open')) { drop(false); $('#ddb').focus(); } });
 addEventListener('hashchange', () => { route(); app.focus({preventScroll: true}); });
 new MutationObserver(() => { if (app.firstElementChild !== app._f) { app._f = app.firstElementChild; Motion(app); } }).observe(app, {childList: true});
 fetch('data/main.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; d.colleges.forEach(c => C[c.id] = c); d.people.forEach(p => PC[p.id] = p); d.centres.forEach(z => Z[z.id] = z); shell(); route(); }).catch(e => { console.error(e); app.innerHTML = '<div class="wrap load">تعذر تحميل البيانات. أعد تحميل الصفحة.</div>'; });
