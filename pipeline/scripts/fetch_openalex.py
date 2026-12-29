@@ -1,0 +1,45 @@
+"""Download the university's works and author profiles from OpenAlex, and the Retraction Watch
+list published by Crossref, into raw/ (not committed). About one minute."""
+import csv, datetime, io, json, os, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+RAW = os.environ.get('NU_RAW', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'raw')); os.makedirs(RAW, exist_ok=True)
+INST = 'I47164929'; N = 'https://openalex.org/' + INST; Y = datetime.date.today().year
+SEL = 'id,doi,title,publication_year,publication_date,type,is_retracted,is_paratext,cited_by_count,primary_location,open_access,authorships,topics,primary_topic,ids'
+
+def get(path, p):
+    u = f'https://api.openalex.org/{path}?' + urllib.parse.urlencode(p)
+    for t in range(6):
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-dashboard'}), timeout=90))
+        except Exception as e: err = e; time.sleep(1 + 2 * t)
+    raise err
+
+def part(f):
+    out, pg = {}, 1
+    while True:
+        d = get('works', {'filter': f'institutions.id:{INST},' + f, 'per_page': 100, 'page': pg, 'select': SEL, 'sort': 'publication_date'})
+        for w in d['results']: out[w['id']] = w
+        if pg * 100 >= d['meta']['count']: break
+        pg += 1
+    if len(out) != d['meta']['count']: raise SystemExit(f'incomplete download: {f} {len(out)} of {d["meta"]["count"]}')
+    return out
+
+parts = ['publication_year:2007-2015'] + [f'publication_year:{y}' for y in range(2016, Y + 1)] + ['publication_year:2007-%d,is_retracted:true' % Y]
+allw = {}
+with ThreadPoolExecutor(4) as ex:
+    for o in ex.map(part, parts): allw.update(o)
+if len(allw) < 9000: raise SystemExit('far fewer works than expected; keeping the previous data')
+with open(os.path.join(RAW, 'works.jsonl'), 'w', encoding='utf8') as fh:
+    for w in allw.values(): fh.write(json.dumps(w, ensure_ascii=False) + '\n')
+print('works', len(allw))
+
+ids = sorted({a['author']['id'].rsplit('/', 1)[-1] for w in allw.values() for a in w['authorships'] if a['author']['id'] and any(i['id'] == N for i in a['institutions'])})
+ch = [ids[i:i + 100] for i in range(0, len(ids), 100)]
+f = lambda c: get('authors', {'filter': 'openalex:' + '|'.join(c), 'per_page': 100, 'select': 'id,orcid,display_name,works_count,cited_by_count,summary_stats,affiliations'})['results']
+with ThreadPoolExecutor(4) as ex: au = [a for x in ex.map(f, ch) for a in x]
+json.dump(au, open(os.path.join(RAW, 'authors.json'), 'w', encoding='utf8'), ensure_ascii=False); print('authors', len(au))
+
+try:
+    t = urllib.request.urlopen('https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv', timeout=100).read().decode('utf8', 'replace')
+    d = sorted({r['OriginalPaperDOI'].strip().lower() for r in csv.DictReader(io.StringIO(t)) if r['RetractionNature'].strip() == 'Retraction' and r['OriginalPaperDOI'].startswith('10.')})
+    json.dump(d, open(os.path.join(RAW, 'retraction_watch.json'), 'w')); print('retraction watch', len(d))
+except Exception as e: print('Retraction Watch not updated:', e)

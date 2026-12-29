@@ -1,0 +1,28 @@
+name: تحديث بيانات لوحة التميز البحثي
+on:
+  schedule:
+    - cron: "0 3 2 * *"   # ثاني يوم من كل شهر
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: update, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python pipeline/scripts/fetch_openalex.py
+      - run: python pipeline/scripts/fetch_patents.py || echo "تعذر تحديث البراءات، تبقى النسخة المحفوظة"
+      - run: python pipeline/scripts/build_site.py
+      - name: حفظ ونشر
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data pipeline/data
+          git diff --cached --quiet && exit 0
+          git commit -m "تحديث شهري للبيانات" && git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
