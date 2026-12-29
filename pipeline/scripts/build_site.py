@@ -243,12 +243,6 @@ for x in full_rec + basic:
     for i in m: people[i]['pat'].append(x['number'])
     patents.append(dict(n=x['number'], t=x['title'].strip().rstrip('.'), inv=x['inventors'], as_=x['assignees'], g=g, y=int((ds.get('issue') or ds.get('') or ds['dateSubmitted'])[:4]), m=m))
 
-photos = load(os.path.join(DATA, 'photos.json'), {})
-for q in people.values():
-    # a profile may be merged into another one later, so every id it has had is tried
-    f = next((photos[i]['file'] for i in [q['id'], *q['ids']] if i in photos), None)
-    if f: q['ph'] = f
-
 # ---------- papers ----------
 owner = {i: a for a, q in people.items() for i in [a] + q['ids']}
 censtat, cenfolk, nowhere = collections.defaultdict(set), collections.defaultdict(set), 0

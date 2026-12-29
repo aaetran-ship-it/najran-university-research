@@ -20,10 +20,6 @@ const country = c => { try { return new Intl.DisplayNames([L], {type: 'region'})
 
 const motif = k => `<canvas class="motif" data-m="${k}" aria-hidden="true"></canvas>`;
 const theme = c => `--c:${c.color};--deep:${c.deep || `color-mix(in srgb, ${c.color} 52%, #0b1220)`}`;
-const face = (p, s) => p.ph ? `<img src="${X(p.ph)}" width="${s}" height="${s}" alt="" loading="lazy">` :
-  `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#E6EAF0"/><circle cx="24" cy="18.5" r="8" fill="#A9B4C4"/><path d="M8.5 42.4C9.8 33.6 16 29.5 24 29.5s14.2 4.1 15.5 12.9V48h-31z" fill="#A9B4C4"/></svg>`;
-/* a round photo with a ring in the college's colour; people without a photo get the same frame */
-const av = (p, s) => `<span class="av" style="--s:${s}px;--a:${(p.c === 'res' ? Z[p.z[0]] : C[p.c])?.color || '#1D3F72'}">${face(p, s)}</span>`;
 
 /* ---------- pieces ---------- */
 const figs = a => `<dl class="figs">${a.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join('')}</dl>`;
@@ -47,13 +43,14 @@ function yearChart(yq, plain) {
 }
 const hbars = (title, rows, sub = '') => { const m = Math.max(...rows.map(r => r[1]), 1); return `<div class="panel"><h3>${title}</h3>${sub ? `<p class="cnt">${sub}</p>` : ''}<div class="hb">${rows.map(([k, v]) => `<span>${iso(k)}</span><span class="b" style="width:${100 * v / m}%"></span><span class="num">${N(v)}</span>`).join('')}</div></div>`; };
 const Z = {}, place = p => { if (p.c === 'res') return p.z.length ? nm(Z[p.z[0]]) : T('جامعة نجران', 'Najran University'); const c = C[p.c], d = c.deps.find(x => x.id === p.d); return nm(c) + (p.d !== 'gen' ? T('، ', ', ') + nm(d) : ''); };
-const whoCell = (p, pl) => `<a class="who" href="#/r/${p.id}">${av(p, 46)}<span><b>${iso(who(p))}</b>${other(p) ? `<small>${iso(other(p))}</small>` : ''}${pl ? `<small>${X(place(p))}</small>` : ''}</span></a>`;
+const tint = p => `--c:${(p.c === 'res' ? Z[p.z[0]] : C[p.c])?.color || '#1D3F72'}`;
+const whoCell = (p, pl) => `<a class="who" href="#/r/${p.id}"><span><b>${iso(who(p))}</b>${other(p) ? `<small>${iso(other(p))}</small>` : ''}${pl ? `<small>${X(place(p))}</small>` : ''}</span></a>`;
 function stars(ps) {
   if (ps.length < 3 || !ps.some(p => p.ci)) return ''; const best = f => ps.reduce((a, b) => f(b) > f(a) ? b : a), recent = ps.filter(p => p.y1 >= D.last - 4);
   const pick = [[T('الأعلى اقتباسًا', 'Most cited'), best(p => p.ci), p => N(p.ci) + ' ' + T('اقتباس', 'citations')], [T('الأعلى في مؤشر h', 'Highest h-index'), best(p => p.h), p => 'h = ' + p.h],
     [T('الأكثر نشرًا في Q1', 'Most Q1 papers'), best(p => p.q[0] * 1e6 + p.ci), p => N(p.q[0]) + ' ' + T('بحث Q1', 'Q1 papers')]];
   if (recent.length > 2) { const b = recent.reduce((a, b) => b.ci > a.ci ? b : a); pick.push([T('الأبرز بين من بدأ النشر باسم الجامعة منذ ', 'Leading among those first publishing here since ') + (D.last - 4), b, p => N(p.ci) + ' ' + T('اقتباس', 'citations')]); }
-  return `<section><h2>${T('المتميزون بحثيًا', 'Research leaders')}</h2><p class="sub">${T('محسوبة من الأبحاث المعروضة في هذه الصفحة والمنشورة باسم جامعة نجران.', 'Based on the papers shown on this page, signed with Najran University.')}</p><div class="star">${pick.map(([k, p, f]) => `<a href="#/r/${p.id}">${av(p, 74)}<span><small>${k}</small><b>${iso(who(p))}</b><strong>${f(p)}</strong></span></a>`).join('')}</div></section>`;
+  return `<section><h2>${T('المتميزون بحثيًا', 'Research leaders')}</h2><p class="sub">${T('محسوبة من الأبحاث المعروضة في هذه الصفحة والمنشورة باسم جامعة نجران.', 'Based on the papers shown on this page, signed with Najran University.')}</p><div class="star">${pick.map(([k, p, f]) => `<a style="${tint(p)}" href="#/r/${p.id}"><span><small>${k}</small><b>${iso(who(p))}</b><strong>${f(p)}</strong></span></a>`).join('')}</div></section>`;
 }
 function peopleTable(el, ps, pl, withDept) {
   let key = 'ci', n = 25, qs = '', col = ''; const H = [['p', T('الأبحاث', 'Papers')], ['ci', T('الاقتباسات', 'Citations')], ['h', T('مؤشر h', 'h-index')], ['q1', 'Q1'], ['pat', T('البراءات', 'Patents')], ['rev', T('التحكيم', 'Reviews')], ['th', T('h الكلي', 'Overall h')]];
@@ -150,7 +147,7 @@ function prints() {
 }
 function leaders(u, ps, m) {
   const f = folk(ps, m); if (!f.length) return ''; const top = k => f.reduce((a, b) => b[k] > a[k] || (b[k] === a[k] && b.ci > a.ci) ? b : a), a = top('ci'), b = top('p'), p = U(u, m).tp;
-  const w = (k, r, v) => `<a class="ld" href="#/r/${r.id}">${av(r, 62)}<span><small>${k}</small><b>${iso(who(r))}</b><small class="num">${v}</small></span></a>`;
+  const w = (k, r, v) => `<a class="ld" href="#/r/${r.id}"><span><small>${k}</small><b>${iso(who(r))}</b><small class="num">${v}</small></span></a>`;
   return `<div class="lds">${a.ci ? w(T('الأعلى اقتباسًا', 'Most cited'), a, N(a.ci) + ' ' + T('اقتباس', 'citations') + ' · h ' + a.h) : ''}${w(T('الأكثر نشرًا', 'Most published'), b, N(b.p) + ' ' + T('بحث', 'papers'))}${p && p.c ? `<div class="ld"><span><small>${T('البحث الأعلى اقتباسًا', 'Most cited paper')}</small><b dir="auto">${p.d ? `<a href="${X(safeDoi(p.d))}" target="_blank" rel="noopener">${X(p.t)}</a>` : X(p.t)}</b><small class="num">${N(p.c)} ${T('اقتباس', 'citations')} · ${p.y} · ${QN(p.q)}</small></span></div>` : ''}</div>`;
 }
 function deptRow(i, d, ps, m) {
@@ -230,7 +227,7 @@ async function vPerson(id) {
   const q = encodeURIComponent, sch = p.ln.gsu ? X(p.ln.gsu) : p.gs ? `https://scholar.google.com/citations?user=${q(p.gs)}` : `https://scholar.google.com/scholar?q=${q(`author:"${who(p)}"`)}`;
   const l = (u, t, copy) => `<a class="btn" target="_blank" rel="noopener" href="${u}" ${copy ? `data-copy="${X(copy)}"` : ''}>${t}</a>`;
   app.innerHTML = `<div class="hero" style="${theme(th)}">${motif(th.id)}<div class="wrap"><img class="printlogo" src="assets/logo-light.png?v=4" alt=""><p class="crumb"><a href="#/">${T('جامعة نجران', 'Najran University')}</a>${p.c !== 'res' ? ` ‹ <a href="#/c/${p.c}">${X(nm(c))}</a> ‹ <a href="#/c/${p.c}/${p.d}">${X(nm(d))}</a>` : ''}</p>
-  <div class="prof">${av(p, 128)}<div><h1>${iso(who(p))}</h1><p class="lead">${other(p) ? iso(other(p)) + T('، ', ', ') : ''}${L === 'ar' && p.rank ? X(p.rank) + '، ' : ''}${X(place(p))}</p>${p.z.length ? `<p class="zl">${T('نشر باسم:', 'Published under:')} ${p.z.map(i => `<a href="#/z/${i}">${X(nm(Z[i]))}</a>`).join(T('، ', ', '))}</p>` : ''}</div></div>
+  <div class="prof"><div><h1>${iso(who(p))}</h1><p class="lead">${other(p) ? iso(other(p)) + T('، ', ', ') : ''}${L === 'ar' && p.rank ? X(p.rank) + '، ' : ''}${X(place(p))}</p>${p.z.length ? `<p class="zl">${T('نشر باسم:', 'Published under:')} ${p.z.map(i => `<a href="#/z/${i}">${X(nm(Z[i]))}</a>`).join(T('، ', ', '))}</p>` : ''}</div></div>
   ${figs([[m === 'al' ? T('كل النشر باسم الجامعة', 'All publications here') : T('بحث مصنف باسم الجامعة', 'Ranked papers here'), N(p.p)], [T('اقتباساتها', 'Their citations'), N(p.ci)], [T('مؤشر h منها', 'h-index from them'), p.h], ['Q1', N(p.q[0])], [T('براءة اختراع', 'Patents'), p.pat.length], ...(p.rev ? [[T('تحكيم موثق', 'Verified reviews'), N(p.rev.total)]] : []), [T('سنوات النشر', 'Years'), p.y1 === p.y2 ? p.y1 : `<bdi dir="ltr">${p.y1}–${p.y2}</bdi>`]])}
   <div class="links">${l(sch, 'Google Scholar')}${p.ln.ws ? l('https://www.webofscience.com/wos/author/record/' + q(p.ln.ws), 'Web of Science') : l('https://www.webofscience.com/wos/author/search', 'Web of Science', p.or_ || p.n)}${p.ln.sc ? l('https://www.scopus.com/authid/detail.uri?authorId=' + q(p.ln.sc), 'Scopus') : l('https://www.scopus.com/freelookup/form/author.uri', 'Scopus', p.or_ || p.n)}${p.or_ ? l('https://orcid.org/' + q(p.or_), 'ORCID') : ''}${p.id[0] === 'A' ? l('https://openalex.org/' + q(p.id), 'OpenAlex') : ''}</div>${seg(p.c, m)}</div></div>
   <div class="wrap" style="${theme(th)}">${p.id[0] !== 'A' ? '' : `<p class="note">${T(`كامل السجل في OpenAlex (بكل الجهات وكل أنواع النشر): ${N(p.tw)} عملًا، ${N(p.tc)} اقتباسًا، مؤشر h ‏${p.th}.`, `Full OpenAlex profile (all affiliations and types): ${N(p.tw)} works, ${N(p.tc)} citations, h-index ${p.th}.`)}${p.mix ? ' ' + T('هذا السجل يضم جهات كثيرة، وقد يخلط أشخاصًا يحملون الاسم نفسه.', 'It spans many institutions and may mix people who share this name.') : ''}</p>`}
@@ -239,7 +236,7 @@ async function vPerson(id) {
   ${p.rev ? `<section><h2>${T('التحكيم في المجلات', 'Peer review')}</h2><p class="sub">${T('من السجل العام في ORCID.', 'From the public ORCID record.')}</p>${hbars(T('المجلات', 'Journals'), p.rev.journals.slice(0, 15).map(j => [j.j, j.n]))}</section>` : ''}<section id="co"></section></div>`;
   await fill($('#pb'), async el => { const ps = (await papersOf(p.c)).filter(x => x.m.includes(id) && (m === 'al' || x.q)), yq = {}; ps.forEach(x => (yq[x.y] ||= [0, 0, 0, 0, 0])[(x.q || 5) - 1]++); $('#yc').innerHTML = yearChart(yq); papersBox(el, ps, p.n.replace(/\W+/g, '-'));
     const co = {}; ps.forEach(x => x.m.forEach(i => { if (i !== id) co[i] = (co[i] || 0) + 1; })); const r = Object.entries(co).filter(([i]) => PC[i]).sort((a, b) => b[1] - a[1]).slice(0, 9);
-    if (r.length) $('#co').innerHTML = `<h2>${T('أبرز المتعاونين داخل الجامعة', 'Main collaborators here')}</h2><div class="star" style="margin-top:14px">${r.map(([i, n]) => `<a href="#/r/${i}">${av(PC[i], 58)}<span><b>${iso(who(PC[i]))}</b><small>${X(place(PC[i]))}</small><small>${N(n)} ${T('بحث مشترك', 'joint papers')}</small></span></a>`).join('')}</div>`; });
+    if (r.length) $('#co').innerHTML = `<h2>${T('أبرز المتعاونين داخل الجامعة', 'Main collaborators here')}</h2><div class="star" style="margin-top:14px">${r.map(([i, n]) => `<a style="${tint(PC[i])}" href="#/r/${i}"><span><b>${iso(who(PC[i]))}</b><small>${X(place(PC[i]))}</small><small>${N(n)} ${T('بحث مشترك', 'joint papers')}</small></span></a>`).join('')}</div>`; });
 }
 const page = (h, p, b) => { app.innerHTML = `<div class="wrap"><section><h1 style="font-size:32px;color:var(--navy)">${h}</h1><p class="sub">${p}</p>${b}</section></div>`; };
 function vPeople() { const m = MODE.people || 'rk'; page(T('الباحثون', 'Researchers'), T('كل من نشر باسم جامعة نجران. الأرقام من الأبحاث المنشورة باسمها، و«h الكلي» من كامل سجل الباحث في OpenAlex. النجمة تعني أن السجل قد يخلط أشخاصًا بالاسم نفسه.', 'Everyone who published under Najran University’s name. Figures come from those papers; “Overall h” is the full OpenAlex profile. An asterisk marks profiles that may mix namesakes.'), seg('people', m) + '<div class="panel" id="pt"></div>'); peopleTable($('#pt'), folk(D.people, m), true, true); }
