@@ -15,9 +15,9 @@ def pace():  # at most 5 requests a second in total
     with LOCK:
         time.sleep(max(0, LAST[0] + .2 - time.time())); LAST[0] = time.time()
 
-def get(path, p):
+def get(path, p, tries=6):
     u = f'https://api.openalex.org/{path}?' + urllib.parse.urlencode(p)
-    for t in range(6):
+    for t in range(tries):
         pace()
         try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-dashboard', **({'Authorization': 'Bearer ' + KEY} if KEY else {})}), timeout=90))
         except urllib.error.HTTPError as e:
@@ -29,10 +29,10 @@ def get(path, p):
         except Exception as e: err = e; time.sleep(1 + 2 * t)
     raise Busy(str(err)) if getattr(err, 'code', 0) == 429 else err
 
-def part(f, base=f'institutions.id:{INST},'):
+def part(f, base=f'institutions.id:{INST},', tries=6):
     out, pg = {}, 1
     while True:
-        d = get('works', {'filter': base + f, 'per_page': 100, 'page': pg, 'select': SEL, 'sort': 'publication_date'})
+        d = get('works', {'filter': base + f, 'per_page': 100, 'page': pg, 'select': SEL, 'sort': 'publication_date'}, tries)
         for w in d['results']: out[w['id']] = w
         if pg * 100 >= d['meta']['count']: break
         pg += 1
@@ -40,7 +40,7 @@ def part(f, base=f'institutions.id:{INST},'):
     return out
 
 def busy(kind, e, tb):
-    if issubclass(kind, Busy): print('OpenAlex allowance used up for today:', e, flush=True); os._exit(75)
+    if issubclass(kind, Busy): print('OpenAlex is limiting requests:', e, flush=True); os._exit(75)
     sys.__excepthook__(kind, e, tb)
 sys.excepthook = busy
 
@@ -48,9 +48,18 @@ parts = ['publication_year:2007-2015'] + [f'publication_year:{y}' for y in range
 allw = {}
 with ThreadPoolExecutor(3) as ex:
     for o in ex.map(part, parts): allw.update(o)
+EXTRA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'extra_works.json')
+extra = set(json.load(open(EXTRA))) if os.path.exists(EXTRA) else set(); limited = False
 # papers that print the university's name but that OpenAlex has not linked to it
 for s in ('"najran university"', '"university of najran"', '"جامعة نجران"', '"جامعه نجران"'):
-    o = part(f'publication_year:2007-{Y},institutions.id:!{INST}', f'raw_affiliation_strings.search:{s},'); allw.update(o); print(s, len(o))
+    if limited: break
+    try: o = part(f'publication_year:2007-{Y},institutions.id:!{INST}', f'raw_affiliation_strings.search:{s},', 3); extra |= {i.rsplit('/', 1)[-1] for i in o}; allw.update(o); print(s, len(o))
+    except Busy: limited = True; print('text search is limited right now: using the saved list; new unlinked papers wait for the next run')
+# re-read every paper found this way before, so that none is lost and its citations stay current
+todo = [i for i in sorted(extra) if 'https://openalex.org/' + i not in allw]
+for i in range(0, len(todo), 100):
+    for w in get('works', {'filter': 'openalex:' + '|'.join(todo[i:i + 100]), 'per_page': 100, 'select': SEL})['results']: allw[w['id']] = w
+json.dump(sorted(extra), open(EXTRA, 'w'))
 if len(allw) < 9000: raise SystemExit('far fewer works than expected; keeping the previous data')
 with open(os.path.join(RAW, 'works.jsonl'), 'w', encoding='utf8') as fh:
     for w in allw.values(): fh.write(json.dumps(w, ensure_ascii=False) + '\n')
