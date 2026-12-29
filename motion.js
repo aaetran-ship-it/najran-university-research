@@ -112,3 +112,20 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() 
 document.addEventListener('visibilitychange', kick); still.addEventListener('change', kick);
 if (document.fonts) document.fonts.ready.then(() => live.forEach(c => c.on && draw(c, performance.now() / 1000)));
 })();
+
+/* figures count up from zero when they first come into view after a page opens. The printed text is put back
+   exactly at the end, and at once for printing or if the tab is hidden. Not run when reduced motion is asked for */
+(() => {
+  const FIG = /^([^\d]*)(\d[\d,]*(?:\.\d+)?)([^\d]*)$/, run = new Set(), calm = matchMedia('(prefers-reduced-motion: reduce)'); let list = [];
+  const end = c => { c.el.firstChild ? c.el.firstChild.data = c.txt : c.el.textContent = c.txt; c.el.style.minWidth = ''; run.delete(c); };
+  const begin = c => { const m = c.txt.match(FIG), to = +m[2].replace(/,/g, ''), dec = (m[2].split('.')[1] || '').length, T = 1700, f = {minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: m[2].includes(',')};
+    let t0 = 0; run.add(c); c.el.style.minWidth = Math.ceil(c.el.getBoundingClientRect().width) + 'px';
+    const step = t => { if (!run.has(c)) return; t0 = t0 || t; const k = Math.min(1, (t - t0) / T); if (k >= 1 || !c.el.isConnected) return end(c);
+      c.el.firstChild.data = m[1] + (to * (1 - (1 - k) ** 3)).toLocaleString('en-US', f) + m[3]; requestAnimationFrame(step); };
+    requestAnimationFrame(step); setTimeout(() => run.has(c) && end(c), T + 900); };
+  const see = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; see.unobserve(e.target); const c = list.find(c => c.el === e.target); if (c && !document.hidden) begin(c); }));
+  const all = () => [...run].forEach(end);
+  addEventListener('beforeprint', () => { see.disconnect(); all(); }); document.addEventListener('visibilitychange', () => document.hidden && all());
+  window.CountUp = root => { see.disconnect(); all(); list = []; if (calm.matches) return;
+    root.querySelectorAll('.figs dd,.gl strong,.fp strong.num,.col .m b,.star strong,.dep dd').forEach(el => { const txt = el.textContent; if (el.childNodes.length === 1 && el.firstChild.nodeType === 3 && FIG.test(txt)) { list.push({el, txt}); see.observe(el); } }); };
+})();
