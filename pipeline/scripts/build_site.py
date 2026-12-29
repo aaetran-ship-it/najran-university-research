@@ -304,7 +304,7 @@ for z, (kind, ar, en, _, color, deep) in ((k, units.CENTRES[k]) for k in units.O
     f3 = lambda ps: [len(ps), sum(p['c'] for p in ps), h([p['c'] for p in ps])]
     folk = [people[i] for i in mine]
     st = stats(censtat[z], folk); st['rk']['r'] = sum(1 for v in mine.values() if any(p['q'] for p in v))
-    cens.append(dict(id=z, kind=kind, ar=ar, en=en, color=color, deep=deep, pat=0, m={i: f3([p for p in v if p['q']]) + f3(v) + [sum(p['q'] == 1 for p in v)] for i, v in mine.items()},
+    cens.append(dict(was=units.FORMER.get(z), id=z, kind=kind, ar=ar, en=en, color=color, deep=deep, pat=0, m={i: f3([p for p in v if p['q']]) + f3(v) + [sum(p['q'] == 1 for p in v)] for i, v in mine.items()},
         cols=collections.Counter(q['c'] for q in folk if q['c'] != 'res').most_common(), **st))
     json.dump(dict(papers=sub), open(os.path.join(OUT, f'papers-z-{z}.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 top = sorted((p for p in papers if p['q']), key=lambda p: -p['c'])[:20]

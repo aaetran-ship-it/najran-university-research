@@ -196,8 +196,7 @@ def classify(raw):
 # --- Research centres, units and labs: independent of the colleges ---
 # id -> (kind, Arabic, English, regex on the folded string, colour, deep shade, motif)
 CENTRES = {
- 'pcsed': ('centre', 'المركز الواعد للمجسات والأجهزة الإلكترونية', 'Promising Centre for Sensors and Electronic Devices', r'cent(?:er|re)s? (?:for|of) sensors|\bpcsed\b|المركز الواعد', '#8A3FA0', '#3B1746'),
- 'amnrc': ('centre', 'مركز المواد المتقدمة وبحوث النانو', 'Advanced Materials and Nano-Research Centre', r'advanced materials? (?:and|&) nano|\bamnrc\b|\bcamne\b|\bamnel\b|nano[ -]?(?:technology )?research cent|بحوث النانو', '#0F7C8C', '#07383F'),
+ 'amnrc': ('centre', 'مركز المواد المتقدمة وبحوث النانو', 'Advanced Materials and Nano-Research Centre', r'cent(?:er|re)s? (?:for|of) sensors|\bpcsed\b|المركز الواعد|advanced materials? (?:and|&) nano|\bamnrc\b|\bcamne\b|\bamnel\b|nano[ -]?(?:technology )?research cent|بحوث النانو', '#0F7C8C', '#07383F'),
  'serc': ('centre', 'مركز البحوث العلمية والهندسية', 'Science and Engineering Research Centre', r'(?:science|scientific)s? (?:and|&) engineering research|\bserc\b|البحوث (?:العلميه والهندسيه|الهندسيه والعلميه)', '#B45512', '#54260A'),
  'hrc': ('centre', 'مركز البحوث الصحية', 'Health Research Centre', r'health research cent|cent(?:er|re) (?:for|of) health research|medical research cent|البحوث الصحيه', '#B3262E', '#540F15'),
  'sehrc': ('centre', 'مركز البحوث الشرعية والتربوية والإنسانية', 'Sharia, Educational and Humanities Research Centre', r'humanit\w+ (?:and \w+ )?research cent|humanit\w+ research|cent(?:er|re) (?:for|of) shari|\bsehrc\b|البحوث الشرعيه', '#3F7D3A', '#1C3B1A'),
@@ -208,11 +207,13 @@ CENTRES = {
 }
 # shown on the site, in the order of the university's own research centres page; the others stay defined above and
 # come back by adding their id here
+# the sensors centre was renamed: its work belongs to the present centre
+FORMER = {'amnrc': ('المركز الواعد للمجسات والأجهزة الإلكترونية', 'Promising Centre for Sensors and Electronic Devices (PCSED)')}
 OFFICIAL = ['amnrc', 'serc', 'hrc', 'sehrc']
 _CRX = {k: re.compile(v[3], re.I) for k, v in CENTRES.items() if k in OFFICIAL}
 
 
 def centres(raw):
     s = fold(najran_part(norm(raw))).replace('‐', '-').replace('‑', '-').replace('–', '-')
-    full = fold(norm(raw)).replace('‐', '-').replace('‑', '-').replace('–', '-')  # these two names are unique to Najran, so look at the whole string
-    return [k for k, rx in _CRX.items() if rx.search(full if k in ('pcsed', 'amnrc') else s)]
+    full = fold(norm(raw)).replace('‐', '-').replace('‑', '-').replace('–', '-')  # this centre's names are unique to Najran, so look at the whole string
+    return [k for k, rx in _CRX.items() if rx.search(full if k == 'amnrc' else s)]
