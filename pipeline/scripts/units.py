@@ -206,7 +206,10 @@ CENTRES = {
  'etrl': ('unit', 'معمل أبحاث التقنيات الناشئة', 'Emerging Technologies Research Lab', r'emerging technolog\w+ research lab|\betrl\b', '#4B4FC9', '#20225F'),
  'rpu': ('unit', 'وحدة الوقاية من الإشعاع', 'Radiation Protection Unit', r'unit of radiation protection|radiation protection unit', '#4A5B70', '#212B37'),
 }
-_CRX = {k: re.compile(v[3], re.I) for k, v in CENTRES.items()}
+# shown on the site, in the order of the university's own research centres page; the others stay defined above and
+# come back by adding their id here
+OFFICIAL = ['amnrc', 'serc', 'hrc', 'sehrc']
+_CRX = {k: re.compile(v[3], re.I) for k, v in CENTRES.items() if k in OFFICIAL}
 
 
 def centres(raw):

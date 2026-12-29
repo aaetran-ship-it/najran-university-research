@@ -295,7 +295,7 @@ for c in order:
     sub = [papers[i] for i in sorted(colstat[c])]
     json.dump(dict(papers=sub), open(os.path.join(OUT, f'papers-{c}.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 cens = []
-for z, (kind, ar, en, _, color, deep) in units.CENTRES.items():
+for z, (kind, ar, en, _, color, deep) in ((k, units.CENTRES[k]) for k in units.OFFICIAL):
     if not censtat[z]: continue
     sub = [papers[i] for i in sorted(censtat[z])]; mine = collections.defaultdict(list)
     for p in sub:  # what each member published under this centre
