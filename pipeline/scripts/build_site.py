@@ -71,6 +71,8 @@ works = [json.loads(l) for l in open(os.path.join(RAW, 'works.jsonl'), encoding=
 drop = collections.Counter(); kept, seen = [], {}
 unranked = collections.Counter()
 RW = set(load(os.path.join(RAW, 'retraction_watch.json'), []))
+# once excluded as retracted, always excluded, even if a source is unavailable on a later run
+RW |= {r['doi'].lower() for r in load(os.path.join(DATA, 'retracted_excluded.json'), []) if r['doi']}
 notices = [key(w['title']) for w in works if re.match(r'\W*(retraction|withdrawal)', w.get('title') or '', re.I)]
 def retracted(w):
     t = w.get('title') or ''
@@ -91,6 +93,10 @@ for w in sorted(works, key=lambda w: -w['cited_by_count']):
     if k in seen: drop['duplicate'] += 1; drop['unranked'] -= not q; continue
     if not any(is_ours(a) for a in w['authorships']): drop['misattributed'] += 1; drop['unranked'] -= not q; continue
     seen[k] = 1; w['_q'] = q or 'Q0'; w['_j'] = src.get('display_name') or ''; kept.append(w)
+
+# safety: never replace the published data with a clearly smaller set
+before = ((load(os.path.join(OUT, 'main.json'), {}).get('total') or {}).get('al') or {}).get('p', 0)
+if len(kept) < before * .97: raise SystemExit(f'only {len(kept)} works against {before} published; nothing was changed')
 
 # ---------- people ----------
 prof = {sid(a['id']): a for a in load(os.path.join(RAW, 'authors.json'))}

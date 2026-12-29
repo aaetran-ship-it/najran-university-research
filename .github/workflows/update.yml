@@ -1,7 +1,7 @@
 name: تحديث بيانات لوحة التميز البحثي
 on:
   schedule:
-    - cron: "0 3 2 * *"   # ثاني يوم من كل شهر
+    - cron: "0 3 1,15 * *"   # كل أسبوعين تقريبًا: يوم 1 ويوم 15، السادسة صباحًا بتوقيت السعودية
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,6 +10,7 @@ concurrency: { group: update, cancel-in-progress: false }
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,5 +26,5 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add data pipeline/data
           git diff --cached --quiet && exit 0
-          git commit -m "تحديث شهري للبيانات" && git push
+          git commit -m "تحديث دوري للبيانات" && git pull --rebase -X theirs origin main && git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
