@@ -33,6 +33,24 @@
   }
  },
  {
+  "number": "KR20120096850A",
+  "title": "Nano wire fabrication method",
+  "inventors": [
+   "김상훈",
+   "우마르 아메드",
+   "황상운",
+   "알 하즈리 알리"
+  ],
+  "assignees": [
+   "알 하즈리 알리",
+   "김상훈"
+  ],
+  "dates": {
+   "dateSubmitted": "2011-02-23",
+   "": "2012-08-31"
+  }
+ },
+ {
   "number": "KR20120097241A",
   "title": "Nano Rod Manufacturing Method",
   "inventors": [
@@ -68,6 +86,77 @@
   }
  },
  {
+  "number": "US11243169B1",
+  "title": "Method for detecting and measuring heavy metals",
+  "inventors": [
+   "Mohammad W. KADI",
+   "Reda Mohamedy Mohamed",
+   "Adel Ali Ismail",
+   "Mohd Faisal"
+  ],
+  "assignees": [
+   "King Abdulaziz University"
+  ],
+  "dates": {
+   "dateSubmitted": "2021-02-22",
+   "issue": "2022-02-08"
+  }
+ },
+ {
+  "number": "US11340187B1",
+  "title": "Surface modified electrodes and methods of preparation thereof",
+  "inventors": [
+   "Abdullah Mohamed Asiri",
+   "Mohammed Muzibur RAHMAN",
+   "Khalid A. Alamry",
+   "Jahir Ahmed"
+  ],
+  "assignees": [
+   "King Abdulaziz University"
+  ],
+  "dates": {
+   "dateSubmitted": "2021-11-08",
+   "issue": "2022-05-24"
+  }
+ },
+ {
+  "number": "US11819833B2",
+  "title": "Conducting polymer and carbon nitride based nanocomposite photocatalyst for degradation of aqueous organic pollutants",
+  "inventors": [
+   "M. Faisal",
+   "Md. A. Rashed",
+   "Jahir Ahmed",
+   "Mabkhoot Alsaiari",
+   "Mohammed Jalalah",
+   "S A. Alsareii",
+   "Farid A. Harraz"
+  ],
+  "assignees": [
+   "Najran University"
+  ],
+  "dates": {
+   "dateSubmitted": "2022-03-22",
+   "issue": "2023-11-21"
+  }
+ },
+ {
+  "number": "US11890595B2",
+  "title": "Method of photodegrading an organic pollutant in aqueous media",
+  "inventors": [
+   "Mabkhoot Alsaiari",
+   "Mohd Faisal",
+   "Md. A. Rashed",
+   "Farid A. Harraz"
+  ],
+  "assignees": [
+   "Najran University"
+  ],
+  "dates": {
+   "dateSubmitted": "2023-05-10",
+   "issue": "2024-02-06"
+  }
+ },
+ {
   "number": "US12288989B2",
   "title": "Boost converter system",
   "inventors": [
@@ -79,6 +168,21 @@
   "dates": {
    "dateSubmitted": "2023-01-24",
    "issue": "2025-04-29"
+  }
+ },
+ {
+  "number": "US12310731B2",
+  "title": "Method and system for determining and monitoring relative consciousness of a subject",
+  "inventors": [
+   "Ali Saeed ALQAHTANI",
+   "Saeed Saad ALAHMARI"
+  ],
+  "assignees": [
+   "Najran University"
+  ],
+  "dates": {
+   "dateSubmitted": "2023-05-17",
+   "issue": "2025-05-27"
   }
  },
  {
@@ -97,6 +201,59 @@
   "dates": {
    "dateSubmitted": "2022-11-07",
    "issue": "2025-10-07"
+  }
+ },
+ {
+  "number": "US12522632B2",
+  "title": "Method for extracting keratin from wool/natural fibers using ionic liquids reinforced with sonication",
+  "inventors": [
+   "Mabkhoot Abdullah ALSAIARI",
+   "Nawshad MUHAMMAD",
+   "Sandleen FEROZ",
+   "George DIAS",
+   "Saeed A. ALSAREII",
+   "Farid A. Harraz"
+  ],
+  "assignees": [
+   "Najran University"
+  ],
+  "dates": {
+   "dateSubmitted": "2023-01-17",
+   "issue": "2026-01-13"
+  }
+ },
+ {
+  "number": "US12535450B1",
+  "title": "Indium oxide doped zinc oxide decorated mesoporous carbon nanocomposite as a dopamine sensor",
+  "inventors": [
+   "Jahir Ahmed",
+   "Farid A. Harraz",
+   "M. Faisal",
+   "Jari S. Algethami",
+   "Mabkhoot Alsaiari"
+  ],
+  "assignees": [
+   "Najran University"
+  ],
+  "dates": {
+   "dateSubmitted": "2025-04-23",
+   "issue": "2026-01-27"
+  }
+ },
+ {
+  "number": "US12577482B1",
+  "title": "Transesterification catalyst for biodiesel synthesis",
+  "inventors": [
+   "Raiedhah A. Alsaiari",
+   "Esraa M. Musa",
+   "Moustafa A. Rizk"
+  ],
+  "assignees": [
+   "Najran University"
+  ],
+  "dates": {
+   "dateSubmitted": "2025-07-16",
+   "issue": "2026-03-17"
   }
  },
  {
@@ -119,6 +276,21 @@
   }
  },
  {
+  "number": "US12833606B1",
+  "title": "Systems and methods for context-bound decentralized identity and smart-contract access control for electric-vehicle sharing platforms",
+  "inventors": [
+   "Amjad Aldweesh",
+   "Bakri H Awaji"
+  ],
+  "assignees": [
+   "Shaqra University"
+  ],
+  "dates": {
+   "dateSubmitted": "2026-05-07",
+   "issue": "2026-12-15"
+  }
+ },
+ {
   "number": "US20230294079A1",
   "title": "Method of photodegrading an organic pollutant in aqueous media",
   "inventors": [
@@ -133,6 +305,25 @@
   "dates": {
    "dateSubmitted": "2023-05-10",
    "": "2023-09-21"
+  }
+ },
+ {
+  "number": "US20240230584A1",
+  "title": "Electrochemical Sensor for Detecting Imidacloprid",
+  "inventors": [
+   "Farid A. Harraz",
+   "Md. A. Rashed",
+   "M. Faisal",
+   "S.A. Alsareii",
+   "Mabkhoot Alsaiari",
+   "Mohammed Jalalah"
+  ],
+  "assignees": [
+   "Najran University"
+  ],
+  "dates": {
+   "dateSubmitted": "2023-01-04",
+   "": "2024-07-11"
   }
  },
  {
@@ -170,6 +361,40 @@
   }
  },
  {
+  "number": "US20250283280A1",
+  "title": "Method of paving a road",
+  "inventors": [
+   "Gamil M. S. ABDULLAH",
+   "Ahmed Abd EL AAL",
+   "Mabkhoot AL SAIARI",
+   "Ahmed E. RADWAN"
+  ],
+  "assignees": [
+   "Najran University"
+  ],
+  "dates": {
+   "dateSubmitted": "2024-03-06",
+   "": "2025-09-11"
+  }
+ },
+ {
+  "number": "US20250367639A1",
+  "title": "Method for making nanoporous ceria and use thereof for air purification",
+  "inventors": [
+   "Mohamed Hamdy",
+   "Amal Atran",
+   "Nasser Awwad",
+   "Fatma Abrahim"
+  ],
+  "assignees": [
+   "Individual"
+  ],
+  "dates": {
+   "dateSubmitted": "2024-06-04",
+   "": "2025-12-04"
+  }
+ },
+ {
   "number": "US20260092832A1",
   "title": "Method and system for bearing fault type determination",
   "inventors": [
@@ -189,6 +414,23 @@
   "dates": {
    "dateSubmitted": "2024-10-01",
    "": "2026-04-02"
+  }
+ },
+ {
+  "number": "US20260104380A1",
+  "title": "Gold-coated micro-chip clozapine sensor functionalized with cyz nanosheet",
+  "inventors": [
+   "Mohammed Muzibur RAHMAN",
+   "Abdullah M. Asiri",
+   "Muhammad Tariq Saeed Chani",
+   "Jahir Ahmed"
+  ],
+  "assignees": [
+   "King Abdulaziz University"
+  ],
+  "dates": {
+   "dateSubmitted": "2024-10-14",
+   "": "2026-04-16"
   }
  },
  {
@@ -259,6 +501,25 @@
   "dates": {
    "dateSubmitted": "2025-03-18",
    "": "2026-09-24"
+  }
+ },
+ {
+  "number": "US9512055B1",
+  "title": "Direct oxidation of methane to formaldehyde and methanol",
+  "inventors": [
+   "Saleh A. Al-Sayari",
+   "Adel A. Ismail",
+   "Cristina Valero",
+   "Maria Consuelo Alvarez-Galvan",
+   "Sergio Garcia",
+   "Jose L. G. Fierro"
+  ],
+  "assignees": [
+   "Najran University"
+  ],
+  "dates": {
+   "dateSubmitted": "2015-07-23",
+   "issue": "2016-12-06"
   }
  },
  {

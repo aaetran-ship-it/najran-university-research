@@ -273,6 +273,12 @@
 },
 "urls": []
 },
+"0000-0001-5327-6383": {
+"ar": [],
+"ids": {},
+"name": "Mahdi",
+"urls": []
+},
 "0000-0001-5387-1668": {
 "ar": [],
 "ids": {},
@@ -488,6 +494,142 @@
 "ar": [],
 "ids": {},
 "name": "Ismail Elshahawy",
+"urls": []
+},
+"0000-0001-5539-1975": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"36450112500",
+"http://www.scopus.com/inward/authorDetails.url?authorID=36450112500&partnerID=MN8TOARS"
+]
+},
+"name": "Ayman Mohamed",
+"rev": {
+"journals": [
+{
+"j": "Radiation Physics and Chemistry",
+"n": 54,
+"y1": 2018,
+"y2": 2026
+},
+{
+"j": "Journal of Materials Science: Materials in Electronics",
+"n": 37,
+"y1": 2022,
+"y2": 2025
+},
+{
+"j": "Applied Radiation and Isotopes",
+"n": 23,
+"y1": 2025,
+"y2": 2026
+},
+{
+"j": "Nuclear Science and Techniques",
+"n": 5,
+"y1": 2018,
+"y2": 2022
+},
+{
+"j": "New Journal of Chemistry",
+"n": 5,
+"y1": 2020,
+"y2": 2021
+},
+{
+"j": "Review of Scientific Instruments",
+"n": 4,
+"y1": 2023,
+"y2": 2026
+},
+{
+"j": "Radiation effects and defects in solids",
+"n": 4,
+"y1": 2022,
+"y2": 2022
+},
+{
+"j": "Ceramics International",
+"n": 3,
+"y1": 2023,
+"y2": 2026
+},
+{
+"j": "Annals of Nuclear Energy",
+"n": 3,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "AIP Advances",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Physics Open",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Nuclear Engineering and Technology",
+"n": 2,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Isotopes in Environmental and Health Studies",
+"n": 2,
+"y1": 2022,
+"y2": 2022
+},
+{
+"j": "International Journal of Modern Physics E",
+"n": 2,
+"y1": 2022,
+"y2": 2022
+},
+{
+"j": "Next Materials",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Applied Physics Letters",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Advanced Materials",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions with Materials and Atoms",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+},
+{
+"j": "Microelectronics Reliability",
+"n": 1,
+"y1": 2020,
+"y2": 2020
+},
+{
+"j": "Polymer Bulletin",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+}
+],
+"total": 154
+},
 "urls": []
 },
 "0000-0001-5606-1556": {
@@ -719,6 +861,17 @@
 },
 "urls": []
 },
+"0000-0001-5649-7093": {
+"ar": [],
+"ids": {
+"SciProfiles": [
+"4134296",
+"https://sciprofiles.com/profile/4134296"
+]
+},
+"name": "Abdulrahman Alamri",
+"urls": []
+},
 "0000-0001-5704-0626": {
 "ar": [],
 "ids": {
@@ -747,6 +900,12 @@
 "name": "Ali Alkhathami",
 "urls": []
 },
+"0000-0001-5757-3422": {
+"ar": [],
+"ids": {},
+"name": "Azzan Ya",
+"urls": []
+},
 "0000-0001-5765-1291": {
 "ar": [],
 "ids": {},
@@ -757,6 +916,28 @@
 "ar": [],
 "ids": {},
 "name": "Dalal Alsheikh",
+"urls": []
+},
+"0000-0001-5850-3581": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"57261998900",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57261998900&partnerID=MN8TOARS"
+]
+},
+"name": "Siti Ngayesah Ab Hamid",
+"rev": {
+"journals": [
+{
+"j": "Heliyon",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+}
+],
+"total": 1
+},
 "urls": []
 },
 "0000-0001-5860-530X": {
@@ -1131,6 +1312,12 @@
 "name": "Sun Hee Choi",
 "urls": []
 },
+"0000-0001-6112-2130": {
+"ar": [],
+"ids": {},
+"name": "Nilene Matos Trigueiro Marinho",
+"urls": []
+},
 "0000-0001-6138-0906": {
 "ar": [],
 "ids": {
@@ -1151,6 +1338,17 @@
 ],
 "total": 1
 },
+"urls": []
+},
+"0000-0001-6167-9991": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"57203780912",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57203780912&partnerID=MN8TOARS"
+]
+},
+"name": "Vedhanayaki S",
 "urls": []
 },
 "0000-0001-6186-6076": {
@@ -2219,6 +2417,12 @@
 "name": "Khlood Mehdar",
 "urls": []
 },
+"0000-0001-6713-3156": {
+"ar": [],
+"ids": {},
+"name": "Khalid M Al-Qahtani",
+"urls": []
+},
 "0000-0001-6779-4587": {
 "ar": [],
 "ids": {},
@@ -2234,6 +2438,12 @@
 ]
 },
 "name": "Hamdan",
+"urls": []
+},
+"0000-0001-6853-3899": {
+"ar": [],
+"ids": {},
+"name": "MUHAMAD NASER MAGABLEH",
 "urls": []
 },
 "0000-0001-6874-8216": {
@@ -2477,10 +2687,61 @@
 "https://portal.findresearcher.sdu.dk/en/persons/3c3acba0-f147-4923-8d16-48599c4bf797"
 ]
 },
+"0000-0001-6987-3406": {
+"ar": [],
+"ids": {},
+"name": "Hochul Shin",
+"urls": []
+},
+"0000-0001-7002-5746": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"35611523900",
+"http://www.scopus.com/inward/authorDetails.url?authorID=35611523900&partnerID=MN8TOARS"
+]
+},
+"name": "Nordin Saad",
+"urls": []
+},
 "0000-0001-7008-6688": {
 "ar": [],
 "ids": {},
 "name": "Hanan Aifan",
+"urls": []
+},
+"0000-0001-7042-2442": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"57219438863",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57219438863&partnerID=MN8TOARS"
+]
+},
+"name": "Osama Kheiralla",
+"rev": {
+"journals": [
+{
+"j": "Radiology Case Reports",
+"n": 2,
+"y1": 2023,
+"y2": 2024
+},
+{
+"j": "BMJ Case Reports",
+"n": 2,
+"y1": 2022,
+"y2": 2023
+},
+{
+"j": "Journal of Radiation Research and Applied Sciences",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+}
+],
+"total": 5
+},
 "urls": []
 },
 "0000-0001-7045-6562": {
@@ -2694,6 +2955,116 @@
 "name": "YASSIR ALMALKI",
 "urls": []
 },
+"0000-0001-7146-023X": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"A-5523-2012",
+"http://www.researcherid.com/rid/A-5523-2012"
+],
+"Scopus Author ID": [
+"16643702300",
+"http://www.scopus.com/inward/authorDetails.url?authorID=16643702300&partnerID=MN8TOARS"
+]
+},
+"name": "Puneet Tandon",
+"rev": {
+"journals": [
+{
+"j": "The International Journal of Advanced Manufacturing Technology",
+"n": 12,
+"y1": 2015,
+"y2": 2023
+},
+{
+"j": "Journal of Manufacturing Systems",
+"n": 3,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Journal of Intelligent Manufacturing",
+"n": 3,
+"y1": 2016,
+"y2": 2025
+},
+{
+"j": "Advanced Engineering Informatics",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science",
+"n": 2,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Materials & Design",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "International Journal of Computer Integrated Manufacturing",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Additive Manufacturing Letters",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Advances in Materials and Processing Technologies",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "CIRP journal of manufacturing science and technology",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Journal of Engineering Design",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Proceedings of the Institution of Mechanical Engineers, Part B: Journal of Engineering Manufacture",
+"n": 1,
+"y1": 2020,
+"y2": 2020
+},
+{
+"j": "Journal of the Brazilian Society of Mechanical Sciences and Engineering",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "International Journal of Precision Engineering and Manufacturing",
+"n": 1,
+"y1": 2015,
+"y2": 2015
+},
+{
+"j": "Journal of The Institution of Engineers (India): Series C",
+"n": 1,
+"y1": 2015,
+"y2": 2015
+}
+],
+"total": 32
+},
+"urls": []
+},
 "0000-0001-7177-508X": {
 "ar": [],
 "ids": {
@@ -2858,6 +3229,77 @@
 "https://scholar.google.com/citations?user=PT8wxO8AAAAJ&hl=en"
 ]
 },
+"0000-0001-7238-1613": {
+"ar": [],
+"ids": {},
+"name": "Muhammad Amjad Khan",
+"rev": {
+"journals": [
+{
+"j": "Journal of Hazardous Materials",
+"n": 8,
+"y1": 2024,
+"y2": 2025
+},
+{
+"j": "Chemosphere",
+"n": 7,
+"y1": 2024,
+"y2": 2025
+},
+{
+"j": "Journal of Food Composition and Analysis",
+"n": 3,
+"y1": 2024,
+"y2": 2025
+},
+{
+"j": "Journal of Trace Elements and Minerals",
+"n": 2,
+"y1": 2024,
+"y2": 2025
+},
+{
+"j": "Journal of Hazardous Materials Advances",
+"n": 2,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Environmental Science & Technology",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Journal of Agricultural and Food Chemistry",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Journal of Geochemical Exploration",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Journal of Environmental Management",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "PLoS ONE",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+}
+],
+"total": 27
+},
+"urls": []
+},
 "0000-0001-7243-8042": {
 "ar": [],
 "ids": {
@@ -2899,6 +3341,17 @@
 ],
 "total": 3
 },
+"urls": []
+},
+"0000-0001-7288-9417": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"57207562016",
+"https://www.scopus.com/inward/authorDetails.url?authorID=57207562016&partnerID=MN8TOARS"
+]
+},
+"name": "Tabish Rasheed",
 "urls": []
 },
 "0000-0001-7289-1381": {
@@ -3127,6 +3580,20 @@
 },
 "urls": []
 },
+"0000-0001-7670-503X": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"QMQ-3725-2026",
+"https://www.webofscience.com/wos/author/record/QMQ-3725-2026"
+]
+},
+"name": "Walid Babikr",
+"urls": [
+"https://www.facebook.com/share/1CgsFDf7p8/?mibextid=wwXIfr",
+"https://www.facebook.com/share/14djWv3cEvS/?mibextid=wwXIfr"
+]
+},
 "0000-0001-7776-7099": {
 "ar": [],
 "ids": {
@@ -3277,10 +3744,38 @@
 "name": "Ayman Hindi",
 "urls": []
 },
+"0000-0001-7843-4632": {
+"ar": [],
+"ids": {},
+"name": "Siham Akil",
+"urls": []
+},
 "0000-0001-7903-3208": {
 "ar": [],
 "ids": {},
 "name": "Hassan Alshahrani",
+"urls": []
+},
+"0000-0001-7904-1427": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"57197767697",
+"https://www.scopus.com/inward/authorDetails.url?authorID=57197767697&partnerID=MN8TOARS"
+]
+},
+"name": "Muhammad Muqeet",
+"rev": {
+"journals": [
+{
+"j": "Fibers and Polymers",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+}
+],
+"total": 1
+},
 "urls": []
 },
 "0000-0001-7955-4468": {
@@ -4544,10 +5039,28 @@
 "name": "AHMED alattab",
 "urls": []
 },
+"0000-0001-8491-8780": {
+"ar": [],
+"ids": {},
+"name": "Ibrahim Alyami",
+"urls": []
+},
 "0000-0001-8539-7024": {
 "ar": [],
 "ids": {},
 "name": "Adel Sulaiman",
+"urls": []
+},
+"0000-0001-8545-0251": {
+"ar": [],
+"ids": {},
+"name": "Dr. Wael alali",
+"urls": []
+},
+"0000-0001-8557-9151": {
+"ar": [],
+"ids": {},
+"name": "Ali Rabee",
 "urls": []
 },
 "0000-0001-8575-4757": {
@@ -4629,6 +5142,12 @@
 "http://www.khanfor.me"
 ]
 },
+"0000-0001-8635-6419": {
+"ar": [],
+"ids": {},
+"name": "Roshayati Abdul Hamid",
+"urls": []
+},
 "0000-0001-8651-3234": {
 "ar": [],
 "ids": {},
@@ -4680,6 +5199,12 @@
 "http://www.sussex.ac.uk/informatics/research",
 "http://www.sussex.ac.uk/informatics/research/creativetechnology"
 ]
+},
+"0000-0001-8695-6318": {
+"ar": [],
+"ids": {},
+"name": "Norsafini Jafar",
+"urls": []
 },
 "0000-0001-8716-4312": {
 "ar": [],
@@ -4996,6 +5521,12 @@
 "ar": [],
 "ids": {},
 "name": "Belqasem Aljafari",
+"urls": []
+},
+"0000-0001-9362-1639": {
+"ar": [],
+"ids": {},
+"name": "yahya bani abduh",
 "urls": []
 },
 "0000-0001-9471-7720": {
@@ -6327,6 +6858,12 @@
 "name": "Maha Ali",
 "urls": []
 },
+"0000-0001-9903-0274": {
+"ar": [],
+"ids": {},
+"name": "Malik Muhammad Saad Missen",
+"urls": []
+},
 "0000-0001-9908-562X": {
 "ar": [],
 "ids": {
@@ -6349,6 +6886,12 @@
 ]
 },
 "name": "Dr. Thouqan  Saleem Yakoub Masadeh",
+"urls": []
+},
+"0000-0001-9992-0576": {
+"ar": [],
+"ids": {},
+"name": "Ali Alshehri",
 "urls": []
 },
 "0000-0002-0001-8724": {
@@ -6393,6 +6936,39 @@
 "total": 1
 },
 "urls": []
+},
+"0000-0002-0101-8822": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"KIA-8167-2024",
+"https://www.webofscience.com/wos/author/record/KIA-8167-2024"
+],
+"Scopus Author ID": [
+"58916869000",
+"http://www.scopus.com/inward/authorDetails.url?authorID=58916869000&partnerID=MN8TOARS"
+]
+},
+"name": "Md. Hamidur Rahman",
+"rev": {
+"journals": [
+{
+"j": "Journal of Sports Sciences",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+}
+],
+"total": 1
+},
+"urls": [
+"https://scholar.google.com/citations?user=eakDlKEAAAAJ&hl=en",
+"https://www.researchgate.net/profile/Md-Rahman-817",
+"https://www.webofscience.com/wos/author/record/KIA-8167-2024",
+"https://loop.frontiersin.org/people/2731566/overview",
+"https://www.scopus.com/authid/detail.uri?authorId=58916869000",
+"https://just.edu.bd/t/teacher-1556097415283"
+]
 },
 "0000-0002-0117-0170": {
 "ar": [],
@@ -6823,6 +7399,19 @@
 },
 "urls": []
 },
+"0000-0002-0633-1017": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"58133917100",
+"https://www.scopus.com/inward/authorDetails.url?authorID=58133917100&partnerID=MN8TOARS"
+]
+},
+"name": "Arwa M.Eldhai",
+"urls": [
+"https://scholar.google.com/citations?user=JV-aJtcAAAAJ&hl=en"
+]
+},
 "0000-0002-0699-0530": {
 "ar": [],
 "ids": {
@@ -6868,6 +7457,12 @@
 },
 "urls": []
 },
+"0000-0002-0743-160X": {
+"ar": [],
+"ids": {},
+"name": "Imed Harrabi",
+"urls": []
+},
 "0000-0002-0754-003X": {
 "ar": [],
 "ids": {
@@ -6910,6 +7505,37 @@
 "total": 2
 },
 "urls": []
+},
+"0000-0002-0826-9763": {
+"ar": [],
+"ids": {
+"SciProfiles": [
+"1589825",
+"https://sciprofiles.com/profile/1589825"
+]
+},
+"name": "Zhen Lei",
+"rev": {
+"journals": [
+{
+"j": "Journal of Construction Engineering and Management",
+"n": 9,
+"y1": 2020,
+"y2": 2026
+},
+{
+"j": "Journal of Management in Engineering",
+"n": 1,
+"y1": 2020,
+"y2": 2020
+}
+],
+"total": 10
+},
+"urls": [
+"https://www.unb.ca/ocrc/people.html",
+"https://www.unb.ca/faculty-staff/directory/engineering-civil/lei-zhen.html"
+]
 },
 "0000-0002-0853-7203": {
 "ar": [],
@@ -7065,6 +7691,21 @@
 "http://cholar.google.com/citations?hl=en&user=9xhMSzUAAAAJ&authuser=3&scilu=&scisig=ACUpqDcAAAAAaFReP9RTw0FHQ9A52zQHO_kdZ98&gmla=AH8HC4xQdJuE67eIZQbVxpqKHK1CxXE_tU71hr8TtKZtBqHS8MPYKA6AsqImW1QHHSrkEno_3wGLMo0aLADIMYUzQzptxJhzR5ZOC44&sciund=12905942483043517326"
 ]
 },
+"0000-0002-0937-8822": {
+"ar": [],
+"ids": {
+"Loop profile": [
+"1023660",
+"http://loop.frontiersin.org/people/1023660/overview?referrer=orcid_profile"
+],
+"Scopus Author ID": [
+"7005705777",
+"http://www.scopus.com/inward/authorDetails.url?authorID=7005705777&partnerID=MN8TOARS"
+]
+},
+"name": "Ali Khalid",
+"urls": []
+},
 "0000-0002-0950-3945": {
 "ar": [],
 "ids": {
@@ -7106,6 +7747,12 @@
 ]
 },
 "name": "Abeer Alyami",
+"urls": []
+},
+"0000-0002-1005-8738": {
+"ar": [],
+"ids": {},
+"name": "Gomaa",
 "urls": []
 },
 "0000-0002-1034-7441": {
@@ -7612,6 +8259,32 @@
 },
 "urls": []
 },
+"0000-0002-1109-8424": {
+"ar": [],
+"ids": {},
+"name": "Marius Silaghi",
+"rev": {
+"journals": [
+{
+"j": "Engineering Applications of Artificial Intelligence",
+"n": 5,
+"y1": 2023,
+"y2": 2024
+},
+{
+"j": "Transportation Research Interdisciplinary Perspectives",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+}
+],
+"total": 6
+},
+"urls": [
+"http://cs.fit.edu/~msilaghi/",
+"http://DirectDemocracyP2P.net"
+]
+},
 "0000-0002-1156-5141": {
 "ar": [],
 "ids": {
@@ -7669,6 +8342,12 @@
 "ar": [],
 "ids": {},
 "name": "taimur khan",
+"urls": []
+},
+"0000-0002-1344-9275": {
+"ar": [],
+"ids": {},
+"name": "Ali Al-zubaidi",
 "urls": []
 },
 "0000-0002-1384-0143": {
@@ -7899,6 +8578,22 @@
 "total": 122
 },
 "urls": []
+},
+"0000-0002-1444-7888": {
+"ar": [],
+"ids": {},
+"name": "Muhammad Ali Memon",
+"urls": []
+},
+"0000-0002-1497-5509": {
+"ar": [],
+"ids": {},
+"name": "Dr. Elham anaam",
+"urls": [
+"https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=OcFlv5QAAAAJ",
+"https://www.linkedin.com/in/dr-elham-anaam-945014178/",
+"https://www.researchgate.net/profile/Elham-Anaam"
+]
 },
 "0000-0002-1499-7353": {
 "ar": [],
@@ -8227,6 +8922,12 @@
 "name": "Wael Mohammed Alzahrani",
 "urls": []
 },
+"0000-0002-2021-0246": {
+"ar": [],
+"ids": {},
+"name": "Yaha Alda",
+"urls": []
+},
 "0000-0002-2026-3241": {
 "ar": [],
 "ids": {
@@ -8304,6 +9005,17 @@
 ],
 "total": 6
 },
+"urls": []
+},
+"0000-0002-2198-7970": {
+"ar": [],
+"ids": {
+"SciProfiles": [
+"3030103",
+"https://sciprofiles.com/profile/3030103"
+]
+},
+"name": "Saad M. Alqahtani",
 "urls": []
 },
 "0000-0002-2234-0693": {
@@ -8508,10 +9220,22 @@
 "https://www.researchgate.net/profile/Shah-Al-Masud"
 ]
 },
+"0000-0002-2487-2685": {
+"ar": [],
+"ids": {},
+"name": "Shazia Aslam",
+"urls": []
+},
 "0000-0002-2552-4367": {
 "ar": [],
 "ids": {},
 "name": "Amal F. Seliem",
+"urls": []
+},
+"0000-0002-2562-670X": {
+"ar": [],
+"ids": {},
+"name": "Mathkar Alharthi",
 "urls": []
 },
 "0000-0002-2573-0355": {
@@ -10388,6 +11112,28 @@
 },
 "urls": []
 },
+"0000-0002-3648-5551": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"26422444700",
+"http://www.scopus.com/inward/authorDetails.url?authorID=26422444700&partnerID=MN8TOARS"
+]
+},
+"name": "Mohammad Rabbi",
+"rev": {
+"journals": [
+{
+"j": "Journal of Biomechanics",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+}
+],
+"total": 1
+},
+"urls": []
+},
 "0000-0002-3690-3901": {
 "ar": [],
 "ids": {},
@@ -10575,6 +11321,17 @@
 ],
 "total": 3
 },
+"urls": []
+},
+"0000-0002-4039-1371": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"57207869553",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57207869553&partnerID=MN8TOARS"
+]
+},
+"name": "Mohammed Ibrahim",
 "urls": []
 },
 "0000-0002-4240-8624": {
@@ -10957,6 +11714,24 @@
 "name": "Mater H Mahnashi",
 "urls": []
 },
+"0000-0002-4862-2728": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"A-4703-2019",
+"http://www.researcherid.com/rid/A-4703-2019"
+],
+"Scopus Author ID": [
+"57194844651",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57194844651&partnerID=MN8TOARS"
+]
+},
+"name": "R.Badlishah Ahmad",
+"urls": [
+"http://scce.unimap.edu.my/home/",
+"https://ptncp.unisza.edu.my/"
+]
+},
 "0000-0002-4868-198X": {
 "ar": [],
 "ids": {},
@@ -11033,6 +11808,12 @@
 "name": "Saif Alyami",
 "urls": []
 },
+"0000-0002-4948-9404": {
+"ar": [],
+"ids": {},
+"name": "Dr. Majed Alsalem",
+"urls": []
+},
 "0000-0002-4951-9685": {
 "ar": [],
 "ids": {
@@ -11069,6 +11850,74 @@
 "ar": [],
 "ids": {},
 "name": "ABDULLAH ALGHAMDI",
+"urls": []
+},
+"0000-0002-5027-2915": {
+"ar": [],
+"ids": {
+"Loop profile": [
+"2278753",
+"http://loop.frontiersin.org/people/2278753/overview?referrer=orcid_profile"
+],
+"Scopus Author ID": [
+"36701739500",
+"http://www.scopus.com/inward/authorDetails.url?authorID=36701739500&partnerID=MN8TOARS"
+]
+},
+"name": "Hong Xian Li",
+"rev": {
+"journals": [
+{
+"j": "Automation in Construction",
+"n": 7,
+"y1": 2023,
+"y2": 2025
+},
+{
+"j": "Developments in the Built Environment",
+"n": 5,
+"y1": 2023,
+"y2": 2025
+},
+{
+"j": "Journal of Construction Engineering and Management",
+"n": 5,
+"y1": 2021,
+"y2": 2022
+},
+{
+"j": "Energy and Buildings",
+"n": 3,
+"y1": 2024,
+"y2": 2025
+},
+{
+"j": "International Journal of Disaster Risk Reduction",
+"n": 2,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Building and Environment",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Energy Reports",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Renewable and Sustainable Energy Reviews",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+}
+],
+"total": 25
+},
 "urls": []
 },
 "0000-0002-5032-4658": {
@@ -11540,17 +12389,6 @@
 },
 "urls": []
 },
-"0000-0002-5215-0751": {
-"ar": [],
-"ids": {
-"ResearcherID": [
-"JGL-9861-2023",
-"https://www.webofscience.com/wos/author/record/JGL-9861-2023"
-]
-},
-"name": "sohier soliman",
-"urls": []
-},
 "0000-0002-5227-2644": {
 "ar": [],
 "ids": {
@@ -11603,10 +12441,153 @@
 },
 "urls": []
 },
+"0000-0002-5259-4192": {
+"ar": [
+"د. رابعه الوديان"
+],
+"ids": {
+"JRIN": [
+"100059.400.200.4622.0000-0002-5259-4192",
+"https://id.joip.jo/100059.400.200.4622.0000-0002-5259-4192"
+],
+"SciProfiles": [
+"2134099",
+"https://sciprofiles.com/profile/2134099"
+],
+"Scopus Author ID": [
+"56239137000",
+"http://www.scopus.com/inward/authorDetails.url?authorID=56239137000&partnerID=MN8TOARS"
+]
+},
+"name": "Rabah Ismail",
+"rev": {
+"journals": [
+{
+"j": "Water",
+"n": 22,
+"y1": 2025,
+"y2": 2026
+},
+{
+"j": "Trees, Forests and People",
+"n": 5,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Sustainability",
+"n": 4,
+"y1": 2025,
+"y2": 2026
+},
+{
+"j": "Sustainable Water Resources Management",
+"n": 4,
+"y1": 2023,
+"y2": 2023
+},
+{
+"j": "Forests",
+"n": 3,
+"y1": 2025,
+"y2": 2026
+},
+{
+"j": "Ain Shams Engineering Journal",
+"n": 3,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Construction and Building Materials",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Journal of Cleaner Production",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Sensors",
+"n": 2,
+"y1": 2025,
+"y2": 2026
+},
+{
+"j": "Chemometrics and Intelligent Laboratory Systems",
+"n": 2,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Environmental Processes",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Journal of Environmental Engineering",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Biomimetics",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "International Communications in Heat and Mass Transfer",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Processes",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Applied Soft Computing",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Applied Water Science",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Agriculture",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+}
+],
+"total": 57
+},
+"urls": [
+"https://www.scopus.com/authid/detail.uri?authorId=56239137000&origin=resultslist",
+"https://scholar.google.fi/citations?user=n5E4LogAAAAJ&hl=ar"
+]
+},
 "0000-0002-5294-4439": {
 "ar": [],
 "ids": {},
 "name": "Abdulrahman Hummadi",
+"urls": []
+},
+"0000-0002-5319-8781": {
+"ar": [],
+"ids": {},
+"name": "Khaled Mohammed Ghaleb Noaman",
 "urls": []
 },
 "0000-0002-5358-0841": {
@@ -11647,6 +12628,41 @@
 ]
 },
 "name": "Mohamed Ammar",
+"urls": []
+},
+"0000-0002-5397-9369": {
+"ar": [],
+"ids": {},
+"name": "Hexu Liu",
+"rev": {
+"journals": [
+{
+"j": "Journal of Construction Engineering and Management",
+"n": 6,
+"y1": 2021,
+"y2": 2026
+},
+{
+"j": "Automation in Construction",
+"n": 6,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Buildings",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Journal of Scheduling",
+"n": 1,
+"y1": 2019,
+"y2": 2019
+}
+],
+"total": 14
+},
 "urls": []
 },
 "0000-0002-5398-9655": {
@@ -11916,6 +12932,28 @@
 },
 "urls": []
 },
+"0000-0002-5654-6462": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"57217546902",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57217546902&partnerID=MN8TOARS"
+]
+},
+"name": "hossam mahmoud",
+"rev": {
+"journals": [
+{
+"j": "Materials Chemistry and Physics",
+"n": 2,
+"y1": 2025,
+"y2": 2025
+}
+],
+"total": 2
+},
+"urls": []
+},
 "0000-0002-5737-1545": {
 "ar": [],
 "ids": {
@@ -12030,6 +13068,12 @@
 "name": "Abeer shalby",
 "urls": []
 },
+"0000-0002-5796-0729": {
+"ar": [],
+"ids": {},
+"name": "DR.ABDULLAH HAMOUD ALSHEHRI",
+"urls": []
+},
 "0000-0002-5809-7525": {
 "ar": [],
 "ids": {
@@ -12050,6 +13094,12 @@
 ],
 "total": 2
 },
+"urls": []
+},
+"0000-0002-5812-9259": {
+"ar": [],
+"ids": {},
+"name": "Muhammad Ali Nizamani",
 "urls": []
 },
 "0000-0002-5891-4169": {
@@ -12095,6 +13145,18 @@
 "ar": [],
 "ids": {},
 "name": "Ali S. Alqahtani",
+"urls": []
+},
+"0000-0002-5942-7004": {
+"ar": [],
+"ids": {},
+"name": "Akintunde  Isiaka Sodimu",
+"urls": []
+},
+"0000-0002-5952-3928": {
+"ar": [],
+"ids": {},
+"name": "noura",
 "urls": []
 },
 "0000-0002-6027-5175": {
@@ -12201,6 +13263,19 @@
 "name": "Muhammad Hammad Zafar",
 "urls": []
 },
+"0000-0002-6163-7385": {
+"ar": [
+"فرحات معمري, معمري فرحات, Ferhat Mammeri, F. Mameri"
+],
+"ids": {
+"Scopus Author ID": [
+"57216938979",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57216938979&partnerID=MN8TOARS"
+]
+},
+"name": "Ferhat Mameri",
+"urls": []
+},
 "0000-0002-6235-6024": {
 "ar": [],
 "ids": {},
@@ -12294,6 +13369,53 @@
 "name": "Bandar Ali A. Alyami",
 "urls": []
 },
+"0000-0002-6404-872X": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"57615876400",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57615876400&partnerID=MN8TOARS"
+]
+},
+"name": "Muhammad Jamil",
+"urls": []
+},
+"0000-0002-6405-6033": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"I-9866-2014",
+"http://www.researcherid.com/rid/I-9866-2014"
+],
+"SciProfiles": [
+"1079913",
+"https://sciprofiles.com/profile/1079913"
+],
+"Scopus Author ID": [
+"7201797507",
+"http://www.scopus.com/inward/authorDetails.url?authorID=7201797507&partnerID=MN8TOARS"
+]
+},
+"name": "Mohamed Saleh",
+"rev": {
+"journals": [
+{
+"j": "Life Sciences",
+"n": 4,
+"y1": 2024,
+"y2": 2025
+},
+{
+"j": "Environmental Science and Pollution Research",
+"n": 2,
+"y1": 2021,
+"y2": 2021
+}
+],
+"total": 6
+},
+"urls": []
+},
 "0000-0002-6441-3504": {
 "ar": [],
 "ids": {
@@ -12303,6 +13425,12 @@
 ]
 },
 "name": "rami alhomrany",
+"urls": []
+},
+"0000-0002-6462-1944": {
+"ar": [],
+"ids": {},
+"name": "Rohaya Latip",
 "urls": []
 },
 "0000-0002-6469-6313": {
@@ -12329,6 +13457,12 @@
 ],
 "total": 1
 },
+"urls": []
+},
+"0000-0002-6488-1113": {
+"ar": [],
+"ids": {},
+"name": "MD KAFIL UDDIN",
 "urls": []
 },
 "0000-0002-6508-1986": {
@@ -12428,10 +13562,59 @@
 },
 "urls": []
 },
+"0000-0002-6648-4680": {
+"ar": [],
+"ids": {
+"SciProfiles": [
+"1259526",
+"https://sciprofiles.com/profile/1259526"
+],
+"Scopus Author ID": [
+"35101436500",
+"http://www.scopus.com/inward/authorDetails.url?authorID=35101436500&partnerID=MN8TOARS"
+]
+},
+"name": "Suhail Al-Zoubi",
+"urls": []
+},
+"0000-0002-6658-3240": {
+"ar": [],
+"ids": {},
+"name": "abdulrahman alqahtani",
+"rev": {
+"journals": [
+{
+"j": "Applied Soft Computing",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Engineering Applications of Artificial Intelligence",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+}
+],
+"total": 2
+},
+"urls": []
+},
 "0000-0002-6664-2212": {
 "ar": [],
 "ids": {},
 "name": "Marwa Elamin",
+"urls": []
+},
+"0000-0002-6712-8282": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"58718846300",
+"http://www.scopus.com/inward/authorDetails.url?authorID=58718846300&partnerID=MN8TOARS"
+]
+},
+"name": "Emad Rabie",
 "urls": []
 },
 "0000-0002-6722-6667": {
@@ -13429,6 +14612,12 @@
 },
 "urls": []
 },
+"0000-0002-7015-4131": {
+"ar": [],
+"ids": {},
+"name": "Mohammed A. Aleisa",
+"urls": []
+},
 "0000-0002-7025-751X": {
 "ar": [],
 "ids": {
@@ -13563,6 +14752,12 @@
 },
 "urls": []
 },
+"0000-0002-7032-1219": {
+"ar": [],
+"ids": {},
+"name": "OLUJIDE OSUNSINA",
+"urls": []
+},
 "0000-0002-7041-9742": {
 "ar": [],
 "ids": {
@@ -13576,6 +14771,17 @@
 ]
 },
 "name": "SALEH ALFARRAJ",
+"urls": []
+},
+"0000-0002-7060-4649": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"OPO-1141-2025",
+"https://www.webofscience.com/wos/author/record/OPO-1141-2025"
+]
+},
+"name": "Majda Omer Elbasheer",
 "urls": []
 },
 "0000-0002-7073-0602": {
@@ -13634,6 +14840,20 @@
 "ids": {},
 "name": "Omar AlShorman",
 "urls": []
+},
+"0000-0002-7185-2310": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"55937789400",
+"http://www.scopus.com/inward/authorDetails.url?authorID=55937789400&partnerID=MN8TOARS"
+]
+},
+"name": "Dr. Arafat Shabaneh",
+"urls": [
+"https://app.ptuk.edu.ps/ptuk_stuff_eng1/PTUK_PersonalPage/master.php?Name=a.shabaneh",
+"https://www.researchgate.net/profile/Arafat_A_A_Shabaneh"
+]
 },
 "0000-0002-7202-0161": {
 "ar": [],
@@ -13799,6 +15019,31 @@
 "name": "Ayel Yahya",
 "urls": []
 },
+"0000-0002-7556-958X": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"26421927200",
+"http://www.scopus.com/inward/authorDetails.url?authorID=26421927200&partnerID=MN8TOARS"
+]
+},
+"name": "Abdulmohsen Algarni",
+"urls": [
+"https://sa.linkedin.com/in/abdulmohsen-algarni-80970543",
+"https://www.researchgate.net/profile/Abdulmohsen-Algarni-2"
+]
+},
+"0000-0002-7584-0990": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"57202980903",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57202980903&partnerID=MN8TOARS"
+]
+},
+"name": "Dr Humera Shaziya",
+"urls": []
+},
 "0000-0002-7584-5775": {
 "ar": [],
 "ids": {
@@ -13893,6 +15138,12 @@
 "name": "Mousab Mirghani",
 "urls": []
 },
+"0000-0002-7690-4933": {
+"ar": [],
+"ids": {},
+"name": "Ahood  Ahmad Mahjari",
+"urls": []
+},
 "0000-0002-7738-8336": {
 "ar": [],
 "ids": {
@@ -13925,6 +15176,12 @@
 ],
 "total": 14
 },
+"urls": []
+},
+"0000-0002-7776-6800": {
+"ar": [],
+"ids": {},
+"name": "Suhib Saleem Saleem",
 "urls": []
 },
 "0000-0002-7779-2443": {
@@ -14071,10 +15328,688 @@
 "name": "Manjet Kaur Mehar Singh",
 "urls": []
 },
+"0000-0002-7869-6373": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"O-5566-2014",
+"http://www.researcherid.com/rid/O-5566-2014"
+],
+"Scopus Author ID": [
+"57208175025",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57208175025&partnerID=MN8TOARS"
+]
+},
+"name": "Ahmad Azar",
+"rev": {
+"journals": [
+{
+"j": "Neural Computing and Applications",
+"n": 53,
+"y1": 2013,
+"y2": 2019
+},
+{
+"j": "Renewable Energy",
+"n": 25,
+"y1": 2016,
+"y2": 2022
+},
+{
+"j": "Applied Sciences",
+"n": 23,
+"y1": 2019,
+"y2": 2022
+},
+{
+"j": "ISA Transactions",
+"n": 22,
+"y1": 2014,
+"y2": 2019
+},
+{
+"j": "IEEE Transactions on Neural Networks and Learning Systems",
+"n": 21,
+"y1": 2010,
+"y2": 2015
+},
+{
+"j": "Electronics",
+"n": 17,
+"y1": 2020,
+"y2": 2023
+},
+{
+"j": "IEEE Transactions on Fuzzy Systems",
+"n": 16,
+"y1": 2014,
+"y2": 2019
+},
+{
+"j": "Biomedical Signal Processing and Control",
+"n": 15,
+"y1": 2016,
+"y2": 2019
+},
+{
+"j": "Publons",
+"n": 15,
+"y1": 2013,
+"y2": 2016
+},
+{
+"j": "Sensors",
+"n": 13,
+"y1": 2017,
+"y2": 2023
+},
+{
+"j": "Soft Computing",
+"n": 13,
+"y1": 2013,
+"y2": 2017
+},
+{
+"j": "Energies",
+"n": 12,
+"y1": 2020,
+"y2": 2023
+},
+{
+"j": "Applied Soft Computing",
+"n": 12,
+"y1": 2014,
+"y2": 2022
+},
+{
+"j": "Arabian Journal for Science and Engineering",
+"n": 12,
+"y1": 2016,
+"y2": 2018
+},
+{
+"j": "International Journal of Automation and Control",
+"n": 11,
+"y1": 2016,
+"y2": 2016
+},
+{
+"j": "Drones",
+"n": 10,
+"y1": 2021,
+"y2": 2023
+},
+{
+"j": "IEEE/ASME Transactions on Mechatronics",
+"n": 10,
+"y1": 2017,
+"y2": 2018
+},
+{
+"j": "International Journal of Dynamics and Control",
+"n": 10,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "International Journal of Advanced Intelligence Paradigms",
+"n": 8,
+"y1": 2017,
+"y2": 2018
+},
+{
+"j": "Sustainability",
+"n": 7,
+"y1": 2022,
+"y2": 2023
+},
+{
+"j": "Mathematics",
+"n": 7,
+"y1": 2021,
+"y2": 2022
+},
+{
+"j": "Neural Processing Letters",
+"n": 7,
+"y1": 2014,
+"y2": 2018
+},
+{
+"j": "International Journal of Biomedical Engineering and Technology",
+"n": 7,
+"y1": 2016,
+"y2": 2017
+},
+{
+"j": "International Journal of Modelling, Identification and Control",
+"n": 6,
+"y1": 2017,
+"y2": 2022
+},
+{
+"j": "Entropy",
+"n": 6,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Information",
+"n": 6,
+"y1": 2019,
+"y2": 2020
+},
+{
+"j": "IEEE Access",
+"n": 6,
+"y1": 2016,
+"y2": 2019
+},
+{
+"j": "Fuzzy Information and Engineering",
+"n": 6,
+"y1": 2016,
+"y2": 2017
+},
+{
+"j": "Processes",
+"n": 5,
+"y1": 2020,
+"y2": 2021
+},
+{
+"j": "International Journal of Approximate Reasoning",
+"n": 5,
+"y1": 2016,
+"y2": 2019
+},
+{
+"j": "Nonlinear Dynamics",
+"n": 5,
+"y1": 2017,
+"y2": 2019
+},
+{
+"j": "Journal of the Franklin Institute",
+"n": 5,
+"y1": 2018,
+"y2": 2019
+},
+{
+"j": "Machines",
+"n": 4,
+"y1": 2021,
+"y2": 2023
+},
+{
+"j": "Computation",
+"n": 4,
+"y1": 2020,
+"y2": 2022
+},
+{
+"j": "Information Sciences",
+"n": 4,
+"y1": 2015,
+"y2": 2021
+},
+{
+"j": "IET Control Theory and Applications",
+"n": 4,
+"y1": 2018,
+"y2": 2019
+},
+{
+"j": "Complex Adaptive Systems Modeling",
+"n": 4,
+"y1": 2016,
+"y2": 2018
+},
+{
+"j": "Informatics in Medicine Unlocked",
+"n": 3,
+"y1": 2019,
+"y2": 2020
+},
+{
+"j": "Human-centric Computing and Information Sciences",
+"n": 3,
+"y1": 2018,
+"y2": 2020
+},
+{
+"j": "IRBM",
+"n": 3,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "IEEE Systems Journal",
+"n": 3,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "Complexity",
+"n": 3,
+"y1": 2017,
+"y2": 2019
+},
+{
+"j": "Neurocomputing",
+"n": 3,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Journal of medical imaging and radiation sciences",
+"n": 3,
+"y1": 2016,
+"y2": 2018
+},
+{
+"j": "Pattern Recognition",
+"n": 3,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Swarm and Evolutionary Computation",
+"n": 3,
+"y1": 2014,
+"y2": 2018
+},
+{
+"j": "Transactions of the Institute of Measurement and Control",
+"n": 3,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "Journal of Mechanical Science and Technology",
+"n": 3,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "Journal of Intelligent & Robotic Systems",
+"n": 3,
+"y1": 2014,
+"y2": 2017
+},
+{
+"j": "International Journal of Machine Learning and Cybernetics",
+"n": 3,
+"y1": 2015,
+"y2": 2016
+},
+{
+"j": "Technologies",
+"n": 2,
+"y1": 2023,
+"y2": 2023
+},
+{
+"j": "Journal of Marine Science and Engineering",
+"n": 2,
+"y1": 2022,
+"y2": 2022
+},
+{
+"j": "Physica A: Statistical Mechanics and its Applications",
+"n": 2,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "IEEE Transactions on Circuits and Systems I: Regular Papers",
+"n": 2,
+"y1": 2018,
+"y2": 2019
+},
+{
+"j": "International Journal of Fuzzy System Applications",
+"n": 2,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "Chaos, Solitons & Fractals",
+"n": 2,
+"y1": 2017,
+"y2": 2018
+},
+{
+"j": "Energy Reports",
+"n": 2,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Operational Research",
+"n": 2,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "International Journal of Simulation and Process Modelling",
+"n": 2,
+"y1": 2016,
+"y2": 2017
+},
+{
+"j": "IEEE Transactions on Control Systems Technology",
+"n": 2,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "Journal of Process Control",
+"n": 2,
+"y1": 2016,
+"y2": 2017
+},
+{
+"j": "Simulation Modelling Practice and Theory",
+"n": 2,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "IEEE Transactions on Cybernetics",
+"n": 2,
+"y1": 2014,
+"y2": 2016
+},
+{
+"j": "Medical & Biological Engineering & Computing",
+"n": 2,
+"y1": 2014,
+"y2": 2016
+},
+{
+"j": "International Journal of Systems Science",
+"n": 2,
+"y1": 2014,
+"y2": 2016
+},
+{
+"j": "Symmetry",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+},
+{
+"j": "Healthcare",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+},
+{
+"j": "Aerospace",
+"n": 1,
+"y1": 2022,
+"y2": 2022
+},
+{
+"j": "IEEE Journal of Radio Frequency Identification",
+"n": 1,
+"y1": 2022,
+"y2": 2022
+},
+{
+"j": "Mathematical and Computational Applications",
+"n": 1,
+"y1": 2020,
+"y2": 2020
+},
+{
+"j": "IEEE Transactions on Industrial Electronics",
+"n": 1,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "Measurement and Control",
+"n": 1,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "Safety Science",
+"n": 1,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "Integration",
+"n": 1,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "Mathematics and Computers in Simulation",
+"n": 1,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "Journal of King Saud University - Computer and Information Sciences",
+"n": 1,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "Asia-Pacific Journal of Chemical Engineering",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Computers in Biology and Medicine",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Control Engineering Practice",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "IEEE Transactions on Industrial Informatics",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Expert Systems",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "International Journal of Medical Engineering and Informatics",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Internet of Things",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Electronics Letters",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Differential Equations and Dynamical Systems",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "International Journal of Systems Control and Communications",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Annual Reviews in Control",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "Discrete Dynamics in Nature and Society",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "Optik",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "Technology and Health Care",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "International Journal of Computer Aided Engineering and Technology",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "Chinese Journal of Physics",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "IEEE Signal Processing Letters",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "Mathematical Problems in Engineering",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "The European Physical Journal Special Topics",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "International Journal of Computational Systems Engineering",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "Cognitive Systems Research",
+"n": 1,
+"y1": 2017,
+"y2": 2017
+},
+{
+"j": "Engineering Applications of Artificial Intelligence",
+"n": 1,
+"y1": 2016,
+"y2": 2016
+},
+{
+"j": "IEEE Transactions on Biomedical Engineering",
+"n": 1,
+"y1": 2016,
+"y2": 2016
+},
+{
+"j": "情报科学",
+"n": 1,
+"y1": 2016,
+"y2": 2016
+},
+{
+"j": "International Journal of Big Data Intelligence",
+"n": 1,
+"y1": 2016,
+"y2": 2016
+},
+{
+"j": "International Journal of Artificial Intelligence and Soft Computing",
+"n": 1,
+"y1": 2015,
+"y2": 2015
+},
+{
+"j": "Applied Mathematical Modelling",
+"n": 1,
+"y1": 2015,
+"y2": 2015
+},
+{
+"j": "The Scientific World JOURNAL",
+"n": 1,
+"y1": 2014,
+"y2": 2014
+},
+{
+"j": "Arab Journal of Basic and Applied Sciences",
+"n": 1,
+"y1": 2014,
+"y2": 2014
+},
+{
+"j": "Health Informatics Journal",
+"n": 1,
+"y1": 2013,
+"y2": 2013
+}
+],
+"total": 528
+},
+"urls": [
+"https://sites.google.com/view/profazar",
+"https://scholar.google.com/citations?user=6gf4UVkAAAAJ&hl=en",
+"https://facultyportal.psu.edu.sa/ViewProfile.aspx?instructorID=866"
+]
+},
 "0000-0002-7871-1430": {
 "ar": [],
 "ids": {},
 "name": "Nabil  A Alhemiary",
+"urls": []
+},
+"0000-0002-7890-1568": {
+"ar": [],
+"ids": {},
+"name": "khald alatawy",
 "urls": []
 },
 "0000-0002-7908-7086": {
@@ -14176,6 +16111,12 @@
 ],
 "total": 45
 },
+"urls": []
+},
+"0000-0002-7955-668X": {
+"ar": [],
+"ids": {},
+"name": "omar ismil",
 "urls": []
 },
 "0000-0002-8022-3321": {
@@ -14301,6 +16242,109 @@
 "ids": {},
 "name": "Ahmed Alassiry",
 "urls": []
+},
+"0000-0002-8135-7671": {
+"ar": [],
+"ids": {},
+"name": "Rehab El-Sokkary",
+"rev": {
+"journals": [
+{
+"j": "Journal of Infection and Public Health",
+"n": 22,
+"y1": 2020,
+"y2": 2025
+},
+{
+"j": "African Journal of Urology",
+"n": 18,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "PLoS ONE",
+"n": 5,
+"y1": 2021,
+"y2": 2022
+},
+{
+"j": "Microbes and Infectious Diseases",
+"n": 4,
+"y1": 2020,
+"y2": 2021
+},
+{
+"j": "BMC Public Health",
+"n": 2,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "SN Comprehensive Clinical Medicine",
+"n": 2,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Frontiers in Public Health",
+"n": 2,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Vaccine",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "INQUIRY: The Journal of Health Care Organization, Provision, and Financing",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "JAC-Antimicrobial Resistance",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Scientific Reports",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Antibiotics",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "BMJ Open",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Dr. Sulaiman Al Habib Medical Journal",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Eastern Mediterranean Health Journal",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+}
+],
+"total": 63
+},
+"urls": [
+"https://www.linkedin.com/in/rehab-el-sokkary-b457b831/"
+]
 },
 "0000-0002-8137-6995": {
 "ar": [],
@@ -14433,6 +16477,19 @@
 "ids": {},
 "name": "Abdulaziz H Alhasaniah",
 "urls": []
+},
+"0000-0002-8407-9945": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"15839048000",
+"http://www.scopus.com/inward/authorDetails.url?authorID=15839048000&partnerID=MN8TOARS"
+]
+},
+"name": "Abdulrahman Mohammed Al-Amri",
+"urls": [
+"http://www.4lasik.net"
+]
 },
 "0000-0002-8450-0533": {
 "ar": [],
@@ -15245,6 +17302,12 @@
 "name": "Natalia Beloff",
 "urls": []
 },
+"0000-0002-8884-3680": {
+"ar": [],
+"ids": {},
+"name": "Sinan Deniz",
+"urls": []
+},
 "0000-0002-8908-6343": {
 "ar": [],
 "ids": {
@@ -15453,6 +17516,21 @@
 ],
 "total": 1
 },
+"urls": []
+},
+"0000-0002-9026-6130": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"ABE-4427-2020",
+"https://www.webofscience.com/wos/author/record/ABE-4427-2020"
+],
+"Scopus Author ID": [
+"57195974357",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57195974357&partnerID=MN8TOARS"
+]
+},
+"name": "soobia saeed",
 "urls": []
 },
 "0000-0002-9039-8280": {
@@ -15937,6 +18015,62 @@
 "ar": [],
 "ids": {},
 "name": "Ahmed Saif",
+"urls": []
+},
+"0000-0002-9710-779X": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"47061062100",
+"http://www.scopus.com/inward/authorDetails.url?authorID=47061062100&partnerID=MN8TOARS"
+]
+},
+"name": "Awad Ahmed",
+"rev": {
+"journals": [
+{
+"j": "Practical Radiation Oncology",
+"n": 5,
+"y1": 2019,
+"y2": 2023
+},
+{
+"j": "International Journal of Radiation Oncology*Biology*Physics",
+"n": 3,
+"y1": 2019,
+"y2": 2022
+},
+{
+"j": "PLoS ONE",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Advances in Radiation Oncology",
+"n": 1,
+"y1": 2020,
+"y2": 2020
+}
+],
+"total": 10
+},
+"urls": [
+"https://scholar.google.com/citations?user=0-wRGW8AAAAJ&hl=en",
+"https://www.researchgate.net/profile/Awad_Ahmed4",
+"https://www.texasoncology.com/radiation-oncologist/awad-ahmed"
+]
+},
+"0000-0002-9716-8736": {
+"ar": [],
+"ids": {},
+"name": "Seokha Hwang",
+"urls": []
+},
+"0000-0002-9718-1965": {
+"ar": [],
+"ids": {},
+"name": "Abdulrahman",
 "urls": []
 },
 "0000-0002-9746-392X": {
@@ -16923,6 +19057,71 @@
 "name": "Zahra Almasabi",
 "urls": []
 },
+"0000-0003-0297-2527": {
+"ar": [],
+"ids": {},
+"name": "Mahrous Ahmed",
+"rev": {
+"journals": [
+{
+"j": "Applied Physics A",
+"n": 11,
+"y1": 2024,
+"y2": 2026
+},
+{
+"j": "The European Physical Journal Plus",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Surfaces and Interfaces",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Journal of Materials Science",
+"n": 2,
+"y1": 2025,
+"y2": 2026
+},
+{
+"j": "AIP Advances",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Separation and Purification Technology",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Journal of Electronic Materials",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Materials Science and Engineering: B",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Journal of the Australian Ceramic Society",
+"n": 1,
+"y1": 2022,
+"y2": 2022
+}
+],
+"total": 22
+},
+"urls": []
+},
 "0000-0003-0336-9439": {
 "ar": [],
 "ids": {
@@ -16982,6 +19181,17 @@
 },
 "urls": []
 },
+"0000-0003-0358-4155": {
+"ar": [],
+"ids": {
+"SciProfiles": [
+"3599706",
+"https://sciprofiles.com/profile/3599706"
+]
+},
+"name": "Abdullah Alshehri",
+"urls": []
+},
 "0000-0003-0403-637X": {
 "ar": [],
 "ids": {},
@@ -17010,6 +19220,44 @@
 "ids": {},
 "name": "Aisha M Mashraqi",
 "urls": []
+},
+"0000-0003-0452-5309": {
+"ar": [],
+"ids": {},
+"name": "Mansour Alotaibi",
+"urls": []
+},
+"0000-0003-0497-7356": {
+"ar": [],
+"ids": {
+"Loop profile": [
+"679123",
+"http://loop.frontiersin.org/people/679123/overview?referrer=orcid_profile"
+],
+"ResearcherID": [
+"J-6248-2012",
+"http://www.researcherid.com/rid/J-6248-2012"
+],
+"Scopus Author ID": [
+"54928804400",
+"http://www.scopus.com/inward/authorDetails.url?authorID=54928804400&partnerID=MN8TOARS"
+]
+},
+"name": "Nizam Ahamed",
+"rev": {
+"journals": [
+{
+"j": "Sensors",
+"n": 3,
+"y1": 2021,
+"y2": 2021
+}
+],
+"total": 3
+},
+"urls": [
+"https://hillman.upmc.com/"
+]
 },
 "0000-0003-0508-6678": {
 "ar": [],
@@ -17107,6 +19355,12 @@
 "ar": [],
 "ids": {},
 "name": "Masood Medleri Khateeb",
+"urls": []
+},
+"0000-0003-0616-4121": {
+"ar": [],
+"ids": {},
+"name": "Abdullah ALghamdi",
 "urls": []
 },
 "0000-0003-0635-9252": {
@@ -17388,6 +19642,12 @@
 ],
 "total": 86
 },
+"urls": []
+},
+"0000-0003-0781-5352": {
+"ar": [],
+"ids": {},
+"name": "Sawsan Awadallah",
 "urls": []
 },
 "0000-0003-0825-3996": {
@@ -17818,6 +20078,12 @@
 "https://www.researchgate.net/profile/Abdul-Mateen-Khan-2?ev=hdr_xprf"
 ]
 },
+"0000-0003-1160-2595": {
+"ar": [],
+"ids": {},
+"name": "Dr. Md Abdullah Al Mamun",
+"urls": []
+},
 "0000-0003-1188-8845": {
 "ar": [],
 "ids": {
@@ -17827,6 +20093,12 @@
 ]
 },
 "name": "DR.ESTER MARY PAPPIYA",
+"urls": []
+},
+"0000-0003-1263-0790": {
+"ar": [],
+"ids": {},
+"name": "Khalid Alqahtani",
 "urls": []
 },
 "0000-0003-1342-9212": {
@@ -18164,6 +20436,17 @@
 ]
 },
 "name": "Mohamed Elmagzoub Abdalla",
+"urls": []
+},
+"0000-0003-1408-5386": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"58285960400",
+"http://www.scopus.com/inward/authorDetails.url?authorID=58285960400&partnerID=MN8TOARS"
+]
+},
+"name": "Murtada Tia",
 "urls": []
 },
 "0000-0003-1494-0303": {
@@ -18716,6 +20999,40 @@
 },
 "urls": []
 },
+"0000-0003-1676-9992": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"56467604000",
+"http://www.scopus.com/inward/authorDetails.url?authorID=56467604000&partnerID=MN8TOARS"
+]
+},
+"name": "HARENDRA SINGH",
+"rev": {
+"journals": [
+{
+"j": "Computational and Applied Mathematics",
+"n": 2,
+"y1": 2022,
+"y2": 2026
+},
+{
+"j": "Journal of the Egyptian Mathematical Society",
+"n": 2,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Optical and Quantum Electronics",
+"n": 1,
+"y1": 2021,
+"y2": 2021
+}
+],
+"total": 5
+},
+"urls": []
+},
 "0000-0003-1690-5202": {
 "ar": [],
 "ids": {
@@ -18725,6 +21042,18 @@
 ]
 },
 "name": "Badr Alotaibi",
+"urls": []
+},
+"0000-0003-1719-9792": {
+"ar": [],
+"ids": {},
+"name": "maha ahmed",
+"urls": []
+},
+"0000-0003-1763-0044": {
+"ar": [],
+"ids": {},
+"name": "Shawgi Altaeb Abashar Albahari",
 "urls": []
 },
 "0000-0003-1802-6412": {
@@ -18747,6 +21076,12 @@
 ]
 },
 "name": "S. Abdel-Khalek",
+"urls": []
+},
+"0000-0003-1913-0692": {
+"ar": [],
+"ids": {},
+"name": "Hamed Algarni",
 "urls": []
 },
 "0000-0003-1948-452X": {
@@ -18775,6 +21110,23 @@
 "ar": [],
 "ids": {},
 "name": "Taj Mohammad",
+"urls": []
+},
+"0000-0003-2006-9032": {
+"ar": [],
+"ids": {},
+"name": "Mazen Alqahtani",
+"urls": []
+},
+"0000-0003-2015-4974": {
+"ar": [],
+"ids": {
+"Scopus Author ID": [
+"55972070100",
+"http://www.scopus.com/inward/authorDetails.url?authorID=55972070100&partnerID=MN8TOARS"
+]
+},
+"name": "Faisal Asiri",
 "urls": []
 },
 "0000-0003-2017-3526": {
@@ -18999,6 +21351,12 @@
 ]
 },
 "name": "SULTAN ALMAKDI",
+"urls": []
+},
+"0000-0003-2436-838X": {
+"ar": [],
+"ids": {},
+"name": "Mohssen Hakami",
 "urls": []
 },
 "0000-0003-2445-0519": {
@@ -19529,6 +21887,12 @@
 },
 "urls": []
 },
+"0000-0003-2571-1098": {
+"ar": [],
+"ids": {},
+"name": "Mohammed Mostafa",
+"urls": []
+},
 "0000-0003-2573-6594": {
 "ar": [],
 "ids": {},
@@ -19929,10 +22293,22 @@
 },
 "urls": []
 },
+"0000-0003-2659-1024": {
+"ar": [],
+"ids": {},
+"name": "Muhammad Mehmood Ul Hassan",
+"urls": []
+},
 "0000-0003-2700-8523": {
 "ar": [],
 "ids": {},
 "name": "Abdulwahab Alqahtani",
+"urls": []
+},
+"0000-0003-2703-0245": {
+"ar": [],
+"ids": {},
+"name": "Said",
 "urls": []
 },
 "0000-0003-2713-5960": {
@@ -20386,6 +22762,108 @@
 }
 ],
 "total": 228
+},
+"urls": []
+},
+"0000-0003-2782-3501": {
+"ar": [],
+"ids": {
+"Loop profile": [
+"125935",
+"http://loop.frontiersin.org/people/125935/overview?referrer=orcid_profile"
+],
+"SciProfiles": [
+"279107",
+"https://sciprofiles.com/profile/279107"
+],
+"Scopus Author ID": [
+"22990705300",
+"http://www.scopus.com/inward/authorDetails.url?authorID=22990705300&partnerID=MN8TOARS"
+]
+},
+"name": "Sotirios Baskoutas",
+"rev": {
+"journals": [
+{
+"j": "The Journal of Physical Chemistry C",
+"n": 5,
+"y1": 2018,
+"y2": 2021
+},
+{
+"j": "ACS Applied Materials & Interfaces",
+"n": 2,
+"y1": 2017,
+"y2": 2023
+},
+{
+"j": "Nanomaterials",
+"n": 2,
+"y1": 2021,
+"y2": 2021
+},
+{
+"j": "Journal of Electronic Materials",
+"n": 2,
+"y1": 2019,
+"y2": 2020
+},
+{
+"j": "Inorganic Chemistry",
+"n": 2,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "ACS Applied Energy Materials",
+"n": 2,
+"y1": 2018,
+"y2": 2018
+},
+{
+"j": "ACS Sustainable Chemistry & Engineering",
+"n": 2,
+"y1": 2016,
+"y2": 2017
+},
+{
+"j": "Journal of Molecular Liquids",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+},
+{
+"j": "The Journal of Physical Chemistry Letters",
+"n": 1,
+"y1": 2022,
+"y2": 2022
+},
+{
+"j": "Optical and Quantum Electronics",
+"n": 1,
+"y1": 2020,
+"y2": 2020
+},
+{
+"j": "3 Biotech",
+"n": 1,
+"y1": 2020,
+"y2": 2020
+},
+{
+"j": "ACS Applied Nano Materials",
+"n": 1,
+"y1": 2019,
+"y2": 2019
+},
+{
+"j": "The Journal of Physical Chemistry A",
+"n": 1,
+"y1": 2018,
+"y2": 2018
+}
+],
+"total": 23
 },
 "urls": []
 },
@@ -21952,6 +24430,23 @@
 "name": "Atef Alshehry",
 "urls": []
 },
+"0000-0003-3021-3253": {
+"ar": [],
+"ids": {
+"Loop profile": [
+"1300459",
+"http://loop.frontiersin.org/people/1300459/overview?referrer=orcid_profile"
+],
+"Scopus Author ID": [
+"12545047100",
+"http://www.scopus.com/inward/authorDetails.url?authorID=12545047100&partnerID=MN8TOARS"
+]
+},
+"name": "Dhammanand Shirale",
+"urls": [
+"http://nmu.ac.in/sops/en-us/faculty/teachingfaculty.aspx"
+]
+},
 "0000-0003-3041-9323": {
 "ar": [],
 "ids": {},
@@ -21962,6 +24457,12 @@
 "ar": [],
 "ids": {},
 "name": "Bhavana Sujanamulk",
+"urls": []
+},
+"0000-0003-3070-436X": {
+"ar": [],
+"ids": {},
+"name": "Mohammad AL-Salahat",
 "urls": []
 },
 "0000-0003-3096-7848": {
@@ -22446,6 +24947,12 @@
 "name": "Mohamed Zakhera",
 "urls": []
 },
+"0000-0003-3468-217X": {
+"ar": [],
+"ids": {},
+"name": "Farah Chanchary",
+"urls": []
+},
 "0000-0003-3495-3152": {
 "ar": [],
 "ids": {
@@ -22760,6 +25267,68 @@
 },
 "urls": []
 },
+"0000-0003-3771-6910": {
+"ar": [],
+"ids": {
+"SciProfiles": [
+"3437992",
+"https://sciprofiles.com/profile/3437992"
+],
+"Scopus Author ID": [
+"57950722900",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57950722900&partnerID=MN8TOARS"
+]
+},
+"name": "AHMED HASAN",
+"rev": {
+"journals": [
+{
+"j": "Biomedicines",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Medicina",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "NeuroSci",
+"n": 2,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Brain Sciences",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Journal of Clinical Medicine",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Foods",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "International Journal of Molecular Sciences",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+}
+],
+"total": 10
+},
+"urls": []
+},
 "0000-0003-3812-962X": {
 "ar": [],
 "ids": {},
@@ -22912,6 +25481,17 @@
 ],
 "total": 43
 },
+"urls": []
+},
+"0000-0003-3897-5092": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"E-5658-2017",
+"http://www.researcherid.com/rid/E-5658-2017"
+]
+},
+"name": "Salem Alatef Sultan",
 "urls": []
 },
 "0000-0003-3901-7267": {
@@ -23418,11 +25998,136 @@
 "name": "Abdulrazzag Abdulaziz Othman",
 "urls": []
 },
+"0000-0003-4262-4180": {
+"ar": [],
+"ids": {},
+"name": "Mohamed Sebak Mohamed Bahgat",
+"urls": [
+"https://scholar.google.fi/citations?user=GWPlNqkAAAAJ&hl=en"
+]
+},
 "0000-0003-4306-1885": {
 "ar": [],
 "ids": {},
 "name": "Mohammed Aljubayri",
 "urls": []
+},
+"0000-0003-4319-6552": {
+"ar": [],
+"ids": {
+"SciProfiles": [
+"4246337",
+"https://sciprofiles.com/profile/4246337"
+],
+"Scopus Author ID": [
+"57215031477",
+"http://www.scopus.com/inward/authorDetails.url?authorID=57215031477&partnerID=MN8TOARS"
+]
+},
+"name": "Samiul Islam",
+"rev": {
+"journals": [
+{
+"j": "Machine Learning with Applications",
+"n": 7,
+"y1": 2023,
+"y2": 2025
+},
+{
+"j": "Sustainability",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "International Journal of Machine Learning and Cybernetics",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Computers & Industrial Engineering",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "International Journal of Data Science and Analytics",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Signal, Image and Video Processing",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "AIMS environmental science",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Kybernetes",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+}
+],
+"total": 14
+},
+"urls": [
+"https://www.cbu.ca/faculty-staff/directory/samiul-islam/"
+]
+},
+"0000-0003-4324-6644": {
+"ar": [],
+"ids": {
+"Loop profile": [
+"892150",
+"http://loop.frontiersin.org/people/892150/overview?referrer=orcid_profile"
+],
+"ResearcherID": [
+"F-2781-2014",
+"http://www.researcherid.com/rid/F-2781-2014"
+],
+"Scopus Author ID": [
+"55131152500",
+"http://www.scopus.com/inward/authorDetails.url?authorID=55131152500&partnerID=MN8TOARS"
+]
+},
+"name": "Lanouar Charfeddine",
+"rev": {
+"journals": [
+{
+"j": "International Review of Economics & Finance",
+"n": 3,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Journal of Business Research",
+"n": 1,
+"y1": 2026,
+"y2": 2026
+},
+{
+"j": "Annals of Operations Research",
+"n": 1,
+"y1": 2025,
+"y2": 2025
+}
+],
+"total": 5
+},
+"urls": [
+"https://www.researchgate.net/profile/Lanouar_Charfeddine",
+"https://scholar.google.com/citations?user=z_sPA8IAAAAJ&hl=fr",
+"https://www.mendeley.com/stats/author?utm_source=ees&utm_medium=sidebarlink&utm_campaign=eesmdlystats&dgcid=ees_referral_sidebarlink",
+"http://arid.my/account.aspx"
+]
 },
 "0000-0003-4338-0288": {
 "ar": [],
@@ -23553,6 +26258,83 @@
 "ar": [],
 "ids": {},
 "name": "ABDULAZIZ ALSHAHRANI",
+"urls": []
+},
+"0000-0003-4574-1761": {
+"ar": [],
+"ids": {},
+"name": "Alok Dwivedi",
+"rev": {
+"journals": [
+{
+"j": "Journal of Investigative Medicine",
+"n": 24,
+"y1": 2021,
+"y2": 2022
+},
+{
+"j": "BMJ Open",
+"n": 5,
+"y1": 2021,
+"y2": 2025
+},
+{
+"j": "Environmental Pollution",
+"n": 5,
+"y1": 2023,
+"y2": 2024
+},
+{
+"j": "Indian Journal of Surgical Oncology",
+"n": 2,
+"y1": 2025,
+"y2": 2025
+},
+{
+"j": "Biological Psychiatry",
+"n": 2,
+"y1": 2023,
+"y2": 2024
+},
+{
+"j": "Heliyon",
+"n": 2,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Nature Communications",
+"n": 2,
+"y1": 2022,
+"y2": 2024
+},
+{
+"j": "PLoS ONE",
+"n": 2,
+"y1": 2019,
+"y2": 2023
+},
+{
+"j": "European Journal of Epidemiology",
+"n": 1,
+"y1": 2024,
+"y2": 2024
+},
+{
+"j": "Ecotoxicology and Environmental Safety",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+},
+{
+"j": "BMC Medicine",
+"n": 1,
+"y1": 2023,
+"y2": 2023
+}
+],
+"total": 47
+},
 "urls": []
 },
 "0000-0003-4580-8022": {
@@ -23920,6 +26702,12 @@
 },
 "urls": []
 },
+"0000-0003-4621-5982": {
+"ar": [],
+"ids": {},
+"name": "Soada Idris",
+"urls": []
+},
 "0000-0003-4645-5433": {
 "ar": [],
 "ids": {
@@ -24079,6 +26867,12 @@
 ]
 },
 "name": "Saleh Almasabi",
+"urls": []
+},
+"0000-0003-4653-2363": {
+"ar": [],
+"ids": {},
+"name": "Najeh Zawahreh",
 "urls": []
 },
 "0000-0003-4655-399X": {
@@ -24786,6 +27580,12 @@
 },
 "urls": []
 },
+"0009-0000-0121-8675": {
+"ar": [],
+"ids": {},
+"name": "Sumayah Abdulaziz Alwadei",
+"urls": []
+},
 "0009-0000-0723-0771": {
 "ar": [],
 "ids": {
@@ -24844,10 +27644,28 @@
 "name": "Ahmed Almeshari",
 "urls": []
 },
+"0009-0000-2166-0647": {
+"ar": [],
+"ids": {},
+"name": "Abdullah Saihb",
+"urls": []
+},
 "0009-0000-2510-2263": {
 "ar": [],
 "ids": {},
 "name": "Maitha Alharethi",
+"urls": []
+},
+"0009-0000-2546-9057": {
+"ar": [],
+"ids": {},
+"name": "Mohammed Nasser Almobti",
+"urls": []
+},
+"0009-0000-3267-1608": {
+"ar": [],
+"ids": {},
+"name": "Kholoud Abdulraheem Auwid Al Shdaifat",
 "urls": []
 },
 "0009-0000-3511-0793": {
@@ -24900,12 +27718,6 @@
 ]
 },
 "name": "Sharfeldin Shuib",
-"urls": []
-},
-"0009-0000-3727-1603": {
-"ar": [],
-"ids": {},
-"name": "RAandah Mohammed",
 "urls": []
 },
 "0009-0000-4861-8377": {
@@ -24961,6 +27773,12 @@
 "name": "Shatha Alqahtani",
 "urls": []
 },
+"0009-0000-9333-2992": {
+"ar": [],
+"ids": {},
+"name": "Hala Alhag Alameen Sulieman",
+"urls": []
+},
 "0009-0000-9854-9891": {
 "ar": [],
 "ids": {},
@@ -25008,10 +27826,22 @@
 "name": "Saba Aziz",
 "urls": []
 },
+"0009-0001-5079-9151": {
+"ar": [],
+"ids": {},
+"name": "Mohammed Al Dengoh",
+"urls": []
+},
 "0009-0001-5164-4514": {
 "ar": [],
 "ids": {},
 "name": "Rawan Alsagour",
+"urls": []
+},
+"0009-0001-5189-0379": {
+"ar": [],
+"ids": {},
+"name": "Dr. Sabah Al-Sobhi",
 "urls": []
 },
 "0009-0001-5224-7262": {
@@ -25020,16 +27850,45 @@
 "name": "Fares Al Mansour",
 "urls": []
 },
+"0009-0001-5562-6719": {
+"ar": [],
+"ids": {},
+"name": "Azmi Eyal Salman",
+"urls": []
+},
 "0009-0001-7227-0021": {
 "ar": [],
 "ids": {},
 "name": "Abdo Mohammed Mohammed Abdulrazzaq",
 "urls": []
 },
+"0009-0001-7389-0548": {
+"ar": [],
+"ids": {
+"ResearcherID": [
+"OQJ-9429-2025",
+"https://www.webofscience.com/wos/author/record/OQJ-9429-2025"
+]
+},
+"name": "Fayez Alshahrani",
+"urls": []
+},
 "0009-0001-8004-9327": {
 "ar": [],
 "ids": {},
 "name": "Yasir Alhazmi",
+"urls": []
+},
+"0009-0001-8353-1274": {
+"ar": [],
+"ids": {},
+"name": "Ahmed Al Abyah",
+"urls": []
+},
+"0009-0001-9491-9901": {
+"ar": [],
+"ids": {},
+"name": "ASRAR SAEEID",
 "urls": []
 },
 "0009-0001-9695-7987": {
@@ -25070,6 +27929,12 @@
 "https://pure.qub.ac.uk/en/persons/8e267bf1-edfa-4342-ac2e-8166e97d7de8"
 ]
 },
+"0009-0002-0893-2956": {
+"ar": [],
+"ids": {},
+"name": "Ziyad Ali Alshahrani",
+"urls": []
+},
 "0009-0002-1296-0028": {
 "ar": [],
 "ids": {},
@@ -25077,6 +27942,21 @@
 "urls": [
 "https://www.linkedin.com/in/dalal-alqahtani-89705186/"
 ]
+},
+"0009-0002-2411-0338": {
+"ar": [],
+"ids": {
+"Loop profile": [
+"1566357",
+"http://loop.frontiersin.org/people/1566357/overview?referrer=orcid_profile"
+],
+"ResearcherID": [
+"OMK-7690-2025",
+"https://www.webofscience.com/wos/author/record/OMK-7690-2025"
+]
+},
+"name": "Sultan Mohammed J Alanazi",
+"urls": []
 },
 "0009-0002-3354-5018": {
 "ar": [],
@@ -25112,10 +27992,22 @@
 "name": "Ibrahim Al Sulaiman",
 "urls": []
 },
+"0009-0002-5077-9908": {
+"ar": [],
+"ids": {},
+"name": "Sultan Ali Mohammed Salem",
+"urls": []
+},
 "0009-0002-5596-2154": {
 "ar": [],
 "ids": {},
 "name": "AHAD ALDAWSARI",
+"urls": []
+},
+"0009-0002-5707-5188": {
+"ar": [],
+"ids": {},
+"name": "ali",
 "urls": []
 },
 "0009-0002-6134-773X": {
@@ -25181,6 +28073,12 @@
 "https://scholar.google.com.au/citations?user=QDLLWXkAAAAJ&hl=en"
 ]
 },
+"0009-0002-8190-2470": {
+"ar": [],
+"ids": {},
+"name": "Dr.Mohammed Alyami",
+"urls": []
+},
 "0009-0002-8399-5738": {
 "ar": [],
 "ids": {
@@ -25224,6 +28122,12 @@
 "ar": [],
 "ids": {},
 "name": "Abdulrahman Almajadiah",
+"urls": []
+},
+"0009-0002-9179-9980": {
+"ar": [],
+"ids": {},
+"name": "Rashed",
 "urls": []
 },
 "0009-0002-9189-4718": {
@@ -25297,16 +28201,40 @@
 "name": "Dhafer Alqahtani",
 "urls": []
 },
+"0009-0003-1806-1274": {
+"ar": [],
+"ids": {},
+"name": "Abdulhameed Alhusami",
+"urls": []
+},
 "0009-0003-2084-6951": {
 "ar": [],
 "ids": {},
 "name": "Haroon D. S. Adam",
 "urls": []
 },
+"0009-0003-3124-1851": {
+"ar": [],
+"ids": {},
+"name": "Manar alqahtani",
+"urls": []
+},
 "0009-0003-3185-8587": {
 "ar": [],
 "ids": {},
 "name": "Norah Saleh Aldossary",
+"urls": []
+},
+"0009-0003-3569-5818": {
+"ar": [],
+"ids": {},
+"name": "Anwar Al sharyan",
+"urls": []
+},
+"0009-0003-3797-6488": {
+"ar": [],
+"ids": {},
+"name": "Rana Baowaydhan",
 "urls": []
 },
 "0009-0003-4796-2450": {
@@ -25461,6 +28389,12 @@
 "name": "Sarah Alomrani",
 "urls": []
 },
+"0009-0004-0289-5458": {
+"ar": [],
+"ids": {},
+"name": "Abdulrahman Al Yassain",
+"urls": []
+},
 "0009-0004-0292-4255": {
 "ar": [],
 "ids": {},
@@ -25502,6 +28436,12 @@
 },
 "urls": []
 },
+"0009-0004-2261-0712": {
+"ar": [],
+"ids": {},
+"name": "Nehal Mohsin",
+"urls": []
+},
 "0009-0004-2456-5871": {
 "ar": [],
 "ids": {
@@ -25535,6 +28475,20 @@
 "name": "Khaled Mashoor Hyderah",
 "urls": []
 },
+"0009-0004-2811-6467": {
+"ar": [],
+"ids": {},
+"name": "Mohammed Baalharith",
+"urls": []
+},
+"0009-0004-3705-4149": {
+"ar": [
+"ا. د/عامر سالم الشيخ القراي"
+],
+"ids": {},
+"name": "ا. د/عامر سالم الشيخ القراي",
+"urls": []
+},
 "0009-0004-3918-0480": {
 "ar": [],
 "ids": {},
@@ -25547,6 +28501,18 @@
 "name": "Rouz Almasabi",
 "urls": []
 },
+"0009-0004-5889-0314": {
+"ar": [],
+"ids": {},
+"name": "Mohammed Mehdi",
+"urls": []
+},
+"0009-0004-5907-4511": {
+"ar": [],
+"ids": {},
+"name": "khalda Abdalla Mustafa",
+"urls": []
+},
 "0009-0004-6513-4795": {
 "ar": [],
 "ids": {},
@@ -25557,6 +28523,12 @@
 "ar": [],
 "ids": {},
 "name": "Amjad Majrashi",
+"urls": []
+},
+"0009-0004-7084-7028": {
+"ar": [],
+"ids": {},
+"name": "SADEQ ALSSABAE",
 "urls": []
 },
 "0009-0004-7222-4633": {
@@ -25720,6 +28692,17 @@
 "name": "Jalal Ahmad",
 "urls": []
 },
+"0009-0005-3145-2506": {
+"ar": [],
+"ids": {
+"SciProfiles": [
+"3815301",
+"https://sciprofiles.com/profile/3815301"
+]
+},
+"name": "Asma Alshanqiti",
+"urls": []
+},
 "0009-0005-3306-6094": {
 "ar": [],
 "ids": {},
@@ -25754,6 +28737,12 @@
 "name": "د. انعام مصطفى",
 "urls": []
 },
+"0009-0005-5676-2172": {
+"ar": [],
+"ids": {},
+"name": "Ziyad Aldosari",
+"urls": []
+},
 "0009-0005-5795-3309": {
 "ar": [],
 "ids": {},
@@ -25777,6 +28766,18 @@
 "name": "Ali H. D. Alshehri",
 "urls": []
 },
+"0009-0005-7337-0461": {
+"ar": [],
+"ids": {},
+"name": "Nemer Nasser Hamad Al Mardef",
+"urls": []
+},
+"0009-0005-7798-9931": {
+"ar": [],
+"ids": {},
+"name": "Aljawharh Alyami",
+"urls": []
+},
 "0009-0005-8067-6928": {
 "ar": [],
 "ids": {},
@@ -25787,6 +28788,12 @@
 "ar": [],
 "ids": {},
 "name": "Salem Al Sharyah",
+"urls": []
+},
+"0009-0005-8550-1027": {
+"ar": [],
+"ids": {},
+"name": "Albatool AL-Sama",
 "urls": []
 },
 "0009-0005-9073-6381": {
@@ -25824,16 +28831,46 @@
 "name": "Renad AL OBAIYAH",
 "urls": []
 },
+"0009-0005-9859-0831": {
+"ar": [],
+"ids": {},
+"name": "Abubakar Sadiq Idris",
+"urls": []
+},
+"0009-0005-9936-4043": {
+"ar": [],
+"ids": {},
+"name": "Saleh Yousef Alyami",
+"urls": []
+},
+"0009-0006-0754-9292": {
+"ar": [],
+"ids": {},
+"name": "Thikra Hakami",
+"urls": []
+},
 "0009-0006-1081-1394": {
 "ar": [],
 "ids": {},
 "name": "AHMAD Ali ASSIRI",
 "urls": []
 },
+"0009-0006-1115-7689": {
+"ar": [],
+"ids": {},
+"name": "SOLAF ALSEDRAN",
+"urls": []
+},
 "0009-0006-1776-8536": {
 "ar": [],
 "ids": {},
 "name": "Abdulsalam Alfaifi",
+"urls": []
+},
+"0009-0006-2487-0117": {
+"ar": [],
+"ids": {},
+"name": "Eman Ayman",
 "urls": []
 },
 "0009-0006-2985-6007": {
@@ -25860,6 +28897,24 @@
 "name": "Salihah Alhamami",
 "urls": []
 },
+"0009-0006-4407-6172": {
+"ar": [],
+"ids": {},
+"name": "Saeed M. N. Alasmari",
+"urls": []
+},
+"0009-0006-4752-7127": {
+"ar": [],
+"ids": {},
+"name": "Ghuzail Ali Alqahtani",
+"urls": []
+},
+"0009-0006-4905-4837": {
+"ar": [],
+"ids": {},
+"name": "BADRIAH Alwadai",
+"urls": []
+},
 "0009-0006-5309-3417": {
 "ar": [],
 "ids": {
@@ -25869,6 +28924,12 @@
 ]
 },
 "name": "Abdulaziz Ali Alshehri",
+"urls": []
+},
+"0009-0006-6071-9641": {
+"ar": [],
+"ids": {},
+"name": "Abdulmajeed Alqahtani",
 "urls": []
 },
 "0009-0006-6144-7107": {
@@ -25895,6 +28956,12 @@
 "name": "Najla Al Yami",
 "urls": []
 },
+"0009-0006-6756-9287": {
+"ar": [],
+"ids": {},
+"name": "Ahmed Mohammed A Al-Obayiah",
+"urls": []
+},
 "0009-0006-7908-747X": {
 "ar": [],
 "ids": {},
@@ -25907,10 +28974,22 @@
 "name": "Shooq Mnbat",
 "urls": []
 },
+"0009-0006-8794-1381": {
+"ar": [],
+"ids": {},
+"name": "Alia Abdul Rahman Al Fahade",
+"urls": []
+},
 "0009-0006-8863-7795": {
 "ar": [],
 "ids": {},
 "name": "hamood Alhaddad",
+"urls": []
+},
+"0009-0007-0128-0226": {
+"ar": [],
+"ids": {},
+"name": "Rakan Alwadai",
 "urls": []
 },
 "0009-0007-0302-0495": {
@@ -25931,6 +29010,12 @@
 "name": "ENAS AL HADI",
 "urls": []
 },
+"0009-0007-0705-959X": {
+"ar": [],
+"ids": {},
+"name": "Ahmed Al rashah",
+"urls": []
+},
 "0009-0007-0825-5058": {
 "ar": [],
 "ids": {
@@ -25948,6 +29033,12 @@
 "name": "Njod Al Sdran",
 "urls": []
 },
+"0009-0007-1690-2702": {
+"ar": [],
+"ids": {},
+"name": "Omar Altwijri",
+"urls": []
+},
 "0009-0007-1982-9432": {
 "ar": [],
 "ids": {},
@@ -25958,6 +29049,12 @@
 "ar": [],
 "ids": {},
 "name": "Khaled Almazam",
+"urls": []
+},
+"0009-0007-2530-9281": {
+"ar": [],
+"ids": {},
+"name": "Ali Mohammed Ahmed Al Murthimah",
 "urls": []
 },
 "0009-0007-2747-3333": {
@@ -26027,10 +29124,28 @@
 "name": "AbdulAziz Aboud Asiri",
 "urls": []
 },
+"0009-0007-5268-4554": {
+"ar": [],
+"ids": {},
+"name": "Mohammed Maher Mohammed",
+"urls": []
+},
 "0009-0007-5297-8480": {
 "ar": [],
 "ids": {},
 "name": "Nada Fagir",
+"urls": []
+},
+"0009-0007-6738-1441": {
+"ar": [],
+"ids": {},
+"name": "Ahsan Almakrami",
+"urls": []
+},
+"0009-0007-8545-0957": {
+"ar": [],
+"ids": {},
+"name": "Yahya Ishaq",
 "urls": []
 },
 "0009-0007-8646-1009": {
@@ -26084,6 +29199,18 @@
 "name": "Mesfer Alajmi",
 "urls": []
 },
+"0009-0007-9805-884X": {
+"ar": [],
+"ids": {},
+"name": "Muzun Al Kulayb",
+"urls": []
+},
+"0009-0008-1470-8559": {
+"ar": [],
+"ids": {},
+"name": "Abdulaziz Derwesh Almalki",
+"urls": []
+},
 "0009-0008-1681-7329": {
 "ar": [],
 "ids": {},
@@ -26126,6 +29253,12 @@
 "ar": [],
 "ids": {},
 "name": "Mohammed Alshahrani",
+"urls": []
+},
+"0009-0008-4018-7494": {
+"ar": [],
+"ids": {},
+"name": "HUSSAIN AL Sulaiman",
 "urls": []
 },
 "0009-0008-4572-9766": {
@@ -26174,10 +29307,22 @@
 },
 "urls": []
 },
+"0009-0008-6677-2667": {
+"ar": [],
+"ids": {},
+"name": "ABDALLAH HAIDAR MAHDI AL HOTAILAH",
+"urls": []
+},
 "0009-0008-7471-2824": {
 "ar": [],
 "ids": {},
 "name": "Ghaida Balhareth",
+"urls": []
+},
+"0009-0008-8486-1145": {
+"ar": [],
+"ids": {},
+"name": "Fatimah A Alshahrani",
 "urls": []
 },
 "0009-0008-8508-9281": {
@@ -26250,10 +29395,28 @@
 "name": "Khalid Ibrahim Adam Ahmed",
 "urls": []
 },
+"0009-0009-4676-7112": {
+"ar": [],
+"ids": {},
+"name": "Abdulghafoor Alsomali",
+"urls": []
+},
 "0009-0009-5794-2908": {
 "ar": [],
 "ids": {},
 "name": "Ayeda Mohammed",
+"urls": []
+},
+"0009-0009-6201-2756": {
+"ar": [],
+"ids": {},
+"name": "Saleh Khalid Mohammed Aldhalai Aldhalai",
+"urls": []
+},
+"0009-0009-6489-8757": {
+"ar": [],
+"ids": {},
+"name": "Faisal Alyami",
 "urls": []
 },
 "0009-0009-6584-5307": {
@@ -26272,6 +29435,18 @@
 "ar": [],
 "ids": {},
 "name": "Sharaa A Alqarni",
+"urls": []
+},
+"0009-0009-7130-2886": {
+"ar": [],
+"ids": {},
+"name": "Nasser Al mansour",
+"urls": []
+},
+"0009-0009-7288-9113": {
+"ar": [],
+"ids": {},
+"name": "Anwar Alsulami",
 "urls": []
 },
 "0009-0009-8532-471X": {
@@ -26295,6 +29470,18 @@
 "ar": [],
 "ids": {},
 "name": "Nouf AL Salaman",
+"urls": []
+},
+"0009-0009-8872-4380": {
+"ar": [],
+"ids": {},
+"name": "Ibrahim Alyami",
+"urls": []
+},
+"0009-0009-9006-7121": {
+"ar": [],
+"ids": {},
+"name": "Reem Hawkash",
 "urls": []
 }
 }
