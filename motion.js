@@ -87,6 +87,9 @@ const T = {
   res: [[S.net, S.atom, S.star7, ...F(['∑', 'λ'])]],
   palm: [[], home],
 };
+/* one themed icon in a small disc */
+const icon = f => [[], (g, w, h, t) => { g.save(); g.globalAlpha = 1; g.lineWidth = 1.7; g.translate(w / 2, h / 2); f(g, Math.min(w, h) * .34, t); g.restore(); }];
+Object.entries({med: S.heart, pharm: S.mortar, nurs: S.cross, ams: S.tube, dent: S.tooth, eng: S.gear, cs: S.chip, sci: S.atom, app: S.steps, adm: S.bars, edu: S.book, sha: S.star8, lang: S.bubble, shr: S.benzene, amnrc: S.atom, serc: S.gear, hrc: S.dna, sehrc: S.book}).forEach(([k, f]) => T['i-' + k] = icon(f));
 let live = [], raf = 0, last = 0;
 const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 function size(c) {
