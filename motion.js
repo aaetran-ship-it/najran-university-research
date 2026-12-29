@@ -122,10 +122,10 @@ if (document.fonts) document.fonts.ready.then(() => live.forEach(c => c.on && dr
     let t0 = 0; run.add(c); c.el.style.minWidth = Math.ceil(c.el.getBoundingClientRect().width) + 'px';
     const step = t => { if (!run.has(c)) return; t0 = t0 || t; const k = Math.min(1, (t - t0) / T); if (k >= 1 || !c.el.isConnected) return end(c);
       c.el.firstChild.data = m[1] + (to * (1 - (1 - k) ** 3)).toLocaleString('en-US', f) + m[3]; requestAnimationFrame(step); };
-    requestAnimationFrame(step); setTimeout(() => run.has(c) && end(c), T + 900); };
+    c.el.firstChild.data = m[1] + (0).toLocaleString('en-US', f) + m[3]; requestAnimationFrame(step); setTimeout(() => run.has(c) && end(c), T + 900); };
   const see = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; see.unobserve(e.target); const c = list.find(c => c.el === e.target); if (c && !document.hidden) begin(c); }));
   const all = () => [...run].forEach(end);
   addEventListener('beforeprint', () => { see.disconnect(); all(); }); document.addEventListener('visibilitychange', () => document.hidden && all());
   window.CountUp = root => { see.disconnect(); all(); list = []; if (calm.matches) return;
-    root.querySelectorAll('.figs dd,.gl strong,.fp strong.num,.col .m b,.star strong,.dep dd').forEach(el => { const txt = el.textContent; if (el.childNodes.length === 1 && el.firstChild.nodeType === 3 && FIG.test(txt)) { list.push({el, txt}); see.observe(el); } }); };
+    const now = []; root.querySelectorAll('.figs dd,.gl strong,.fp strong.num,.col .m b,.star strong,.dep dd').forEach(el => { const txt = el.textContent; if (el.childNodes.length === 1 && el.firstChild.nodeType === 3 && FIG.test(txt)) { const c = {el, txt}, b = el.getBoundingClientRect(); list.push(c); b.top < innerHeight && b.bottom > 0 && !document.hidden ? now.push(c) : see.observe(el); } }); now.forEach(begin); };
 })();
