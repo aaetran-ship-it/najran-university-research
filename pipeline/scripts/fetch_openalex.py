@@ -9,7 +9,7 @@ SEL = 'id,doi,title,publication_year,publication_date,type,is_retracted,is_parat
 
 KEY = os.environ.get('OPENALEX_API_KEY', '').strip()  # optional repository secret; never stored in the code
 LOCK, LAST = threading.Lock(), [0.0]
-class Busy(Exception): pass  # daily allowance used up: stop quietly, the next scheduled day tries again
+class Busy(Exception): pass  # refused or unavailable (429, 5xx, no connection): keep the old data, the next scheduled day tries again
 
 def pace():  # at most 5 requests a second in total
     with LOCK:
@@ -27,7 +27,9 @@ def get(path, p, tries=6):
                 if 'daily' in b.lower() or wait > 400: raise Busy(b[:200])
             time.sleep(max(wait, 1 + 2 * t))
         except Exception as e: err = e; time.sleep(1 + 2 * t)
-    raise Busy(str(err)) if getattr(err, 'code', 0) == 429 else err
+    # a refusal or an outage is not our fault; anything else (bad request, broken reply) is a real error
+    code = getattr(err, 'code', None)
+    raise Busy(str(err)) if code == 429 or (code or 0) >= 500 or (code is None and isinstance(err, OSError)) else err
 
 def part(f, base=f'institutions.id:{INST},', tries=6):
     out, pg = {}, 1
@@ -40,7 +42,7 @@ def part(f, base=f'institutions.id:{INST},', tries=6):
     return out
 
 def busy(kind, e, tb):
-    if issubclass(kind, Busy): print('OpenAlex is limiting requests:', e, flush=True); os._exit(75)
+    if issubclass(kind, Busy): print('OpenAlex refused or is unavailable:', e, flush=True); os._exit(75)
     sys.__excepthook__(kind, e, tb)
 sys.excepthook = busy
 

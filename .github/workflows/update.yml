@@ -5,6 +5,8 @@ on:
     # الأيام الثلاثة التالية احتياطية: لا تعمل إلا إذا لم ينجح التحديث في اليوم الأول.
     - cron: "17 0 1-4,15-18 * *"
   workflow_dispatch:
+    inputs:
+      trial: { description: "تجربة: لا يُرسل إيميل عند الفشل", type: boolean, default: true }
 permissions:
   contents: write
   pages: write
@@ -13,6 +15,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    continue-on-error: ${{ inputs.trial == true }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,8 +30,13 @@ jobs:
           fi
           code=0; python -u pipeline/scripts/fetch_openalex.py || code=$?
           if [ "$code" = 0 ]; then date -u +%F > pipeline/data/refreshed.txt; echo "ok=1" >> "$GITHUB_OUTPUT"; exit 0; fi
-          day=$(date -u +%-d)
-          if [ "$code" = 75 ] && [ "$day" != 4 ] && [ "$day" != 18 ]; then echo "::warning::OpenAlex يحدّ من الطلبات الآن، والبيانات المنشورة لم تتغير. المحاولة التالية تلقائية."; exit 0; fi
+          if [ "$code" = 75 ]; then
+            age=$(( ( $(date -u +%s) - $(date -u -d "$(cat pipeline/data/refreshed.txt)" +%s) ) / 86400 ))
+            { echo "## لم تُحدّث البيانات هذه المرة"; echo "رفض OpenAlex الطلبات أو تعذر الوصول إليه. البيانات المنشورة بقيت كما هي، وعمرها $age يومًا. المحاولة التالية تلقائية."; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::لم تُحدّث البيانات: OpenAlex رفض الطلبات أو تعذر الوصول إليه."
+            [ "$age" -lt 45 ] && exit 0   # بعد 45 يومًا بلا تحديث يظهر خطأ حتى لا يمر التوقف دون ملاحظة
+            exit 1
+          fi
           exit "$code"
       - if: steps.get.outputs.ok
         run: python pipeline/scripts/fetch_patents.py || echo "تعذر تحديث البراءات، تبقى النسخة المحفوظة"
