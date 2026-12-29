@@ -95,7 +95,7 @@ function vHome() {
   const t = U(D.total, 'rk'), al = D.total.al, cs = Object.fromEntries(D.colleges.map(c => [c.id, c]));
   app.innerHTML = `<div class="hero" style="--deep:#0D2247">${motif('palm')}<div class="wrap"><div class="home"><div><h1>${T('التميّز البحثي في جامعة نجران', 'Research excellence at Najran University')}</h1><p class="lead">${T(`أبحاث منسوبي الجامعة في المجلات المصنفة منذ ${D.first}، موزعة على الكليات والأقسام والباحثين.`, `Papers by the university’s researchers in ranked journals since ${D.first}, by college, department and person.`)}</p>
   <div class="find"><input type="search" id="fs" autocomplete="off" placeholder="${T('ابحث عن باحث بالاسم العربي أو الإنجليزي', 'Find a researcher by name')}" aria-label="${T('ابحث عن باحث', 'Find a researcher')}"><div class="sug"></div></div></div><img src="assets/logo-light.png?v=4" alt="${T('شعار جامعة نجران', 'Najran University logo')}"></div>${baseFigs(t, 'rk')}</div></div>
-  <div class="wrap">${glance(t)}<section id="colleges"><h2>${T('الكليات', 'Colleges')}</h2>${D.groups.map(([, a, e, ids]) => `<div class="grp"><h3>${T(a, e)}</h3><div class="cols">${ids.filter(i => cs[i]).map(i => { const c = cs[i]; return `<a class="col" style="${theme(c)}" href="#/c/${i}">${motif(c.id)}<h4>${X(nm(c))}</h4>${HUM(i) ? `<p class="of">${T(`كل النشر، منه ${N(c.rk.p)} مصنفًا`, `All publications, ${N(c.rk.p)} ranked`)}</p>` : ''}<div class="m"><span><b class="num">${N(U(c, modeOf(i)).p)}</b>${T('بحث', 'papers')}</span><span><b class="num">${N(U(c, modeOf(i)).ci)}</b>${T('اقتباس', 'citations')}</span><span><b class="num">${N(U(c, modeOf(i)).r)}</b>${T('باحث', 'researchers')}</span></div></a>`; }).join('')}</div></div>`).join('')}</section>
+  <div class="wrap">${glance(t)}${collegeMap()}${prints()}
   <section id="best"><h2>${T('المتميزون في كل كلية وقسم', 'Leaders in every college and department')}</h2><p class="sub">${T('الأعلى اقتباسًا والأكثر نشرًا والبحث الأبرز.', 'Most cited, most published and top paper.')}</p>${D.groups.flatMap(g => g[3]).filter(i => cs[i] && i !== 'res').map(bestOf).join('')}</section>
   <section id="centres"><h2>${T('المراكز البحثية', 'Research centres')}</h2><p class="sub">${T('كل مركز قائم بذاته، وباحثوه من أي كلية. اختر مركزًا لعرض أبحاثه.', 'Each centre stands on its own, with researchers from any college. Choose one to see its research.')}</p>${centreMap()}</section>
   <section><h2>${T('مسار النشر', 'Publishing over time')}</h2><div class="two">${yearChart(al.yq, true)}${hbars(T('أكثر الدول مشاركة في النشر', 'Top collaborating countries'), t.cc.slice(0, 10).map(([c, n]) => [country(c), n]), T('عدد الأبحاث المصنفة المشتركة', 'Joint ranked papers'))}</div></section>
@@ -120,7 +120,7 @@ function glance(t) {
   <div class="gl wide"><small>${T('البحث الأعلى اقتباسًا', 'Most cited paper')}</small><b dir="auto">${p.d ? `<a href="${X(safeDoi(p.d))}" target="_blank" rel="noopener">${X(p.t)}</a>` : X(p.t)}</b><p class="num">${N(p.c)} ${T('اقتباس', 'citations')} · ${p.y} · ${QN(p.q)}</p></div>
   ${rv.ps.length ? num('#/reviews', T('تحكيم الأبحاث', 'Peer review'), N(rv.n), T(`مرة تحكيم قام بها ${N(rv.ps.length)} باحثًا`, `reviews by ${N(rv.ps.length)} researchers`)) : ''}
   ${num('#/centres', T('المراكز البحثية', 'Research centres'), N(D.centres.length), T('مراكز ووحدات ومعامل', 'centres, units and labs'))}
-  </div></section>${prints()}`;
+  </div></section>`;
 }
 /* what each college is strongest at: its best rank among the colleges over measures that are comparable (ranked papers for all) */
 function prints() {
@@ -158,6 +158,14 @@ function deptRow(i, d, ps, m) {
 function bestOf(i) {
   const c = C[i], m = modeOf(i), ps = D.people.filter(p => p.c === i), ds = c.deps.filter(d => d.id !== 'gen' && d[m].p);
   return `<div class="best" style="${theme(c)}"><h3><a href="#/c/${i}">${X(nm(c))}</a>${m === 'al' ? `<small>${T('كل النشر', 'All publications')}</small>` : ''}</h3>${leaders(c, ps, m)}${ds.length ? `<table class="bt"><tr><th>${T('القسم', 'Department')}<th>${T('الأعلى اقتباسًا', 'Most cited')}<th>${T('الأكثر نشرًا', 'Most published')}<th>${T('البحث الأعلى اقتباسًا', 'Most cited paper')}</tr>${ds.map(d => deptRow(i, d, ps.filter(p => p.d === d.id), m)).join('')}</table>` : ''}</div>`;
+}
+/* diagram: university -> college groups -> colleges -> departments */
+function collegeMap() {
+  const G = D.groups.map(([id, a, e, ids]) => [id, T(a, e), ids.map(i => C[i]).filter(Boolean)]).filter(g => g[2].length), by = i => G.filter(g => i.includes(g[0]));
+  const node = c => { const s = U(c, modeOf(c.id)), ds = c.deps.filter(d => !['gen', 'none'].includes(d.id) && U(d, modeOf(c.id)).p);
+    return `<div class="cn" style="${theme(c)}"><a class="ch0" href="#/c/${c.id}">${motif(c.id)}<h4>${X(nm(c))}</h4><p class="num">${N(s.p)} ${T('بحث', 'papers')} · ${N(s.ci)} ${T('اقتباس', 'citations')} · ${N(s.r)} ${T('باحث', 'researchers')}</p></a>${ds.length ? `<div class="cds">${ds.map(d => `<a href="#/c/${c.id}/${d.id}" style="--c:${d.color}">${X(nm(d))}</a>`).join('')}</div>` : ''}</div>`; };
+  const box = g => `<div class="zb"><h3>${g[1]}</h3><div class="zs">${g[2].map(node).join('')}</div></div>`;
+  return `<section id="colleges"><h2>${T('الكليات والأقسام', 'Colleges and departments')}</h2><p class="sub">${T('اختر كلية أو قسمًا لعرض أبحاثه وباحثيه.', 'Choose a college or department to see its papers and people.')}</p><div class="zmap cmap"><div class="zroot">${T('كليات جامعة نجران', 'Colleges of Najran University')}</div><div class="zbs">${[['health'], ['science', 'other'], ['human']].map(i => `<div class="zcol">${by(i).map(box).join('')}</div>`).join('')}</div></div></section>`;
 }
 /* diagram: university -> centres / units -> each by name */
 function centreMap() {
@@ -251,7 +259,7 @@ function vMethod() { const x = D.drop, li = a => `<ul>${a.map(s => `<li>${s}</li
 /* ---------- shell ---------- */
 function shell() {
   document.documentElement.lang = L; document.documentElement.dir = T('rtl', 'ltr'); $('#brandt').innerHTML = T('لوحة التميّز<br>البحثي', 'Research<br>Excellence'); $('#menu').textContent = T('القائمة', 'Menu');
-  $('#nav').innerHTML = [['#/', T('الرئيسية', 'Home')], ['#/centres', T('المراكز', 'Centres')], ['#/people', T('الباحثون', 'Researchers')], ['#/papers', T('الأبحاث', 'Papers')], ['#/patents', T('البراءات', 'Patents')], ['#/reviews', T('تحكيم الأبحاث', 'Peer review')], ['#/method', T('المنهجية', 'Method')]].map(([h, t]) => `<a href="${h}">${t}</a>`).join('') + `<button id="lang">${T('English', 'العربية')}</button>`;
+  $('#nav').innerHTML = [['#/', T('الرئيسية', 'Home')], ['#/colleges', T('الكليات', 'Colleges')], ['#/centres', T('المراكز', 'Centres')], ['#/people', T('الباحثون', 'Researchers')], ['#/papers', T('الأبحاث', 'Papers')], ['#/patents', T('البراءات', 'Patents')], ['#/reviews', T('تحكيم الأبحاث', 'Peer review')], ['#/method', T('المنهجية', 'Method')]].map(([h, t]) => `<a href="${h}">${t}</a>`).join('') + `<button id="lang">${T('English', 'العربية')}</button>`;
   $('#foot').innerHTML = `<div class="wrap"><img src="assets/logo-light.png?v=4" alt=""><p>${T('المصادر: OpenAlex وSCImago وRetraction Watch وGoogle Patents. ', 'Sources: OpenAlex, SCImago, Retraction Watch and Google Patents. ')}<a href="#/method">${T('كيف حُسبت الأرقام', 'How figures are calculated')}</a>.<br>${T('آخر تحديث: ', 'Updated: ')}${D.updated}</p></div>`;
 }
 let tick = 0;
@@ -259,7 +267,7 @@ async function route(keep) {
   const [a, b, c] = location.hash.replace(/^#\/?/, '').split('/'); $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false);
   document.querySelectorAll('#nav a').forEach(x => x.getAttribute('href') === '#/' + (a && !['c', 'r', 'z'].includes(a) ? a : '') && !['c', 'r', 'z'].includes(a) ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
   const k = ++tick; if (!keep) scrollTo({top: 0, behavior: 'instant'});
-  await ({z: () => vCentre(b), centres: () => { vHome(); $('#centres').scrollIntoView({behavior: 'instant'}); }, c: () => vUnit(b, c), r: () => vPerson(b), people: vPeople, papers: vPapers, reviews: vReviews, patents: vPatents, method: vMethod}[a] || vHome)();
+  await ({z: () => vCentre(b), colleges: () => { vHome(); $('#colleges').scrollIntoView({behavior: 'instant'}); }, centres: () => { vHome(); $('#centres').scrollIntoView({behavior: 'instant'}); }, c: () => vUnit(b, c), r: () => vPerson(b), people: vPeople, papers: vPapers, reviews: vReviews, patents: vPatents, method: vMethod}[a] || vHome)();
   if (k === tick) { Motion(app); const h = $('h1', app); document.title = (a && h ? h.textContent + ' · ' : T('التميّز البحثي · ', 'Research excellence · ')) + T('جامعة نجران', 'Najran University'); }
 }
 document.addEventListener('click', e => { const t = e.target;
