@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قفزة البحث العلمي بجامعة نجران</title>
+<meta name="description" content="ارتفع المتوسط السنوي للأبحاث المصنفة في جامعة نجران بنحو 500% منذ مطلع 2023: مقارنة قبل وبعد من 2007 إلى 2026.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
+<style>
+:root{--navy:#12305c;--deep:#0b2144;--gold:#e0a91f;--old:#7f9cc6;--ink:#13233c;--mute:#4f5f77}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 16px/1.75 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol{margin:0}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+header img{height:84px;width:auto;display:block}header p{font-size:14px;line-height:1.6;color:var(--mute);text-align:end}
+.hero{background:var(--navy);color:#fff}
+.hero .in{position:relative;padding-block:clamp(30px,4vw,52px) 26px}
+.say{position:relative;z-index:1;width:56%;pointer-events:none}
+h1{font-size:clamp(24px,2.7vw,36px);line-height:1.45;font-weight:700;text-wrap:balance}
+.big{font-size:clamp(84px,12vw,160px);line-height:1.1;font-weight:800;color:var(--gold);direction:ltr;text-align:right;letter-spacing:-.03em}
+.say p.t{font-size:clamp(17px,1.5vw,20px);line-height:1.75;max-width:34em}
+#plot{position:relative;margin-top:-330px}
+svg{display:block;width:100%;height:600px;overflow:visible}
+svg text{font-family:Alexandria,Tahoma,sans-serif;fill:#fff;font-size:14px;direction:ltr}
+.hit{fill:transparent}.hit:hover,.hit:focus{fill:#ffffff14;outline:0}
+#tip{position:absolute;background:#fff;color:var(--ink);padding:8px 12px;border-radius:6px;font-size:14px;line-height:1.6;pointer-events:none;white-space:nowrap;visibility:hidden;z-index:2}
+.note{color:#d5deec;font-size:15px;max-width:none;margin-top:18px}
+.band{padding-block:clamp(40px,5vw,72px)}
+h2{font-size:clamp(24px,2.6vw,34px);line-height:1.45;font-weight:700;text-wrap:balance;max-width:26em}
+.share{display:flex;margin-top:28px;gap:2px;min-height:190px}
+.share div{padding:22px clamp(14px,2.4vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.share .a{width:40%;background:#c9d6ea}.share .b{width:60%;background:var(--gold)}
+.share b{display:block;font-size:clamp(44px,7vw,88px);line-height:1.1;font-weight:800;direction:ltr;text-align:right}
+.share span{line-height:1.65}.share strong{font-weight:700}[data-n]{font-variant-numeric:tabular-nums}
+.rows{margin-top:30px;display:grid;gap:26px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:8px 28px;align-items:center}
+.row h3{font-size:18px;line-height:1.6;font-weight:700}
+.row .x{font-size:clamp(30px,3.6vw,46px);font-weight:800;line-height:1.1;direction:ltr;color:var(--navy);min-width:3.1em;text-align:left}
+.bar{display:flex;align-items:center;gap:10px;margin-block:4px}.bar i{height:22px;border-radius:4px 0 0 4px;background:#9fb4d3;flex:none}.bar.n i{background:var(--gold)}
+@keyframes grow{from{width:0}}.go .bar i{animation:grow 1.6s cubic-bezier(.2,.7,.2,1)}
+.bar span{font-size:15px;white-space:nowrap}.trk{padding-inline-end:12em}
+.off{background:#fbf1d6}
+.off .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 56px;align-items:center}
+.off .big{color:var(--navy);font-size:clamp(76px,10vw,136px)}.off p{font-size:18px;max-width:36em;margin-top:12px}
+ol{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+ol b{display:block;font-size:22px;color:var(--navy);line-height:1.5}
+.src{background:var(--deep);color:#fff}.src h2{font-size:22px}.src p{color:#d5deec;max-width:75ch;margin-top:12px;font-size:15px}
+details{margin-top:22px}summary{cursor:pointer;padding-block:10px;font-weight:500;min-height:44px}
+table{border-collapse:collapse;width:100%;max-width:620px;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:7px 10px;border-bottom:1px solid #ffffff2b;font-weight:400}th{color:#d5deec}
+@media(max-width:900px){.say{width:auto}#plot{margin-top:30px}svg{height:360px}.off .in{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:minmax(0,1fr);gap:18px}
+.row{grid-template-columns:minmax(0,1fr) auto}.row .trk{grid-column:1/-1;grid-row:2}}
+@media(max-width:520px){header img{height:66px}header p{font-size:13px}.share{min-height:230px}.share span{font-size:14px}.trk{padding-inline-end:11.5em}svg text{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="logo.png" alt="شعار جامعة نجران"><p>النشر العلمي في جامعة نجران<br>الأبحاث المصنفة 2007–2026</p></div></header>
+<main>
+<section class="hero"><div class="in">
+  <div class="say">
+    <h1>ارتفع المتوسط السنوي للأبحاث المصنفة بنحو</h1>
+    <p class="big"><span data-n>500%</span></p>
+    <p class="t">منذ تولي الدكتورة هدى بنت يحيى اليامي وكالة الجامعة للدراسات العليا والبحث العلمي مطلع عام 2023، من 184 إلى 1,106 أبحاث سنويًا، أي 6 أضعاف متوسط السنوات السابقة منذ تأسيس الجامعة.</p>
+  </div>
+  <div id="plot"><svg id="ch" role="group" aria-label="عدد الأبحاث المصنفة في كل سنة من 2007 إلى 2026"></svg><div id="tip" role="status"></div></div>
+  <p class="note">عدد الأبحاث المصنفة في كل سنة. بدأ النشر يتسارع قبل 2023، من 333 بحثًا في 2020 إلى 982 في 2022، وبلغ ذروته في 2023.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>أربع سنوات قدّمت أكثر مما قدّمته الست عشرة سنة السابقة</h2>
+  <div class="share">
+    <div class="a"><b><span data-n>40%</span></b><span><strong><span data-n>2,951</span> بحثًا</strong><br>في 16 سنة، 2007–2022</span></div>
+    <div class="b"><b><span data-n>60%</span></b><span><strong><span data-n>4,422</span> بحثًا</strong><br>في 4 سنوات، 2023–2026</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>وارتفع النشر في مجلات الربع الأول Q1 بنسبة أكبر</h2>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<section class="band off"><div class="in">
+  <div class="big"><span data-n>309%</span></div>
+  <div><h2>الزيادة عند الحساب من قرار التكليف الرسمي</h2>
+  <p>صدر القرار في نوفمبر 2023، فتبدأ المقارنة من 2024 بوصفها أول سنة كاملة بعده. ارتفع المتوسط السنوي من 252 إلى 1,030 بحثًا، أي نحو 4 أضعاف متوسط السنوات السابقة منذ تأسيس الجامعة.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>محطات التكليف</h2>
+  <ol>
+    <li><b>مطلع 2023</b>بدأت الدكتورة هدى اليامي العمل وكيلةً مكلفة للجامعة للدراسات العليا والبحث العلمي.</li>
+    <li><b>نوفمبر 2023</b>صدر قرار وزير التعليم بتكليفها لمدة ثلاث سنوات. <a href="https://www.okaz.com.sa/people-situations/na/2147936">خبر عكاظ</a></li>
+    <li><b>نوفمبر 2026</b>جُدد تكليفها لمدة ثلاث سنوات أخرى. <a href="https://www.makkahnews.sa/5530010.html">خبر مكة الإخبارية</a></li>
+  </ol>
+</div></section>
+
+<section class="band src"><div class="in">
+  <h2>المصادر وطريقة الحساب</h2>
+  <p>بيانات الأبحاث من OpenAlex وتصنيف المجلات من SCImago، حتى 29 ديسمبر 2026. تشمل 7,373 بحثًا في المجلات المصنفة Q1 إلى Q4 باسم جامعة نجران، دون الأبحاث المسحوبة وغير المصنفة. قد يزيد عدد 2026 قليلًا مع اكتمال الفهرسة.</p>
+  <p>المتوسط السنوي هو عدد أبحاث الفترة مقسومًا على عدد سنواتها، ويبدأ الحساب من 2007. البيانات بالسنة، لذلك حُسبت 2023 كاملة ضمن الفترة الثانية في المقارنة الأولى. تصف الأرقام ما حدث خلال الفترة، ولا تعزل أثر عامل واحد بعينه.</p>
+  <details><summary>الأعداد السنوية كاملة</summary><table><thead><tr><th>السنة</th><th>الأبحاث المصنفة</th><th>منها Q1</th></tr></thead><tbody id="tb"></tbody></table></details>
+</div></section>
+</main>
+<script>
+{
+const D=[[2007,0,0],[2008,5,5],[2009,19,14],[2010,15,5],[2011,37,23],[2012,50,30],[2013,96,54],[2014,111,54],[2015,120,68],[2016,129,61],[2017,141,52],[2018,160,50],[2019,209,87],[2020,333,114],[2021,544,237],[2022,982,477],[2023,1332,726],[2024,1087,536],[2025,947,460],[2026,1056,507]];
+const f=n=>n.toLocaleString('en-US'),$=i=>document.getElementById(i),svg=$('ch'),tip=$('tip');
+const mean=(a,b,k)=>{const r=D.filter(d=>d[0]>=a&&d[0]<=b);return r.reduce((s,d)=>s+d[k],0)/r.length};
+$('tb').innerHTML=D.map(d=>`<tr><td>${d[0]}</td><td>${f(d[1])}</td><td>${f(d[2])}</td></tr>`).join('');
+$('rows').innerHTML=[['كل الأبحاث المصنفة',1,'500%'],['أبحاث مجلات الربع الأول Q1',2,'570%']].map(([t,k,x])=>{
+  const a=mean(2007,2022,k),b=mean(2023,2026,k),w=v=>v/mean(2023,2026,1)*100;
+  return `<div class="row"><h3>${t}</h3><div class="trk"><div class="bar"><i style="width:${w(a)}%"></i><span>${f(Math.round(a))} سنويًا قبل 2023</span></div><div class="bar n"><i style="width:${w(b)}%"></i><span>${f(Math.round(b))} سنويًا منذ 2023</span></div></div><div class="x"><span data-n>+${x}</span></div></div>`}).join('');
+let P=1;
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,sm=W<620,B=H-30,T=34,n=D.length,s=W/n,y=v=>B-v/1332*(B-T),cx=i=>W-(i+.5)*s,bw=Math.min(s*.68,40);
+  let o='';
+  D.forEach((d,i)=>{const h=(B-y(d[1]))*P,x=cx(i)-bw/2,r=Math.min(4,h);
+    if(h)o+=`<path fill="${d[0]>2022?'var(--gold)':'var(--old)'}" d="M${x} ${B}v${-(h-r)}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}v${h-r}z"/>`;
+    if(s>42||(n-1-i)%3==0)o+=`<text x="${cx(i)}" y="${B+22}" text-anchor="middle">${d[0]}</text>`;
+    if(!sm&&d[0]>2019||sm&&d[0]==2023)o+=`<text x="${cx(i)}" y="${B-h-9}" text-anchor="middle" font-weight="700">${f(Math.round(d[1]*P))}</text>`;
+  });
+  const m1=mean(2007,2022,1),X=W-16*s;
+  o+=`<path d="M${W} ${y(m1)}H${X}" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/><text x="${W}" y="${y(m1)-10}" text-anchor="end" style="direction:rtl;text-anchor:start">المتوسط 184</text>`;
+  o+=D.map((d,i)=>`<rect class="hit" tabindex="0" data-i="${i}" role="img" aria-label="${d[0]}: ${f(d[1])}" x="${cx(i)-s/2}" y="${sm?0:Math.min(y(d[1])-30,B-90)}" width="${s}" height="${sm?B:B-Math.min(y(d[1])-30,B-90)}"/>`).join('');
+  svg.innerHTML=o;
+  tip._p=i=>{const d=D[i];tip.innerHTML=`<b>${d[0]}</b><br>${f(d[1])} بحث مصنف<br>${f(d[2])} منها في Q1`;const w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-w,cx(i)-w/2))+'px';tip.style.top=Math.max(0,y(d[1])-tip.offsetHeight-32)+'px';tip.style.visibility='visible'};
+};
+const on=e=>{const i=e.target.dataset?.i;i!=null?tip._p(+i):tip.style.visibility='hidden'};
+for(const t of['pointermove','pointerdown','focusin'])svg.addEventListener(t,on);
+for(const t of['pointerleave','focusout'])svg.addEventListener(t,()=>tip.style.visibility='hidden');
+const ro=new ResizeObserver(draw);ro.observe(svg);
+// Count up: the hero on opening, each later section when it is first seen.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const run=(ms,step)=>{const t0=performance.now();let done=false;const tick=t=>{if(done)return;const u=Math.min(1,Math.max(0,(t-t0)/ms));step(1-(1-u)**3);if(u<1)requestAnimationFrame(tick);else done=true};
+    step(0);requestAnimationFrame(tick);setTimeout(()=>{if(!done){done=true;step(1)}},ms+600)};
+  const count=el=>{const full=el.textContent,v=+full.replace(/[^0-9]/g,''),pre=full[0]=='+'?'+':'',suf=full.endsWith('%')?'%':'';
+    run(1800,p=>el.textContent=p==1?full:pre+f(Math.round(v*p))+suf)};
+  run(1800,p=>{P=p;draw()});
+  document.querySelectorAll('.hero [data-n]').forEach(count);
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('go');e.target.querySelectorAll('[data-n]').forEach(count)}},{threshold:.3});
+  document.querySelectorAll('.share,.rows,.off .in').forEach(e=>io.observe(e));
+}
+}
+</script>
+</body>
+</html>
