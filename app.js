@@ -290,7 +290,7 @@ async function route(keep) {
   document.querySelectorAll('#nav a').forEach(x => x.getAttribute('href') === '#/' + (a && !['c', 'r', 'z'].includes(a) ? a : '') && !['c', 'r', 'z'].includes(a) ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
   const k = ++tick; if (!keep) scrollTo({top: 0, behavior: 'instant'});
   await ({z: () => vCentre(b), colleges: () => { vHome(); $('#colleges').scrollIntoView({behavior: 'instant'}); }, centres: () => { vHome(); $('#centres').scrollIntoView({behavior: 'instant'}); }, c: () => vUnit(b, c), r: () => vPerson(b), people: vPeople, papers: vPapers, reviews: vReviews, patents: vPatents, method: vMethod}[a] || vHome)();
-  if (k === tick) { Motion(app); const h = $('h1', app); document.title = (a && h ? h.textContent + ' · ' : T('التميّز البحثي · ', 'Research excellence · ')) + T('جامعة نجران', 'Najran University'); }
+  if (k === tick) { Motion(app); if (!keep) CountUp(app); const h = $('h1', app); document.title = (a && h ? h.textContent + ' · ' : T('التميّز البحثي · ', 'Research excellence · ')) + T('جامعة نجران', 'Najran University'); }
 }
 document.addEventListener('click', e => { const t = e.target;
   if (t.id === 'lang') { L = L === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('lang', L); } catch (x) {} shell(); route(); }
