@@ -8,4 +8,5 @@ https://aaetran-ship-it.github.io/najran-university-research/
 - `pipeline/scripts/fetch_openalex.py` ثم `fetch_patents.py` ثم `build_site.py` (و`fetch_orcid.py` للتحكيم والروابط): جمع البيانات وبناؤها (Python دون مكتبات إضافية). تعمل تلقائيًا يومي 1 و15 من كل شهر، ويمكن تشغيلها يدويًا من تبويب Actions. إذا فشل الجمع أو نقصت السجلات بوضوح تبقى البيانات المنشورة كما هي.
 - `pipeline/scripts/units.py`: الكليات والأقسام وقواعد قراءة الانتماء. `theme.py`: الألوان والنقوش.
 - `pipeline/data/quartiles.json`: أفضل ربع سنوي لكل مجلة في SCImago من 2006 إلى 2025 (حرف لكل سنة)، من حزمة sjrdata. تُحدَّث سنويًا.
+- `city/`: «مدينة الأبحاث»، واجهة استكشاف وبحث مستقلة: كل برج كلية وكل طابق سنة وكل نافذة بحث. بياناتها `city/papers.json` يبنيها `pipeline/scripts/build_city.py` من `data/` مع كل تحديث، ومفردات البحث العربية في `city/terms.js`. خط العناوين Reem Kufi برخصة SIL OFL 1.1.
 - `research-leap/`: صفحة قفزة البحث العلمي، مستقلة عن اللوحة وأرقامها ثابتة حتى 29 ديسمبر 2026.
