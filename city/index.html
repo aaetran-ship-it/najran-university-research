@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدينة الأبحاث · جامعة نجران</title>
+<meta name="description" content="أبحاث جامعة نجران في مدينة من الأبراج الطينية: كل برج كلية، وكل طابق سنة، وكل نافذة بحث. ابحث بالعربية فتُضاء النوافذ.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preload" href="../assets/reem-kufi-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="papers.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="city.css">
+</head>
+<body>
+<a class="skip" href="#wall">تخطَّ إلى الأبحاث</a>
+<header class="city" id="city">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="top">
+    <a class="plaque" href="../"><img src="../assets/logo.png" alt="جامعة نجران، لوحة التميّز البحثي" width="812" height="614"></a>
+    <a class="back" href="../">لوحة التميّز البحثي</a>
+  </div>
+  <div class="say">
+    <h1>مدينة الأبحاث</h1>
+    <p class="key">كل برج كلية، وكل طابق سنة، وكل نافذة بحث.</p>
+    <form id="ask" role="search">
+      <span class="pair"><span class="w">أضئ أبحاث</span>
+      <span class="blank topic"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="موضوع أو باحث أو عنوان بحث" placeholder="موضوع أو باحث"><button type="button" id="clear" aria-label="امسح الموضوع" hidden>×</button><ul id="sug" role="listbox" aria-label="اقتراحات" hidden></ul></span></span>
+      <span class="pair"><span class="w">في</span>
+      <span class="blank"><select id="jq" aria-label="تصنيف المجلة"><option value="">كل المجلات</option><option value="1">مجلات Q1</option><option value="r">المجلات المصنفة</option><option value="0">المجلات غير المصنفة</option></select></span></span>
+      <span class="pair"><span class="w">بمشاركة</span>
+      <span class="blank"><select id="cc" aria-label="الدولة المشاركة"><option value="">أي دولة</option></select></span></span>
+    </form>
+    <div class="try" id="try"></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="towers" role="img" aria-label="أبراج الكليات"></canvas>
+    <div id="labels"></div>
+    <p id="load" role="status">تُبنى المدينة…</p>
+  </div>
+  <div class="years" id="years" role="group" aria-label="السنوات"></div>
+</header>
+<main id="wall" tabindex="-1">
+  <div class="in">
+    <div class="head"><h2 id="count" aria-live="polite"></h2><div id="sort" class="sort" role="group" aria-label="الترتيب"></div></div>
+    <p id="how"></p>
+    <div id="on"></div>
+    <div id="meet"></div>
+    <div id="bricks"></div>
+    <button id="more" hidden>أبحاث أخرى</button>
+  </div>
+</main>
+<footer><p id="src"></p></footer>
+<div id="tip" hidden></div>
+<dialog id="room" aria-labelledby="rt"></dialog>
+<script src="../fields.js"></script><script src="terms.js"></script><script src="city.js"></script>
+</body></html>

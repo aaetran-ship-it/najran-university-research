@@ -44,13 +44,15 @@ jobs:
         run: python pipeline/scripts/build_site.py
       - if: steps.get.outputs.ok
         run: python pipeline/scripts/fetch_orcid.py && python pipeline/scripts/build_site.py || echo "تعذر تحديث ORCID"
+      - if: steps.get.outputs.ok
+        run: python pipeline/scripts/build_city.py
       - name: حفظ ونشر
         if: steps.get.outputs.ok
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data pipeline/data
+          git add data pipeline/data city/papers.json
           git diff --cached --quiet && exit 0
           git commit -m "تحديث دوري للبيانات" && git pull --rebase -X theirs origin main && git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
